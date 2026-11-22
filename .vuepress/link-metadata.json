@@ -578,5 +578,40 @@
     "image": "https://s.pstatic.net/static/www/nFavicon96.png",
     "siteName": "Notion",
     "url": "https://junilhwang.notion.site/20250916-270514bc46548012b28befac880862ad?pvs=74"
+  },
+  "https://drive.google.com/drive/folders/15X_indPlKpqTWg945EqK7nTl-gD6qmGa": {
+    "title": "공감에 대하여.pdf",
+    "description": "공감을 주제로 한 사내 발표 자료",
+    "image": "",
+    "siteName": "Google Drive",
+    "url": "https://drive.google.com/drive/folders/15X_indPlKpqTWg945EqK7nTl-gD6qmGa"
+  },
+  "https://www.youtube.com/watch?v=hBcZcEuvfLE": {
+    "title": "[정혜신 작가의 심리학 3연강] '심리적 CPR은 어떻게 가능한가? - 당신이 옳다 - 2강 : 나와 나에 대하여' 전체영상보기",
+    "description": "대산문화재단의 교보인문학석강. 정혜신 작가의 강연과 질문에 답하는 대화를 담은 전체 영상.",
+    "image": "https://i.ytimg.com/vi/hBcZcEuvfLE/hqdefault.jpg",
+    "siteName": "YouTube",
+    "url": "https://www.youtube.com/watch?v=hBcZcEuvfLE"
+  },
+  "https://www.hainaim.com/book/book.php?prdcode=2302220013&ptype=view": {
+    "title": "당신이 옳다",
+    "description": "정혜신의 적정심리학. 공감과 경계를 바탕으로 마음을 돌보는 심리적 CPR을 소개한다.",
+    "image": "https://image.yes24.com/goods/64694842/XL",
+    "siteName": "해냄출판사",
+    "url": "https://www.hainaim.com/book/book.php?prdcode=2302220013&ptype=view"
+  },
+  "https://www.youtube.com/watch?v=GmUgwL25j0o": {
+    "title": "(Kor, Jp, En) 당신이 옳다 | 정혜신 치유자, 정신건강의학과 전문의 | 치유 힐링 관계 인생 | 세바시 980회",
+    "description": "공감과 치유를 이야기하는 정혜신의 세바시 강연.",
+    "image": "https://i.ytimg.com/vi/GmUgwL25j0o/hqdefault.jpg",
+    "siteName": "YouTube",
+    "url": "https://www.youtube.com/watch?v=GmUgwL25j0o"
+  },
+  "https://www.youtube.com/watch?v=QHaB6y0bb2o": {
+    "title": "공감하는 척, 충고하는 당신에게… 진짜 공감에 대하여 (정혜신 1부)",
+    "description": "‘정혜승의 브릿지’에서 정혜신과 공감의 의미와 방법을 이야기한다.",
+    "image": "https://i.ytimg.com/vi/QHaB6y0bb2o/hqdefault.jpg",
+    "siteName": "YouTube",
+    "url": "https://www.youtube.com/watch?v=QHaB6y0bb2o"
   }
 }
