@@ -5,9 +5,17 @@
     <link>https://junilhwang.github.io/TIL</link>
     <description>Today I learned</description>
     <language>ko-KR</language>
-    <lastBuildDate>2026-11-10T14:54:06.649Z</lastBuildDate>
-    <pubDate>2026-11-10T14:54:06.649Z</pubDate>
+    <lastBuildDate>2026-11-22T13:35:27.688Z</lastBuildDate>
+    <pubDate>2026-11-22T13:35:27.688Z</pubDate>
     <ttl>60</ttl>
+    <item>
+      <title><![CDATA[공감이란 뭘까?]]></title>
+      <link>https://junilhwang.github.io/TIL/writing/공감에-대하여/</link>
+      <guid>https://junilhwang.github.io/TIL/writing/공감에-대하여/</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[공감과 감정적 리액션은 다르다.]]></description>
+      <category>생각</category>
+    </item>
     <item>
       <title><![CDATA[이력서, 어떻게 작성해야 좋을까?]]></title>
       <link>https://junilhwang.github.io/TIL/career/how-to-write-a-resume/</link>
@@ -159,14 +167,6 @@
       <pubDate>Wed, 26 Jan 2022 11:00:00 GMT</pubDate>
       <description><![CDATA[단국대학교 재학생들을 타겟팅하는 간단한 사이드 프로젝트를 진행했다. 이에 대한 내용을 정리하는 글이다.]]></description>
       <category>project</category>
-    </item>
-    <item>
-      <title><![CDATA[주니어 개발자의 2021년 회고]]></title>
-      <link>https://junilhwang.github.io/TIL/Review/2021-year/end/</link>
-      <guid>https://junilhwang.github.io/TIL/Review/2021-year/end/</guid>
-      <pubDate>Fri, 31 Dec 2021 23:40:00 GMT</pubDate>
-      <description><![CDATA[주니어 개발자의 2021년 회고]]></description>
-      <category>회고</category>
     </item>
   </channel>
 </rss>
