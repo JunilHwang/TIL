@@ -5,9 +5,17 @@
     <link>https://junilhwang.github.io/TIL</link>
     <description>Today I learned</description>
     <language>ko-KR</language>
-    <lastBuildDate>2026-11-22T13:35:27.688Z</lastBuildDate>
-    <pubDate>2026-11-22T13:35:27.688Z</pubDate>
+    <lastBuildDate>2026-12-20T16:13:45.942Z</lastBuildDate>
+    <pubDate>2026-12-20T16:13:45.942Z</pubDate>
     <ttl>60</ttl>
+    <item>
+      <title><![CDATA[2026년 회고]]></title>
+      <link>https://junilhwang.github.io/TIL/Review/2026-year/end/</link>
+      <guid>https://junilhwang.github.io/TIL/Review/2026-year/end/</guid>
+      <pubDate>Sun, 20 Dec 2026 16:02:28 GMT</pubDate>
+      <description><![CDATA[이직 후 회사 생활에 몰입하며 AI 시대에 어떻게 살아갈지 고민한 한 해]]></description>
+      <category>회고</category>
+    </item>
     <item>
       <title><![CDATA[공감이란 뭘까?]]></title>
       <link>https://junilhwang.github.io/TIL/writing/공감에-대하여/</link>
@@ -159,14 +167,6 @@
       <pubDate>Sun, 19 Jun 2022 21:45:00 GMT</pubDate>
       <description><![CDATA[인프런의 심야 FE 네트워킹에 참여했습니다. 발표를 보면서 생각했던 내용과 네트워킹에 대한 내용을 다룹니다.]]></description>
       <category>일상</category>
-    </item>
-    <item>
-      <title><![CDATA[단국대학교 강의 시간표를 제공하는 서비스를 만들자]]></title>
-      <link>https://junilhwang.github.io/TIL/side-project/dku-schedule-manager/</link>
-      <guid>https://junilhwang.github.io/TIL/side-project/dku-schedule-manager/</guid>
-      <pubDate>Wed, 26 Jan 2022 11:00:00 GMT</pubDate>
-      <description><![CDATA[단국대학교 재학생들을 타겟팅하는 간단한 사이드 프로젝트를 진행했다. 이에 대한 내용을 정리하는 글이다.]]></description>
-      <category>project</category>
     </item>
   </channel>
 </rss>

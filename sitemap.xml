@@ -2,14 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://junilhwang.github.io/TIL/</loc>
-    <lastmod>2026-11-22T13:35:27.688Z</lastmod>
+    <lastmod>2026-12-20T16:13:45.941Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://junilhwang.github.io/TIL/About/</loc>
-    <lastmod>2026-11-22T13:35:27.688Z</lastmod>
+    <lastmod>2026-12-20T16:13:45.941Z</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://junilhwang.github.io/TIL/Review/2026-year/end/</loc>
+    <lastmod>2026-12-20T16:02:28.000Z</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
