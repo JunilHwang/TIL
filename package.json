@@ -4,10 +4,10 @@
   "repository": "https://github.com/JunilHwang/TIL",
   "author": "junil-hwang <junil.h@kakao.com>",
   "scripts": {
-    "docs:dev": "astro dev",
-    "docs:build": "astro build",
-    "build:metadata": "node scripts/build-link-metadata.cjs",
-    "preview": "astro preview"
+    "docs:dev": "astro dev --config .site/astro.config.mjs",
+    "docs:build": "astro build --config .site/astro.config.mjs",
+    "build:metadata": "node .site/scripts/build-link-metadata.cjs",
+    "preview": "astro preview --config .site/astro.config.mjs"
   },
   "license": "MIT",
   "dependencies": {

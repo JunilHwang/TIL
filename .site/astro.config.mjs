@@ -4,10 +4,10 @@ import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import glob from 'glob';
 
-const root = fileURLToPath(new URL('.', import.meta.url));
+const root = fileURLToPath(new URL('../', import.meta.url));
 const base = '/TIL';
 const assetPattern = '**/*.{png,jpg,jpeg,gif,webp,svg,ico,mp4,html,js,css,pdf}';
-const ignored = ['node_modules/**', 'dist/**', 'public/**', 'src/**', 'scripts/**'];
+const ignored = ['node_modules/**', 'dist/**', '.site/**'];
 const contentTypes = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
@@ -18,6 +18,8 @@ const contentAssets = () => glob.sync(assetPattern, { cwd: root, ignore: ignored
 export default defineConfig({
   site: 'https://junilhwang.github.io',
   base,
+  srcDir: './.site/src',
+  publicDir: './.site/public',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   integrations: [{

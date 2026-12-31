@@ -124,7 +124,7 @@ async function buildLinkMetadata() {
   // 모든 마크다운 파일 찾기
   const markdownFiles = glob.sync('**/*.md', { 
     cwd: process.cwd(),
-    ignore: ['node_modules/**', 'dist/**', 'public/**']
+    ignore: ['node_modules/**', 'dist/**', '.site/**']
   });
   
   const allUrls = new Set();

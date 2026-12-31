@@ -44,7 +44,7 @@ function parseDate(value, file) {
 function readDocuments() {
   return glob.sync('**/*.md', {
     cwd: root,
-    ignore: ['node_modules/**', 'dist/**', 'src/**', 'scripts/**', 'public/**'],
+    ignore: ['node_modules/**', 'dist/**', '.site/**'],
     nodir: true,
   }).map(file => {
     const { data, content } = matter(readFileSync(root + file, 'utf8'));
