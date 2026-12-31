@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts, sitePath } from '../lib/content.js';
+
+const posts = getPosts();
+const tags = new Map();
+for (const post of posts) {
+  for (const tag of new Set(post.tags)) tags.set(tag, (tags.get(tag) ?? 0) + 1);
+}
+---
+<Base home>
+  <main class="post-list">
+    <h1 class="visually-hidden">글 목록</h1>
+    <nav class="tag-filter" aria-label="태그">
+      <a href={sitePath('/')} data-tag="" aria-current="true">#전체 <strong>{posts.length}</strong></a>
+      {[...tags].map(([tag, count]) => <a href={sitePath('/?tag=' + encodeURIComponent(tag))} data-tag={tag}>#{tag.toUpperCase()} <strong>{count}</strong></a>)}
+    </nav>
+    <div class="post-grid">
+      {posts.map((post, index) => <PostCard post={post} index={index} />)}
+    </div>
+    <p class="pagination" hidden>
+      <button type="button" data-step="-1">이전</button>
+      <span aria-live="polite"></span>
+      <button type="button" data-step="1">다음</button>
+    </p>
+  </main>
+</Base>
+
+<script>
+  const pageSize = 100;
+  const filter = document.querySelector<HTMLElement>('.tag-filter')!;
+  const filters = [...filter.querySelectorAll<HTMLAnchorElement>('[data-tag]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-post-tags]')].map(element => ({
+    element,
+    tags: JSON.parse(element.dataset.postTags!) as string[],
+  }));
+  const pager = document.querySelector<HTMLElement>('.pagination')!;
+  const previous = pager.querySelector<HTMLButtonElement>('[data-step="-1"]')!;
+  const next = pager.querySelector<HTMLButtonElement>('[data-step="1"]')!;
+  let tag = '';
+  let page = 1;
+
+  function render() {
+    const matching = cards.filter(card => !tag || card.tags.includes(tag));
+    const total = Math.max(1, Math.ceil(matching.length / pageSize));
+    page = Math.min(total, Math.max(1, page));
+    const visible = new Set(matching.slice((page - 1) * pageSize, page * pageSize));
+    cards.forEach(card => { card.element.hidden = !visible.has(card); });
+    filters.forEach(link => {
+      if (link.dataset.tag === tag) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    pager.hidden = total <= 1;
+    pager.querySelector('span')!.textContent = `${page} / ${total}`;
+    previous.disabled = page === 1;
+    next.disabled = page === total;
+  }
+
+  function readURL() {
+    const wanted = new URLSearchParams(location.search).get('tag') ?? '';
+    tag = filters.some(link => link.dataset.tag === wanted) ? wanted : '';
+    page = 1;
+    render();
+  }
+
+  filter.addEventListener('click', event => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('[data-tag]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState(null, '', link.href);
+    readURL();
+  });
+  for (const button of [previous, next]) {
+    button.addEventListener('click', () => {
+      page += Number(button.dataset.step);
+      render();
+      filter.scrollIntoView();
+    });
+  }
+  window.addEventListener('popstate', readURL);
+  readURL();
+</script>

@@ -1,29 +1,22 @@
 #!/usr/bin/env sh
+set -eu
 
-# abort on errors
-set -e
+pnpm docs:build
 
-# build
-yarn docs:build
+deploy_dir=$(mktemp -d)
+trap 'rm -rf "$deploy_dir"' EXIT
 
-# navigate into the build output directory
-cd .vuepress/dist
+git clone --single-branch --branch gh-pages2 https://github.com/JunilHwang/TIL.git "$deploy_dir"
+rsync -a --delete --exclude='/.git/' dist/ "$deploy_dir/"
 
-# gh-pages clone
-git clone -b gh-pages2 https://github.com/JunilHwang/TIL/
-cp -rf TIL/.git ./.git
-rm -rf TIL
+git -C "$deploy_dir" add -A
+if git -C "$deploy_dir" diff --cached --quiet; then
+  exit 0
+fi
+git -C "$deploy_dir" commit -m "${*:-deploy}"
 
-# if you are deploying to a custom domain
-# echo 'www.example.com' > CNAME
-
-git add .
-git commit -m "$*"
-
-# if you are deploying to https://<USERNAME>.github.io
-# git push -f git@github.com:<USERNAME>/<USERNAME>.github.io.git master
-
-# if you are deploying to https://<USERNAME>.github.io/<REPO>
-git push origin gh-pages2
-
-cd -
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  git -C "$deploy_dir" push "https://x-access-token:${GITHUB_TOKEN}@github.com/JunilHwang/TIL.git" gh-pages2
+else
+  git -C "$deploy_dir" push origin gh-pages2
+fi

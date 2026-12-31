@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitePath } from '../lib/content.js';
+---
+<Base title="페이지를 찾을 수 없습니다" path="/404.html">
+  <main class="article-content">
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <a href={sitePath('/')}>홈으로 돌아가기</a>
+  </main>
+</Base>

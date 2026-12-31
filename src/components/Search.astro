@@ -1,0 +1,67 @@
+---
+import { sitePath } from '../lib/content.js';
+---
+<til-search data-index={sitePath('/search.json')}>
+  <button type="button" class="search-open" aria-label="검색">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" />
+    </svg>
+  </button>
+  <dialog aria-labelledby="search-label">
+    <form method="dialog"><button class="search-close" aria-label="검색 닫기">×</button></form>
+    <label id="search-label" for="search-query">문서 검색</label>
+    <input id="search-query" type="search" autocomplete="off" placeholder="제목, 태그, 목차 검색" />
+    <p role="status" aria-live="polite"></p>
+    <ul></ul>
+  </dialog>
+</til-search>
+
+<script>
+  type Entry = { title: string; url: string; text: string };
+  class TilSearch extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog')!;
+      const input = this.querySelector('input')!;
+      const status = this.querySelector('p')!;
+      const results = this.querySelector('ul')!;
+      let index: Promise<Entry[]> | undefined;
+      const load = () => index ??= fetch(this.dataset.index!).then(response => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json();
+      }).catch(error => {
+        index = undefined;
+        throw error;
+      });
+
+      this.querySelector('button')!.addEventListener('click', () => {
+        dialog.showModal();
+        input.focus();
+      });
+
+      input.addEventListener('input', async () => {
+        const query = input.value.toLowerCase().normalize('NFC').trim();
+        results.replaceChildren();
+        status.textContent = '';
+        if (!query) return;
+        try {
+          const entries = await load();
+          if (query !== input.value.toLowerCase().normalize('NFC').trim()) return;
+          const terms = query.split(/\s+/);
+          const matches = entries.filter(entry => terms.every(term => entry.text.includes(term))).slice(0, 15);
+          status.textContent = matches.length ? '' : '검색 결과가 없습니다.';
+          for (const match of matches) {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = match.url;
+            link.textContent = match.title;
+            item.append(link);
+            results.append(item);
+          }
+        } catch {
+          status.textContent = '검색 목록을 불러오지 못했습니다. 다시 입력해 주세요.';
+        }
+      });
+    }
+  }
+  customElements.define('til-search', TilSearch);
+</script>

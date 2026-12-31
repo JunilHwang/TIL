@@ -1,10 +1,11 @@
 node_modules
-.vuepress/dist
+/dist/
+/.astro/
 /.idea/
+.vuepress/dist
 .cache
 .temp
 TIL.iml
-yarn-error.log
 .DS_Store
 .vuepress/public/sitemap.xml
 .vuepress/public/rss.xml

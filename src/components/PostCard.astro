@@ -1,0 +1,25 @@
+---
+import { sitePath } from '../lib/content.js';
+const { post, index = 0 } = Astro.props;
+const thumbnail = post.thumbnail ?? sitePath(`/assets/no-image-${index % 3 + 1}.jpg`);
+const date = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Seoul' }).formatToParts(post.date);
+const dateParts = Object.fromEntries(date.map(part => [part.type, part.value]));
+---
+<article class="post-card" data-post-tags={JSON.stringify(post.tags)}>
+  <a class="card-image" href={post.url} tabindex="-1" aria-hidden="true">
+    <img src={thumbnail} alt="" loading="lazy" decoding="async" />
+  </a>
+  <div class="card-content">
+    <div class="tags">{post.tags.map(tag => <a href={sitePath('/?tag=' + encodeURIComponent(tag))}>#{tag}</a>)}</div>
+    <a class="card-info" href={post.url}>
+      <h2>{post.title}</h2>
+      {post.description && <p>{post.description}</p>}
+    </a>
+    <time datetime={post.date.toISOString()}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="12" cy="12" r="9" /><path d="M12 6v6h6" />
+      </svg>
+      {`${dateParts.year}-${dateParts.month}-${dateParts.day} ${dateParts.hour}:${dateParts.minute}`}
+    </time>
+  </div>
+</article>

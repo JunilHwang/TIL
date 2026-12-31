@@ -17,7 +17,7 @@ thumbnail: https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/tit
 
 :::
 
-Strategy, Observer, Composite 등의 Design Pattern 을 이용하여 [앞서 작성한 MVVM System](CodeSpitz/Object-Oriented-Javascript/02-MVVM)을 개선하는 방법에 대해 기술합니다.
+Strategy, Observer, Composite 등의 Design Pattern 을 이용하여 [앞서 작성한 MVVM System](../02-MVVM/README.md)을 개선하는 방법에 대해 기술합니다.
 
 ## Strategy Pattern
 
