@@ -6,6 +6,14 @@ sidebarDepth: 2
 date: 2024-02-12 00:00:00
 thumbnail: https://raw.githubusercontent.com/JunilHwang/TIL/master/Book/start-with-why/thumbnail.png
 tag: 회고
+book:
+  title: 스타트 위드 와이
+  author: 사이먼 시넥
+  # https://www.yes24.com/Product/Goods/126663210
+  cover: ./cover.jpg
+  color: '#201b1b'
+  ink: '#ff853d'
+  quote: 지금 할 수 있는 것들을 하자
 
 feed:
   enable: true

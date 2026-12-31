@@ -1,0 +1,265 @@
+---
+import Base from '../layouts/Base.astro';
+import { getBooks } from '../lib/content.js';
+
+const books = getBooks();
+const single = books.length === 1;
+---
+<Base path="/books/" title="Books">
+  <main class="library">
+    <header>
+      <h1>Books</h1>
+      <span>{books.length}권</span>
+      <div class="controls" hidden>
+        <button type="button" aria-label="책장 왼쪽으로" aria-controls="shelf">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" /></svg>
+        </button>
+        <button type="button" aria-label="책장 오른쪽으로" aria-controls="shelf">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" /></svg>
+        </button>
+      </div>
+    </header>
+    <div class="shelf" id="shelf" role="group" aria-label="책장">
+      <div class="row">
+        {books.map((book, index) => (
+          <button type="button" class="book" aria-expanded={single ? 'true' : 'false'}
+            aria-label={[book.title, book.author, book.status].filter(Boolean).join(' · ')} aria-controls={'review-' + index}
+            style={{ '--cloth': book.color ?? '#29384d', '--ink': book.ink ?? '#fff' }}>
+            <span class="binding" aria-hidden="true">
+              {book.status === '읽는 중' && <span class="bookmark"></span>}
+              <span class="spine">
+                <strong>{book.title}</strong>
+                <span>{book.author}</span>
+              </span>
+              <span class="cover"><img src={book.cover} alt="" /></span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="caption" aria-live="polite">
+      <p class="hint" hidden={single}>{books.length ? '책등을 눌러 펼쳐 보세요.' : '아직 책장이 비어 있어요.'}</p>
+      {books.map((book, index) => (
+        <section id={'review-' + index} hidden={!single}>
+          <h2>{book.title} <span>{book.author}</span></h2>
+          {book.status && <p class="status">{book.status}</p>}
+          {book.quote && <blockquote>“{book.quote}”</blockquote>}
+          {book.review ? <a href={book.review}>서평 읽기 <span aria-hidden="true">→</span></a>
+            : book.url && <a href={book.url}>도서 정보 <span aria-hidden="true">↗</span></a>}
+        </section>
+      ))}
+    </div>
+    {!single && <noscript>{books.map(book => <p><a href={book.review ?? book.url}>{book.title}</a></p>)}</noscript>}
+  </main>
+</Base>
+
+<script>
+  const shelf = document.querySelector<HTMLElement>('.shelf')!;
+  const books = [...shelf.querySelectorAll<HTMLButtonElement>('.book')];
+  const hint = document.querySelector<HTMLElement>('.hint')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const controls = document.querySelector<HTMLElement>('.controls')!;
+  const [left, right] = controls.querySelectorAll('button');
+
+  function updateControls() {
+    const limit = shelf.scrollWidth - shelf.clientWidth;
+    controls.hidden = limit < 1;
+    left.disabled = shelf.scrollLeft <= 1;
+    right.disabled = shelf.scrollLeft >= limit - 1;
+  }
+
+  const resize = new ResizeObserver(updateControls);
+  resize.observe(shelf);
+  resize.observe(shelf.querySelector('.row')!);
+  shelf.addEventListener('scroll', updateControls);
+  [left, right].forEach((button, index) => {
+    button.addEventListener('click', () => {
+      shelf.scrollBy({
+        left: (index ? 1 : -1) * shelf.clientWidth * .8,
+        behavior: reduced.matches ? 'instant' : 'smooth',
+      });
+    });
+  });
+
+  function show(selected?: HTMLButtonElement) {
+    for (const book of books) {
+      const open = book === selected;
+      book.setAttribute('aria-expanded', String(open));
+      document.getElementById(book.getAttribute('aria-controls')!)!.hidden = !open;
+    }
+    hint.hidden = !!selected;
+  }
+
+  books.forEach((book, index) => {
+    book.addEventListener('click', () => {
+      const open = book.getAttribute('aria-expanded') !== 'true';
+      show(open ? book : undefined);
+      if (open && reduced.matches) book.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+    book.addEventListener('transitionend', event => {
+      if (event.propertyName === 'width' && book.getAttribute('aria-expanded') === 'true') {
+        book.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      }
+    });
+    book.addEventListener('keydown', event => {
+      if (event.key === 'Escape') show();
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      books[index + (event.key === 'ArrowLeft' ? -1 : 1)]?.focus();
+    });
+  });
+</script>
+
+<style>
+  .library {
+    --height: clamp(16rem, 40svh, 21rem);
+    --width: calc(var(--height) * .707);
+    --depth: 2.9rem;
+    --edge: 10px;
+    --hover-edge: 14px;
+    --turn: .52s cubic-bezier(.22,.75,.22,1);
+    width: min(100% - 40px, 800px);
+    min-height: calc(100svh - 94px);
+    margin: 0 auto;
+    padding: calc(var(--header-height) + 2rem) 0 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  header { display: flex; align-items: center; gap: .75rem; min-height: 44px; }
+  h1 { font-size: 1.55rem; margin: 0 auto 0 0; }
+  .controls { display: flex; }
+  .controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: inherit;
+    border: 0;
+    background: none;
+  }
+  .controls button:disabled { opacity: .3; }
+  .controls svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  header span, .hint, h2 span { font-size: .88rem; font-weight: 400; color: var(--c-text-lighter); }
+  .shelf {
+    overflow-x: auto;
+    padding: clamp(2.5rem, 7svh, 5rem) 0 1.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-border-dark) transparent;
+    background: linear-gradient(to right, transparent, var(--c-border) 18% 82%, transparent)
+      center calc(100% - 1.25rem) / 100% 1px no-repeat;
+  }
+  .row { display: flex; gap: 3px; margin: auto; width: max-content; padding: 0 1rem; }
+  .book {
+    position: relative;
+    width: var(--depth);
+    height: var(--height);
+    border: 0;
+    padding: 0;
+    background: none;
+    perspective: 100rem;
+    perspective-origin: 50% 65%;
+    transition: width var(--turn), transform .25s;
+    outline-offset: 5px;
+  }
+  .book::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 6px;
+    box-shadow: 0 2px 6px #0005, 4px 5px 14px #0002;
+    border-radius: 50%;
+  }
+  .binding {
+    position: absolute;
+    inset: 0 auto 0 0;
+    transform-style: preserve-3d;
+    transform: translateX(var(--depth)) rotateY(90deg);
+    transition: transform var(--turn);
+  }
+  .spine, .cover { position: absolute; top: 0; height: 100%; background: var(--cloth); }
+  .bookmark {
+    position: absolute;
+    top: -14px;
+    left: 0;
+    width: 14px;
+    height: 19px;
+    background: linear-gradient(90deg, #ab7533, #dfb366 65%, #bb8c49);
+    transform: translateX(1rem) translateZ(calc(var(--depth) / -2)) rotateY(-90deg);
+    transition: transform var(--turn);
+  }
+  .book[aria-expanded="true"] .bookmark {
+    transform: translateX(calc(var(--width) * .76)) translateZ(calc(var(--depth) / -2));
+  }
+  .spine {
+    right: 0;
+    width: var(--depth);
+    transform-origin: right center;
+    transform: rotateY(-90deg);
+    border-radius: 4px 1px 1px 4px;
+    background-image: linear-gradient(90deg, #0006, #fff2 14%, transparent 45%, #0003 90%, #0006);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    writing-mode: vertical-rl;
+    padding: clamp(.8rem, calc((var(--height) - 14rem) / 3), 1.35rem) 0;
+    color: var(--ink);
+    letter-spacing: .07em;
+  }
+  .spine strong { font-size: min(1rem, calc(var(--height) / 20)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spine span { font-size: .75rem; margin-top: .65rem; flex: none; }
+  .cover {
+    left: 0;
+    width: var(--width);
+    overflow: hidden;
+    border-radius: 1px 4px 4px 1px;
+    backface-visibility: hidden;
+    box-shadow: 1px 1px 2px #0004;
+  }
+  .cover img { display: block; width: 100%; height: 100%; }
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #fff3, #0002 2%, #0004 3%, #fff1 4%, transparent 10%),
+      linear-gradient(130deg, #fff1, transparent 55%);
+  }
+  .book[aria-expanded="true"] { width: calc(var(--width) + var(--edge)); z-index: 1; }
+  .book[aria-expanded="true"] .binding { transform: translateX(var(--edge)) rotateY(12deg); }
+  @media (hover: hover) {
+    .book:hover { transform: translateY(-6px); }
+    .book[aria-expanded="true"]:hover .binding { transform: translateX(var(--hover-edge)) rotateY(18deg); }
+  }
+  .caption { text-align: center; min-height: 8.5rem; padding-top: .75rem; }
+  h2 { font-size: 1.15rem; margin: 0; }
+  h2 span { display: inline-block; margin-left: .35rem; }
+  blockquote { margin: .8rem 0 0; line-height: 1.8; word-break: keep-all; }
+  .caption a { display: inline-block; margin-top: .75rem; padding: .5rem; font-size: .9rem; }
+  .hint { margin-top: .3rem; }
+  .status { margin: .65rem 0 0; font-size: .88rem; color: var(--c-text-lighter); }
+  @media (min-width: 1024px) {
+    .library {
+      --height: clamp(22rem, 54svh, 36rem);
+      --depth: calc(var(--height) * .145);
+      --edge: calc(var(--depth) * .21);
+      --hover-edge: calc(var(--depth) * .31);
+      padding-top: calc(var(--header-height) + 1.5rem);
+    }
+    .shelf { padding-top: clamp(2rem, 5svh, 4.5rem); }
+    .book { perspective: calc(var(--height) * 5); }
+    .spine { padding: calc(var(--height) * .07) 0; }
+    .spine strong { font-size: calc(var(--height) * .048); }
+    .spine span { font-size: calc(var(--height) * .035); }
+    .bookmark {
+      top: calc(var(--height) * -.045);
+      width: calc(var(--height) * .045);
+      height: calc(var(--height) * .06);
+    }
+    h2 { font-size: 1.3rem; }
+    h2 span, .hint, .status, .caption a { font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .book, .binding, .bookmark { transition: none; }
+    .book:hover { transform: none; }
+  }
+</style>

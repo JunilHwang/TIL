@@ -9,6 +9,11 @@ const { page, path = '/', title = page?.title ?? siteName, home = false } = Astr
 const description = page?.description || siteDescription;
 const canonical = new URL(sitePath(path), Astro.site);
 const image = page?.thumbnail ? new URL(page.thumbnail, Astro.site).href : undefined;
+const navigation = [
+  { label: 'Home', href: '/' },
+  { label: 'Books', href: '/books/' },
+  { label: 'About', href: '/About/' },
+];
 const avatar = 'https://avatars1.githubusercontent.com/u/18749057?s=460&v=4';
 ---
 <!doctype html>
@@ -69,8 +74,9 @@ const avatar = 'https://avatars1.githubusercontent.com/u/18749057?s=460&v=4';
       </a>
       <div class="header-controls">
         <nav class="desktop-nav" aria-label="주 메뉴">
-          <a href={sitePath('/')} aria-current={home ? 'page' : undefined}>Home</a>
-          <a href={sitePath('/About/')} aria-current={path === '/About/' ? 'page' : undefined}>About</a>
+          {navigation.map(({ label, href }) => (
+            <a href={sitePath(href)} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          ))}
         </nav>
         <button class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false">
           <svg class="light-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
@@ -85,8 +91,9 @@ const avatar = 'https://avatars1.githubusercontent.com/u/18749057?s=460&v=4';
     </header>
     <aside id="site-sidebar" class:list={['site-sidebar', { 'has-toc': Astro.slots.has('sidebar') }]}>
       <nav class="mobile-nav" aria-label="주 메뉴">
-        <a href={sitePath('/')} aria-current={home ? 'page' : undefined}>Home</a>
-        <a href={sitePath('/About/')} aria-current={path === '/About/' ? 'page' : undefined}>About</a>
+        {navigation.map(({ label, href }) => (
+          <a href={sitePath(href)} aria-current={path === href ? 'page' : undefined}>{label}</a>
+        ))}
       </nav>
       <slot name="sidebar" />
     </aside>

@@ -61,7 +61,18 @@ function readDocuments() {
 }
 
 const buildDocuments = import.meta.env.PROD ? readDocuments() : undefined;
-export const getDocuments = () => buildDocuments ?? readDocuments();
+const allDocuments = () => buildDocuments ?? readDocuments();
+// A book can be on the shelf before its review is written.
+const shelfOnly = page => page.data.book && !page.content.trim();
+export const getDocuments = () => allDocuments().filter(page => !shelfOnly(page));
+export const getBooks = () => allDocuments()
+  .filter(page => page.data.book && !page.data.disabledPost)
+  .sort((a, b) => b.date - a.date || a.path.localeCompare(b.path))
+  .map(page => ({
+    ...page.data.book,
+    cover: resolveLink(page.data.book.cover, page.file),
+    review: shelfOnly(page) ? undefined : page.url,
+  }));
 export const getPosts = (documents = getDocuments()) => documents
   .filter(page => page.file !== 'README.md' && page.data.title && !page.data.disabledPost)
   .sort((a, b) => b.date - a.date || a.path.localeCompare(b.path));
