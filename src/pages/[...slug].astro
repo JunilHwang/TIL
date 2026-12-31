@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 
 const { page, posts, documents } = Astro.props;
-const { html, headings } = renderDocument(page);
+const { html, headings, hasTitle } = renderDocument(page);
 const depth = Number(page.data.sidebarDepth ?? 1);
 const toc = page.data.sidebar === false ? [] : headings.filter(heading => heading.level <= depth + 1);
 const featured = posts.find(post => post.path.includes('as-requirements-change') && post.path !== page.path);
@@ -43,7 +43,7 @@ const updatedLabel = lastUpdated && new Intl.DateTimeFormat('ko-KR', { dateStyle
   <main class="article-layout">
     <div class="article-content">
       <article class="prose">
-        {!/^\s*<h1[\s>]/i.test(html) && <h1>{page.title}</h1>}
+        {!hasTitle && <h1>{page.title}</h1>}
         <Fragment set:html={html} />
       </article>
       {page.tags.length > 0 && <div class="tags">{page.tags.map(tag => <a href={sitePath('/?tag=' + encodeURIComponent(tag))}>#{tag}</a>)}</div>}

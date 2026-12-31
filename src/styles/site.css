@@ -215,6 +215,44 @@ dialog ul { margin-bottom: 0; padding-left: 1.3rem; }
   tab-size: 2;
 }
 .prose code { font: .85em Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace; }
+.prose .code-block {
+  --code-padding-block: 1.25rem;
+  --code-line-height: 1.4em;
+  --code-gutter-width: 3.5rem;
+  position: relative;
+  margin: .85rem 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--code-bg);
+  font: .85rem/1.4 Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+}
+.prose .code-block pre {
+  position: relative;
+  margin: 0;
+  padding-block: var(--code-padding-block);
+  background: transparent;
+  font: inherit;
+}
+.prose .code-block pre code { font: inherit; }
+.prose .line-numbers-mode pre { padding-left: calc(var(--code-gutter-width) + 1rem); }
+.prose .line-numbers, .prose .highlight-lines { position: absolute; inset: 0; pointer-events: none; }
+.prose .line-numbers {
+  z-index: 1;
+  background: var(--code-bg);
+  width: var(--code-gutter-width);
+  padding-top: var(--code-padding-block);
+  border-right: 1px solid rgb(255 255 255 / 14%);
+  color: #9e9e9e;
+  text-align: center;
+}
+.prose .line-numbers span { display: block; height: var(--code-line-height); }
+.prose .highlight-lines span {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--code-padding-block) + var(--code-line) * var(--code-line-height));
+  height: var(--code-line-height);
+  background: rgb(0 0 0 / 50%);
+}
 .prose :not(pre) > code { color: #ff3860; padding: 4px; border-radius: 3px; background: #f9f1f3; }
 .dark .prose :not(pre) > code { color: var(--c-text-lighter); background: var(--c-bg-light); }
 .prose blockquote { margin: 1rem 0; padding: 0 0 0 1rem; border-left: .2rem solid var(--c-border-dark); font-size: .9rem; font-style: italic; color: #666; }
@@ -293,7 +331,8 @@ dialog ul { margin-bottom: 0; padding-left: 1.3rem; }
   .prose h2 { font-size: 1.4rem; }
 }
 @media (max-width: 419px) {
-  .prose pre { margin-inline: -20px; border-radius: 0; }
+  .prose pre, .prose .code-block { margin-inline: -20px; border-radius: 0; }
+  .prose .code-block pre { margin-inline: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .post-card, .post-card::before, .site-sidebar { transition: none; }

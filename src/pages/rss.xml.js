@@ -9,7 +9,8 @@ export function GET({ site }) {
     customData: '<language>ko-KR</language>',
     items: getPosts().slice(0, 20).map(post => ({
       title: post.title,
-      link: new URL(post.url, site).href,
+      // The RSS library uses this URL as the GUID. Keep the published Unicode path intact.
+      link: site.origin + sitePath(post.path),
       description: post.description,
       pubDate: post.date,
       categories: post.tags,
