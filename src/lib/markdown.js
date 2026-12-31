@@ -46,24 +46,23 @@ markdown.renderer.rules.fence = (tokens, index, options, env, renderer) => {
     const match = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
     return match ? [[Number(match[1]), Number(match[2] ?? match[1])]] : [];
   });
-  const showNumbers = !info.includes(':no-line-numbers') &&
-    (lineCount > 1 || info.includes(':line-numbers'));
+  const showNumbers = Boolean(token.content) && !info.includes(':no-line-numbers');
 
   token.info = language;
   const code = renderFence(tokens, index, options, env, renderer);
   token.info = info;
   if (!showNumbers && !ranges.length) return code;
 
-  const numbers = [];
   const highlights = [];
   for (let line = 1; line <= lineCount; line++) {
-    if (showNumbers) numbers.push(`<span>${line}</span>`);
     if (ranges.some(([start, end]) => line >= start && line <= end)) {
       highlights.push(`<span style="--code-line:${line - 1}"></span>`);
     }
   }
 
-  const gutter = showNumbers ? `<div class="line-numbers" aria-hidden="true">${numbers.join('')}</div>` : '';
+  const gutter = showNumbers
+    ? `<div class="line-numbers" aria-hidden="true">${'<span></span>'.repeat(lineCount)}</div>`
+    : '';
   const overlay = highlights.length ? `<div class="highlight-lines" aria-hidden="true">${highlights.join('')}</div>` : '';
   return `<div class="code-block${showNumbers ? ' line-numbers-mode' : ''}">${overlay}${gutter}${code}</div>\n`;
 };

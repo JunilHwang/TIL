@@ -238,6 +238,8 @@ dialog ul { margin-bottom: 0; padding-left: 1.3rem; }
 .prose .line-numbers, .prose .highlight-lines { position: absolute; inset: 0; pointer-events: none; }
 .prose .line-numbers {
   z-index: 1;
+  counter-reset: code-line;
+  user-select: none;
   background: var(--code-bg);
   width: var(--code-gutter-width);
   padding-top: var(--code-padding-block);
@@ -245,7 +247,12 @@ dialog ul { margin-bottom: 0; padding-left: 1.3rem; }
   color: #9e9e9e;
   text-align: center;
 }
-.prose .line-numbers span { display: block; height: var(--code-line-height); }
+.prose .line-numbers span {
+  display: block;
+  height: var(--code-line-height);
+  counter-increment: code-line;
+}
+.prose .line-numbers span::before { content: counter(code-line); }
 .prose .highlight-lines span {
   position: absolute;
   inset-inline: 0;
