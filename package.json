@@ -1,33 +1,33 @@
 {
   "name": "junilhwang-today-i-learned",
   "version": "1.0.0",
-  "main": "index.js",
   "repository": "https://github.com/JunilHwang/TIL",
   "author": "junil-hwang <junil.h@kakao.com>",
   "scripts": {
-    "docs:dev": "node .vuepress/scripts/build-link-metadata.js && vuepress-vite dev",
-    "docs:build": "npm run build:metadata && vuepress-vite build",
-    "build:metadata": "node .vuepress/scripts/build-link-metadata.js",
-    "preview": "npx live-server .vuepress/dist --port=3000 --mount=/TIL:.vuepress/dist --open=/TIL/"
+    "docs:dev": "astro dev",
+    "docs:build": "astro build",
+    "build:metadata": "node scripts/build-link-metadata.cjs",
+    "preview": "astro preview"
   },
   "license": "MIT",
-  "devDependencies": {
-    "@vuepress/plugin-google-analytics": "^2.0.0-beta.46",
-    "@vuepress/plugin-pwa": "^2.0.0-beta.46",
-    "@vuepress/plugin-search": "^2.0.0-beta.46",
-    "glob": "^8.0.3",
-    "reveal.js": "^4.3.1",
-    "vuepress": "^2.0.0-beta.46",
-    "vuepress-plugin-demo-block": "^0.7.2",
-    "vuepress-plugin-feed2": "^2.0.0-alpha.33",
-    "vuepress-vite": "^2.0.0-beta.46"
-  },
   "dependencies": {
     "markdown-it-container": "^3.0.0",
     "markdown-it-plantuml": "^1.4.1",
     "markdown-it-task-lists": "^2.1.1",
     "markdown-it-underline": "^1.0.1",
-    "node-html-parser": "^7.0.1"
+    "node-html-parser": "^7.0.1",
+    "astro": "7.5.5",
+    "@astrojs/rss": "^4",
+    "glob": "^8.0.3",
+    "markdown-it": "^14",
+    "markdown-it-anchor": "^9",
+    "markdown-it-emoji": "^3",
+    "gray-matter": "^4",
+    "highlight.js": "^11",
+    "sass": "^1"
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": "^26.0.0"
+  }
 }

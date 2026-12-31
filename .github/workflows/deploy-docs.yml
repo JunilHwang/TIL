@@ -13,13 +13,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.MY_TOKEN }}
+          fetch-depth: 0
 
-      - uses: actions/setup-node@v3
+      - uses: pnpm/action-setup@v6
         with:
-          node-version: 18
+          standalone: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
 
       - run: |
           git config --global user.email "junil.h@kakao.com"
@@ -29,7 +34,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.MY_TOKEN }}
         run: |
-          npm install -g yarn
-          yarn install
+          pnpm install --frozen-lockfile
           sh deploy-by-workflow.sh "deploy"
-          

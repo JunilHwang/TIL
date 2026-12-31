@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getDocuments, getPosts, gitDate, sitePath } from '../lib/content.js';
+import { renderDocument } from '../lib/markdown.js';
+
+export function getStaticPaths() {
+  const documents = getDocuments();
+  const posts = getPosts(documents);
+  return documents.filter(page => page.path !== '/').map(page => ({
+    params: { slug: page.path.slice(1).replace(/\/$/, '') },
+    props: { page, posts, documents },
+  }));
+}
+
+const { page, posts, documents } = Astro.props;
+const { html, headings } = renderDocument(page);
+const depth = Number(page.data.sidebarDepth ?? 1);
+const toc = page.data.sidebar === false ? [] : headings.filter(heading => heading.level <= depth + 1);
+const featured = posts.find(post => post.path.includes('as-requirements-change') && post.path !== page.path);
+const matching = posts.filter(post => post !== featured && post.tags.some(tag => page.tags.includes(tag)));
+const current = matching.findIndex(post => post.path === page.path);
+const related = [
+  ...(featured ? [featured] : []),
+  ...matching.slice(Math.max(current - 5, 0), Math.max(current + 5, 9)).filter(post => post.path !== page.path),
+];
+const series = documents.filter(item => item.path !== '/' &&
+  item.path.replace(/[^/]+\/$/, '') === page.path.replace(/[^/]+\/$/, ''))
+  .sort((a, b) => a.path.localeCompare(b.path, 'en', { numeric: true }));
+const position = series.findIndex(item => item.path === page.path);
+const previous = page.data.prev === false || position < 1 ? undefined : series[position - 1];
+const next = page.data.next === false || position < 0 ? undefined : series[position + 1];
+const lastUpdated = page.data.lastUpdated === false ? undefined : gitDate(page.file);
+const updatedLabel = lastUpdated && new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeZone: 'Asia/Seoul' }).format(lastUpdated);
+---
+<Base page={page} path={page.path}>
+  {toc.length > 0 && <nav slot="sidebar" class="toc" aria-label="목차">
+    <strong>{page.title}</strong>
+    <ul>{toc.map(heading => <li style={`--depth:${heading.level - 2}`}>
+      <a href={`#${encodeURIComponent(heading.id)}`}>{heading.title}</a>
+    </li>)}</ul>
+  </nav>}
+  <main class="article-layout">
+    <div class="article-content">
+      <article class="prose">
+        {!/^\s*<h1[\s>]/i.test(html) && <h1>{page.title}</h1>}
+        <Fragment set:html={html} />
+      </article>
+      {page.tags.length > 0 && <div class="tags">{page.tags.map(tag => <a href={sitePath('/?tag=' + encodeURIComponent(tag))}>#{tag}</a>)}</div>}
+      {lastUpdated && <p class="last-updated">마지막 업데이트 <time datetime={lastUpdated.toISOString()}>{updatedLabel}</time></p>}
+      {(previous || next) && <nav aria-label="이전 글과 다음 글" class="article-nav">
+        {previous && <a href={previous.url}>← {previous.title}</a>}
+        {next && <a href={next.url}>{next.title} →</a>}
+      </nav>}
+      <div class="comments">
+        <script is:inline src="https://utteranc.es/client.js" repo="junilhwang/blog-comment"
+          issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
+      </div>
+      {related.length > 0 && <section class="related">
+        <h2>관련글</h2>
+        <div class="post-grid">{related.map((post, index) => <PostCard post={post} index={index} />)}</div>
+      </section>}
+    </div>
+  </main>
+</Base>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const items = links.flatMap(link => {
+    const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    return heading ? [{ heading, link }] : [];
+  });
+
+  if (items.length) {
+    let pending = false;
+    let active: HTMLAnchorElement | undefined;
+    function updateActiveHeading() {
+      const offset = document.querySelector('.site-header')!.getBoundingClientRect().bottom + 20;
+      let next: HTMLAnchorElement | undefined;
+      for (const { heading, link } of items) {
+        if (heading.getBoundingClientRect().top > offset) break;
+        next = link;
+      }
+      if (next !== active) {
+        active?.removeAttribute('aria-current');
+        next?.setAttribute('aria-current', 'location');
+        active = next;
+      }
+      pending = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(updateActiveHeading);
+    }, { passive: true });
+    window.addEventListener('resize', updateActiveHeading);
+    window.addEventListener('pageshow', updateActiveHeading);
+    updateActiveHeading();
+  }
+</script>

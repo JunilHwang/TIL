@@ -1,0 +1,151 @@
+---
+import { sitePath, siteName, siteDescription } from '../lib/content.js';
+import Search from '../components/Search.astro';
+import '../styles/site.css';
+import '../styles/link-preview.scss';
+import 'highlight.js/styles/github-dark.css';
+
+const { page, path = '/', title = page?.title ?? siteName, home = false } = Astro.props;
+const description = page?.description || siteDescription;
+const canonical = new URL(sitePath(path), Astro.site);
+const image = page?.thumbnail ? new URL(page.thumbnail, Astro.site).href : undefined;
+const avatar = 'https://avatars1.githubusercontent.com/u/18749057?s=460&v=4';
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      let savedTheme;
+      try { savedTheme = localStorage.getItem('vuepress-color-scheme'); } catch {}
+      document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : systemTheme.matches);
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === siteName ? title : `${title} | ${siteName}`}</title>
+    <meta name="description" content={description} />
+    {page?.data.keywords && <meta name="keywords" content={String(page.data.keywords)} />}
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:type" content={page ? 'article' : 'website'} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image} />}
+    <meta name="google-site-verification" content="sHfBWIoCUOYFXJ3b0ulN8jp9jpD8SEW5Wpxvlk-UABA" />
+    <link rel="icon" href={sitePath('/assets/favicons/favicon.ico')} />
+    <link rel="apple-touch-icon" href={sitePath('/assets/favicons/apple-icon-180x180.png')} />
+    <link rel="manifest" href={sitePath('/manifest.webmanifest')} />
+    <link rel="alternate" type="application/rss+xml" href={sitePath('/rss.xml')} title={siteName} />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Serif+KR&display=swap" />
+    {import.meta.env.PROD && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-CJPZ4K06KP"></script>}
+    {import.meta.env.PROD && <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-CJPZ4K06KP');
+      document.addEventListener('click', event => {
+        const link = event.target.closest?.('a[href]');
+        if (link) gtag('event', 'click', {
+          event_category: 'link',
+          event_label: link.href,
+          value: link.hostname === location.hostname ? 'internal' : 'external',
+        });
+      });
+    </script>}
+  </head>
+  <body class:list={{ 'home-page': home }}>
+    <header class="site-header">
+      <button class="menu-toggle" type="button" aria-label="메뉴" aria-controls="site-sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href={sitePath('/')} aria-label={siteName}>
+        <img src={avatar} alt="" width="35" height="35" />
+        <span class="site-name">{siteName}</span>
+      </a>
+      <div class="header-controls">
+        <nav class="desktop-nav" aria-label="주 메뉴">
+          <a href={sitePath('/')} aria-current={home ? 'page' : undefined}>Home</a>
+          <a href={sitePath('/About/')} aria-current={path === '/About/' ? 'page' : undefined}>About</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false">
+          <svg class="light-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="16" cy="16" r="5" /><path d="M16 2v5m0 18v5M2 16h5m18 0h5M6 6l4 4m12 12 4 4m0-20-4 4M10 22l-4 4" />
+          </svg>
+          <svg class="dark-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 4a12 12 0 1 0 13 16A14 14 0 0 1 15 4Z" />
+          </svg>
+        </button>
+        <Search />
+      </div>
+    </header>
+    <aside id="site-sidebar" class:list={['site-sidebar', { 'has-toc': Astro.slots.has('sidebar') }]}>
+      <nav class="mobile-nav" aria-label="주 메뉴">
+        <a href={sitePath('/')} aria-current={home ? 'page' : undefined}>Home</a>
+        <a href={sitePath('/About/')} aria-current={path === '/About/' ? 'page' : undefined}>About</a>
+      </nav>
+      <slot name="sidebar" />
+    </aside>
+    <button class="sidebar-backdrop" type="button" aria-label="메뉴 닫기" hidden></button>
+    <slot />
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copyright">Copyright © {new Date().getFullYear()} All Right <em>{siteName}</em></p>
+        <p class="footer-contact"><a href="mailto:junil.h@kakao.com">junil.h@kakao.com</a> .
+          <a href="tel:+821057644483">+82-10-5764-4483</a> .
+          <a href="https://github.com/junilhwang">GitHub</a> .
+          <a href="https://github.com/junilhwang/TIL/">Repository</a> .
+          <a href={sitePath('/rss.xml')}>RSS</a></p>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      const sidebar = document.querySelector<HTMLElement>('.site-sidebar')!;
+      const backdrop = document.querySelector<HTMLButtonElement>('.sidebar-backdrop')!;
+      const theme = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+      const desktop = matchMedia('(min-width: 1200px)');
+      const system = matchMedia('(prefers-color-scheme: dark)');
+
+      function toggleMenu(open: boolean) {
+        sidebar.classList.toggle('is-open', open);
+        menu.setAttribute('aria-expanded', String(open));
+        backdrop.hidden = !open;
+      }
+
+      menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      backdrop.addEventListener('click', () => toggleMenu(false));
+      sidebar.addEventListener('click', event => {
+        if ((event.target as Element).closest('a')) toggleMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          toggleMenu(false);
+          menu.focus();
+        }
+      });
+      desktop.addEventListener('change', () => toggleMenu(false));
+
+      function applyTheme(dark: boolean) {
+        document.documentElement.classList.toggle('dark', dark);
+        theme.setAttribute('aria-pressed', String(dark));
+      }
+
+      applyTheme(document.documentElement.classList.contains('dark'));
+      theme.addEventListener('click', () => {
+        const dark = !document.documentElement.classList.contains('dark');
+        applyTheme(dark);
+        try { localStorage.setItem('vuepress-color-scheme', dark ? 'dark' : 'light'); } catch {}
+      });
+      system.addEventListener('change', event => {
+        try {
+          if (localStorage.getItem('vuepress-color-scheme')) return;
+        } catch {}
+        applyTheme(event.matches);
+      });
+    </script>
+  </body>
+</html>
