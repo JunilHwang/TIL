@@ -1,178 +1,507 @@
-<!DOCTYPE html>
-<html lang="en-US">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="generator" content="VuePress 2.0.0-beta.46">
-    <style>
-      :root {
-        --c-bg: #fff;
-      }
-      html.dark {
-        --c-bg: #22272e;
-      }
-      html, body {
-        background-color: var(--c-bg);
-      }
-    </style>
-    <script>
-      const userMode = localStorage.getItem('vuepress-color-scheme');
-			const systemDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-			if (userMode === 'dark' || (userMode !== 'light' && systemDarkMode)) {
-				document.documentElement.classList.toggle('dark', true);
-			}
-    </script>
-    <meta property="og:title" content="객체지향의 기본 이론"><meta property="og:description" content="객체지향의 원칙과 객체지향을 사용하는 궁극적인 목표에 대해 기술합니다."><meta property="og:image" content="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760"><meta property="og:url" content="https://junilhwang.github.io/TIL/CodeSpitz/Object-Oriented-Javascript/01-Intro/"><meta property="og:type" content="article"><meta property="og:site_name" content="개발자 황준일"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="객체지향의 기본 이론"><meta name="twitter:description" content="객체지향의 원칙과 객체지향을 사용하는 궁극적인 목표에 대해 기술합니다."><meta name="twitter:image" content="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760"><script async src="https://www.googletagmanager.com/gtag/js?id=G-CJPZ4K06KP"></script><script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-CJPZ4K06KP');
-
-// 링크 클릭 이벤트 추적
-document.addEventListener('DOMContentLoaded', function() {
-  document.addEventListener('click', function(e) {
-    const link = e.target.closest('a');
-    if (link && link.href) {
-      const isExternal = link.hostname !== window.location.hostname;
-      gtag('event', 'click', {
-        event_category: 'link',
-        event_label: link.href,
-        value: isExternal ? 'external' : 'internal'
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      let savedTheme;
+      try { savedTheme = localStorage.getItem('vuepress-color-scheme'); } catch {}
+      document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : systemTheme.matches);
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><title>객체지향의 기본 이론 | 개발자 황준일</title><meta name="description" content="객체지향의 원칙과 객체지향을 사용하는 궁극적인 목표에 대해 기술합니다."><link rel="canonical" href="https://junilhwang.github.io/TIL/CodeSpitz/Object-Oriented-Javascript/01-Intro/"><meta property="og:title" content="객체지향의 기본 이론"><meta property="og:description" content="객체지향의 원칙과 객체지향을 사용하는 궁극적인 목표에 대해 기술합니다."><meta property="og:url" content="https://junilhwang.github.io/TIL/CodeSpitz/Object-Oriented-Javascript/01-Intro/"><meta property="og:site_name" content="개발자 황준일"><meta property="og:type" content="article"><meta property="og:image" content="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="객체지향의 기본 이론"><meta name="twitter:description" content="객체지향의 원칙과 객체지향을 사용하는 궁극적인 목표에 대해 기술합니다."><meta name="twitter:image" content="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760"><meta name="google-site-verification" content="sHfBWIoCUOYFXJ3b0ulN8jp9jpD8SEW5Wpxvlk-UABA"><link rel="icon" href="/TIL/assets/favicons/favicon.ico"><link rel="apple-touch-icon" href="/TIL/assets/favicons/apple-icon-180x180.png"><link rel="manifest" href="/TIL/manifest.webmanifest"><link rel="alternate" type="application/rss+xml" href="/TIL/rss.xml" title="개발자 황준일"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Serif+KR&display=swap"><script async src="https://www.googletagmanager.com/gtag/js?id=G-CJPZ4K06KP"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-CJPZ4K06KP');
+      document.addEventListener('click', event => {
+        const link = event.target.closest?.('a[href]');
+        if (link) gtag('event', 'click', {
+          event_category: 'link',
+          event_label: link.href,
+          value: link.hostname === location.hostname ? 'internal' : 'external',
+        });
       });
-    }
-  });
-});
-</script><meta name="google-site-verification" content="sHfBWIoCUOYFXJ3b0ulN8jp9jpD8SEW5Wpxvlk-UABA"><link rel="apple-touch-icon" sizes="180x180" href="/TIL/assets/favicons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/TIL/assets/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/TIL/assets/favicons/favicon-16x16.png"><link rel="manifest" href="/TIL/manifest.webmanifest"><link rel="mask-icon" href="/TIL/assets/favicons/safari-pinned-tab.svg" color="#3a0839"><link rel="shortcut icon" href="/TIL/assets/favicons/favicon.ico"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Serif+KR&display=swap"><meta name="msapplication-TileColor" content="#3a0839"><meta name="msapplication-config" content="/TIL/browserconfig.xml"><meta name="theme-color" content="#ffffff"><title>객체지향의 기본 이론 | 개발자 황준일</title><meta name="description" content="객체지향의 원칙과 객체지향을 사용하는 궁극적인 목표에 대해 기술합니다.">
-    <link rel="modulepreload" href="/TIL/assets/app.61259c7f.js"><link rel="modulepreload" href="/TIL/assets/index.html.5131c73d.js"><link rel="modulepreload" href="/TIL/assets/index.html.2f632445.js"><link rel="prefetch" href="/TIL/assets/index.html.f54c783a.js"><link rel="prefetch" href="/TIL/assets/index.html.642a95d8.js"><link rel="prefetch" href="/TIL/assets/index.html.23bed00b.js"><link rel="prefetch" href="/TIL/assets/index.html.d8378804.js"><link rel="prefetch" href="/TIL/assets/index.html.b274924f.js"><link rel="prefetch" href="/TIL/assets/index.html.57a356e9.js"><link rel="prefetch" href="/TIL/assets/index.html.efe84ab1.js"><link rel="prefetch" href="/TIL/assets/index.html.e8990923.js"><link rel="prefetch" href="/TIL/assets/index.html.27be0049.js"><link rel="prefetch" href="/TIL/assets/index.html.299144ec.js"><link rel="prefetch" href="/TIL/assets/index.html.bd508240.js"><link rel="prefetch" href="/TIL/assets/index.html.47b6ae5d.js"><link rel="prefetch" href="/TIL/assets/index.html.6f6b9ea2.js"><link rel="prefetch" href="/TIL/assets/index.html.29de42bd.js"><link rel="prefetch" href="/TIL/assets/index.html.78289c34.js"><link rel="prefetch" href="/TIL/assets/index.html.552fd116.js"><link rel="prefetch" href="/TIL/assets/index.html.8308e3d7.js"><link rel="prefetch" href="/TIL/assets/index.html.fce94005.js"><link rel="prefetch" href="/TIL/assets/index.html.5c621c2d.js"><link rel="prefetch" href="/TIL/assets/index.html.8be01c21.js"><link rel="prefetch" href="/TIL/assets/index.html.85982285.js"><link rel="prefetch" href="/TIL/assets/index.html.9d8b3eef.js"><link rel="prefetch" href="/TIL/assets/index.html.63b5ffab.js"><link rel="prefetch" href="/TIL/assets/index.html.ceedf73d.js"><link rel="prefetch" href="/TIL/assets/index.html.08a9c21e.js"><link rel="prefetch" href="/TIL/assets/index.html.f009ad07.js"><link rel="prefetch" href="/TIL/assets/index.html.95a739e0.js"><link rel="prefetch" href="/TIL/assets/index.html.961f4c87.js"><link rel="prefetch" href="/TIL/assets/index.html.ca582387.js"><link rel="prefetch" href="/TIL/assets/index.html.ece677a8.js"><link rel="prefetch" href="/TIL/assets/index.html.dfab7ec1.js"><link rel="prefetch" href="/TIL/assets/index.html.1fda3ae7.js"><link rel="prefetch" href="/TIL/assets/index.html.6d0c768a.js"><link rel="prefetch" href="/TIL/assets/index.html.85344eff.js"><link rel="prefetch" href="/TIL/assets/index.html.bd6d6287.js"><link rel="prefetch" href="/TIL/assets/index.html.8ac74a0d.js"><link rel="prefetch" href="/TIL/assets/index.html.1b3bfd3a.js"><link rel="prefetch" href="/TIL/assets/index.html.79e39b17.js"><link rel="prefetch" href="/TIL/assets/index.html.555a3d3a.js"><link rel="prefetch" href="/TIL/assets/index.html.659376e1.js"><link rel="prefetch" href="/TIL/assets/index.html.06747bb4.js"><link rel="prefetch" href="/TIL/assets/index.html.40f1f9a5.js"><link rel="prefetch" href="/TIL/assets/index.html.ab500ddf.js"><link rel="prefetch" href="/TIL/assets/index.html.c431b4d0.js"><link rel="prefetch" href="/TIL/assets/index.html.de4ed3c5.js"><link rel="prefetch" href="/TIL/assets/index.html.c137856d.js"><link rel="prefetch" href="/TIL/assets/index.html.9f0f616b.js"><link rel="prefetch" href="/TIL/assets/index.html.4bd266b1.js"><link rel="prefetch" href="/TIL/assets/index.html.4f746602.js"><link rel="prefetch" href="/TIL/assets/index.html.99105ac0.js"><link rel="prefetch" href="/TIL/assets/index.html.2016dd4f.js"><link rel="prefetch" href="/TIL/assets/index.html.62180d38.js"><link rel="prefetch" href="/TIL/assets/index.html.169549c0.js"><link rel="prefetch" href="/TIL/assets/index.html.3027229f.js"><link rel="prefetch" href="/TIL/assets/index.html.51840a06.js"><link rel="prefetch" href="/TIL/assets/index.html.d11a88e5.js"><link rel="prefetch" href="/TIL/assets/index.html.31559dbd.js"><link rel="prefetch" href="/TIL/assets/index.html.a4dd0e2f.js"><link rel="prefetch" href="/TIL/assets/index.html.f643598b.js"><link rel="prefetch" href="/TIL/assets/index.html.8070e1a7.js"><link rel="prefetch" href="/TIL/assets/index.html.7dab7566.js"><link rel="prefetch" href="/TIL/assets/index.html.23bbeb1e.js"><link rel="prefetch" href="/TIL/assets/index.html.d7a4cd0b.js"><link rel="prefetch" href="/TIL/assets/index.html.f000f7ec.js"><link rel="prefetch" href="/TIL/assets/index.html.8bebd73f.js"><link rel="prefetch" href="/TIL/assets/index.html.26da8084.js"><link rel="prefetch" href="/TIL/assets/index.html.3bfa0576.js"><link rel="prefetch" href="/TIL/assets/index.html.aabc9cc3.js"><link rel="prefetch" href="/TIL/assets/index.html.3e2689ea.js"><link rel="prefetch" href="/TIL/assets/index.html.4fa4aaeb.js"><link rel="prefetch" href="/TIL/assets/index.html.bdaf3d78.js"><link rel="prefetch" href="/TIL/assets/index.html.0f337dbc.js"><link rel="prefetch" href="/TIL/assets/index.html.1bf3033b.js"><link rel="prefetch" href="/TIL/assets/index.html.07c99a3f.js"><link rel="prefetch" href="/TIL/assets/index.html.72c8616e.js"><link rel="prefetch" href="/TIL/assets/404.html.0f07aaf0.js"><link rel="prefetch" href="/TIL/assets/index.html.1367bb86.js"><link rel="prefetch" href="/TIL/assets/index.html.3b6a5b97.js"><link rel="prefetch" href="/TIL/assets/index.html.d9ac265f.js"><link rel="prefetch" href="/TIL/assets/index.html.b1bb5996.js"><link rel="prefetch" href="/TIL/assets/index.html.f11f897f.js"><link rel="prefetch" href="/TIL/assets/index.html.ad42a6c1.js"><link rel="prefetch" href="/TIL/assets/index.html.42a908ae.js"><link rel="prefetch" href="/TIL/assets/index.html.b7e4dd2e.js"><link rel="prefetch" href="/TIL/assets/index.html.1f43d6d3.js"><link rel="prefetch" href="/TIL/assets/index.html.d388d396.js"><link rel="prefetch" href="/TIL/assets/index.html.ddcaac77.js"><link rel="prefetch" href="/TIL/assets/index.html.984c837b.js"><link rel="prefetch" href="/TIL/assets/index.html.69c72a34.js"><link rel="prefetch" href="/TIL/assets/index.html.54a9f37d.js"><link rel="prefetch" href="/TIL/assets/index.html.70dda497.js"><link rel="prefetch" href="/TIL/assets/index.html.3bc70797.js"><link rel="prefetch" href="/TIL/assets/index.html.007c4375.js"><link rel="prefetch" href="/TIL/assets/index.html.5ebfd13d.js"><link rel="prefetch" href="/TIL/assets/index.html.ec6287e0.js"><link rel="prefetch" href="/TIL/assets/index.html.449e01ba.js"><link rel="prefetch" href="/TIL/assets/index.html.e7b44a0f.js"><link rel="prefetch" href="/TIL/assets/index.html.5b4e15c6.js"><link rel="prefetch" href="/TIL/assets/index.html.2f3802c7.js"><link rel="prefetch" href="/TIL/assets/index.html.59ee2c65.js"><link rel="prefetch" href="/TIL/assets/index.html.3f57e6df.js"><link rel="prefetch" href="/TIL/assets/index.html.eef64d56.js"><link rel="prefetch" href="/TIL/assets/index.html.f22c6062.js"><link rel="prefetch" href="/TIL/assets/index.html.a0aae340.js"><link rel="prefetch" href="/TIL/assets/index.html.9938ba7e.js"><link rel="prefetch" href="/TIL/assets/index.html.da8a3d47.js"><link rel="prefetch" href="/TIL/assets/index.html.b7758811.js"><link rel="prefetch" href="/TIL/assets/index.html.03a6a6a9.js"><link rel="prefetch" href="/TIL/assets/index.html.1b77b8d8.js"><link rel="prefetch" href="/TIL/assets/index.html.b46148fd.js"><link rel="prefetch" href="/TIL/assets/index.html.2c07607b.js"><link rel="prefetch" href="/TIL/assets/index.html.794b0b06.js"><link rel="prefetch" href="/TIL/assets/index.html.062f73f2.js"><link rel="prefetch" href="/TIL/assets/index.html.41e7d9da.js"><link rel="prefetch" href="/TIL/assets/index.html.0225b4af.js"><link rel="prefetch" href="/TIL/assets/index.html.f1de4959.js"><link rel="prefetch" href="/TIL/assets/index.html.d76a4c6f.js"><link rel="prefetch" href="/TIL/assets/index.html.fb513578.js"><link rel="prefetch" href="/TIL/assets/index.html.e6a295d2.js"><link rel="prefetch" href="/TIL/assets/index.html.d38a8208.js"><link rel="prefetch" href="/TIL/assets/index.html.a3876e79.js"><link rel="prefetch" href="/TIL/assets/index.html.409232e6.js"><link rel="prefetch" href="/TIL/assets/index.html.8df1116b.js"><link rel="prefetch" href="/TIL/assets/index.html.dfe7513e.js"><link rel="prefetch" href="/TIL/assets/index.html.5eb010ed.js"><link rel="prefetch" href="/TIL/assets/index.html.9d9f8fef.js"><link rel="prefetch" href="/TIL/assets/index.html.76150350.js"><link rel="prefetch" href="/TIL/assets/index.html.8bea17ee.js"><link rel="prefetch" href="/TIL/assets/index.html.7755d173.js"><link rel="prefetch" href="/TIL/assets/index.html.c7ff1602.js"><link rel="prefetch" href="/TIL/assets/index.html.fd90361e.js"><link rel="prefetch" href="/TIL/assets/index.html.6854644a.js"><link rel="prefetch" href="/TIL/assets/index.html.8b1fb887.js"><link rel="prefetch" href="/TIL/assets/index.html.50de2d13.js"><link rel="prefetch" href="/TIL/assets/index.html.f79f50b3.js"><link rel="prefetch" href="/TIL/assets/index.html.b2c2b960.js"><link rel="prefetch" href="/TIL/assets/index.html.38d38e04.js"><link rel="prefetch" href="/TIL/assets/index.html.85c3b7f1.js"><link rel="prefetch" href="/TIL/assets/index.html.0bf992cb.js"><link rel="prefetch" href="/TIL/assets/index.html.c7702e1f.js"><link rel="prefetch" href="/TIL/assets/index.html.62de644e.js"><link rel="prefetch" href="/TIL/assets/index.html.64a62d6d.js"><link rel="prefetch" href="/TIL/assets/index.html.0f948ccb.js"><link rel="prefetch" href="/TIL/assets/index.html.597de6a1.js"><link rel="prefetch" href="/TIL/assets/index.html.f24ead3d.js"><link rel="prefetch" href="/TIL/assets/index.html.73671e0c.js"><link rel="prefetch" href="/TIL/assets/index.html.533f03e3.js"><link rel="prefetch" href="/TIL/assets/index.html.6deea2d6.js"><link rel="prefetch" href="/TIL/assets/index.html.da92019d.js"><link rel="prefetch" href="/TIL/assets/index.html.8a644a67.js"><link rel="prefetch" href="/TIL/assets/index.html.dd37c1cf.js"><link rel="prefetch" href="/TIL/assets/404.html.963d30d9.js"><link rel="prefetch" href="/TIL/assets/404.c60a6936.js"><link rel="prefetch" href="/TIL/assets/Layout.2f26a875.js">
-    <link rel="stylesheet" href="/TIL/assets/style.e3ca8ef7.css">
-  </head>
-  <body>
-    <div id="app"><!--[--><!--[--><div class="theme-container"><!--[--><header class="navbar"><div class="toggle-sidebar-button" title="toggle sidebar" aria-expanded="false" role="button" tabindex="0"><div class="icon" aria-hidden="true"><span></span><span></span><span></span></div></div><span><a href="/TIL/" class=""><img class="logo" src="https://avatars1.githubusercontent.com/u/18749057?s=460&amp;v=4" alt="개발자 황준일"><span class="site-name can-hide">개발자 황준일</span></a></span><div class="navbar-items-wrapper" style=""><!--[--><!--]--><nav class="navbar-items can-hide"><!--[--><div class="navbar-item"><a href="/TIL/" class="" aria-label="Home"><!--[--><!--]--> Home <!--[--><!--]--></a></div><div class="navbar-item"><a href="/TIL/About/" class="" aria-label="About"><!--[--><!--]--> About <!--[--><!--]--></a></div><!--]--></nav><!--[--><!--]--><button class="toggle-dark-button" title="toggle dark mode"><svg style="" class="icon" focusable="false" viewBox="0 0 32 32"><path d="M16 12.005a4 4 0 1 1-4 4a4.005 4.005 0 0 1 4-4m0-2a6 6 0 1 0 6 6a6 6 0 0 0-6-6z" fill="currentColor"></path><path d="M5.394 6.813l1.414-1.415l3.506 3.506L8.9 10.318z" fill="currentColor"></path><path d="M2 15.005h5v2H2z" fill="currentColor"></path><path d="M5.394 25.197L8.9 21.691l1.414 1.415l-3.506 3.505z" fill="currentColor"></path><path d="M15 25.005h2v5h-2z" fill="currentColor"></path><path d="M21.687 23.106l1.414-1.415l3.506 3.506l-1.414 1.414z" fill="currentColor"></path><path d="M25 15.005h5v2h-5z" fill="currentColor"></path><path d="M21.687 8.904l3.506-3.506l1.414 1.415l-3.506 3.505z" fill="currentColor"></path><path d="M15 2.005h2v5h-2z" fill="currentColor"></path></svg><svg style="display:none;" class="icon" focusable="false" viewBox="0 0 32 32"><path d="M13.502 5.414a15.075 15.075 0 0 0 11.594 18.194a11.113 11.113 0 0 1-7.975 3.39c-.138 0-.278.005-.418 0a11.094 11.094 0 0 1-3.2-21.584M14.98 3a1.002 1.002 0 0 0-.175.016a13.096 13.096 0 0 0 1.825 25.981c.164.006.328 0 .49 0a13.072 13.072 0 0 0 10.703-5.555a1.01 1.01 0 0 0-.783-1.565A13.08 13.08 0 0 1 15.89 4.38A1.015 1.015 0 0 0 14.98 3z" fill="currentColor"></path></svg></button><form class="search-box" role="search"><input type="search" autocomplete="off" spellcheck="false" value><!----></form></div></header><!--]--><div class="sidebar-mask"></div><!--[--><aside class="sidebar"><nav class="navbar-items"><!--[--><div class="navbar-item"><a href="/TIL/" class="" aria-label="Home"><!--[--><!--]--> Home <!--[--><!--]--></a></div><div class="navbar-item"><a href="/TIL/About/" class="" aria-label="About"><!--[--><!--]--> About <!--[--><!--]--></a></div><!--]--></nav><!--[--><!--]--><ul class="sidebar-items"><!--[--><li><p tabindex="0" class="sidebar-item sidebar-heading">객체지향의 기본 이론 <!----></p><ul style="" class="sidebar-item-children"><!--[--><li><a aria-current="page" href="/TIL/CodeSpitz/Object-Oriented-Javascript/01-Intro/#value-vs-identifier" class="router-link-active router-link-exact-active sidebar-item" aria-label="Value vs Identifier"><!--[--><!--]--> Value vs Identifier <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/CodeSpitz/Object-Oriented-Javascript/01-Intro/#polymorphism" class="router-link-active router-link-exact-active sidebar-item" aria-label="Polymorphism"><!--[--><!--]--> Polymorphism <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/CodeSpitz/Object-Oriented-Javascript/01-Intro/#object-essentials" class="router-link-active router-link-exact-active sidebar-item" aria-label="Object Essentials"><!--[--><!--]--> Object Essentials <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/CodeSpitz/Object-Oriented-Javascript/01-Intro/#solid-원칙" class="router-link-active router-link-exact-active sidebar-item" aria-label="SOLID 원칙"><!--[--><!--]--> SOLID 원칙 <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/CodeSpitz/Object-Oriented-Javascript/01-Intro/#message" class="router-link-active router-link-exact-active sidebar-item" aria-label="Message"><!--[--><!--]--> Message <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/CodeSpitz/Object-Oriented-Javascript/01-Intro/#dependency" class="router-link-active router-link-exact-active sidebar-item" aria-label="Dependency"><!--[--><!--]--> Dependency <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/CodeSpitz/Object-Oriented-Javascript/01-Intro/#ioc-inversion-of-control-제어역전" class="router-link-active router-link-exact-active sidebar-item" aria-label="IoC(Inversion of Control, 제어역전)"><!--[--><!--]--> IoC(Inversion of Control, 제어역전) <!--[--><!--]--></a><!----></li><!--]--></ul></li><!--]--></ul><!--[--><!--]--></aside><!--]--><!--[--><main class="page"><!--[--><!--]--><div class="theme-default-content"><!--[--><!--]--><div><h1 id="객체지향의-기본-이론" tabindex="-1"><a class="header-anchor" href="#객체지향의-기본-이론" aria-hidden="true">#</a> 객체지향의 기본 이론</h1><div class="custom-container tip"><p class="custom-container-title">해당 포스트는 아래의 내용들을 토대로 정리한 것입니다.</p><p><a href="https://www.youtube.com/watch?v=E9NZ0YEZrYU&amp;t=3914s" target="_blank" rel="noopener noreferrer">코드스피츠 86기 1회차 동영상<span><svg class="external-link-icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewbox="0 0 100 100" width="15" height="15"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></p></div><p>객체지향을 사용하는 목적과 원칙들에 대해 살펴보자.</p><h2 id="value-vs-identifier" tabindex="-1"><a class="header-anchor" href="#value-vs-identifier" aria-hidden="true">#</a> Value vs Identifier</h2><ul><li>Value Context <ul><li>함수지향</li><li>메모리와 상관없이 값 자체를 본다.</li></ul></li><li>Identifier Context <ul><li>객체지향</li><li>값이 아닌 메모리 주소를 본다.</li></ul></li></ul><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">const</span> a <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token literal-property property">a</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token literal-property property">b</span><span class="token operator">:</span> <span class="token number">5</span> <span class="token punctuation">}</span>
-<span class="token keyword">const</span> b <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token literal-property property">a</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token literal-property property">b</span><span class="token operator">:</span> <span class="token number">5</span> <span class="token punctuation">}</span>
+    </script><link rel="stylesheet" href="/TIL/_astro/Base.C4264gd5.css"></head><body><header class="site-header"><button class="menu-toggle" type="button" aria-label="메뉴" aria-controls="site-sidebar" aria-expanded="false"><span></span><span></span><span></span></button><a class="brand" href="/TIL/" aria-label="개발자 황준일"><img src="https://avatars1.githubusercontent.com/u/18749057?s=460&amp;v=4" alt="" width="35" height="35"><span class="site-name">개발자 황준일</span></a><div class="header-controls"><nav class="desktop-nav" aria-label="주 메뉴"><a href="/TIL/">Home</a><a href="/TIL/About/">About</a></nav><button class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false"><svg class="light-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="5"></circle><path d="M16 2v5m0 18v5M2 16h5m18 0h5M6 6l4 4m12 12 4 4m0-20-4 4M10 22l-4 4"></path></svg><svg class="dark-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4a12 12 0 1 0 13 16A14 14 0 0 1 15 4Z"></path></svg></button><til-search data-index="/TIL/search.json"><button type="button" class="search-open" aria-label="검색"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 5 5"></path></svg></button><dialog aria-labelledby="search-label"><form method="dialog"><button class="search-close" aria-label="검색 닫기">×</button></form><label id="search-label" for="search-query">문서 검색</label><input id="search-query" type="search" autocomplete="off" placeholder="제목, 태그, 목차 검색"><p role="status" aria-live="polite"></p><ul></ul></dialog></til-search><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`dialog`),t=this.querySelector(`input`),n=this.querySelector(`p`),r=this.querySelector(`ul`),i,a=()=>i??=fetch(this.dataset.index).then(e=>{if(!e.ok)throw Error(String(e.status));return e.json()}).catch(e=>{throw i=void 0,e});this.querySelector(`button`).addEventListener(`click`,()=>{e.showModal(),t.focus()}),t.addEventListener(`input`,async()=>{let e=t.value.toLowerCase().normalize(`NFC`).trim();if(r.replaceChildren(),n.textContent=``,e)try{let i=await a();if(e!==t.value.toLowerCase().normalize(`NFC`).trim())return;let o=e.split(/\s+/),s=i.filter(e=>o.every(t=>e.text.includes(t))).slice(0,15);n.textContent=s.length?``:`검색 결과가 없습니다.`;for(let e of s){let t=document.createElement(`li`),n=document.createElement(`a`);n.href=e.url,n.textContent=e.title,t.append(n),r.append(t)}}catch{n.textContent=`검색 목록을 불러오지 못했습니다. 다시 입력해 주세요.`}})}};customElements.define(`til-search`,e);</script></div></header><aside id="site-sidebar" class="site-sidebar has-toc"><nav class="mobile-nav" aria-label="주 메뉴"><a href="/TIL/">Home</a><a href="/TIL/About/">About</a></nav><nav class="toc" aria-label="목차"><strong>객체지향의 기본 이론</strong><ul><li style="--depth:0"><a href="#value-vs-identifier">Value vs Identifier</a></li><li style="--depth:0"><a href="#polymorphism">Polymorphism</a></li><li style="--depth:0"><a href="#object-essentials">Object Essentials</a></li><li style="--depth:0"><a href="#solid-%E1%84%8B%E1%85%AF%E1%86%AB%E1%84%8E%E1%85%B5%E1%86%A8">SOLID 원칙</a></li><li style="--depth:0"><a href="#message">Message</a></li><li style="--depth:0"><a href="#dependency">Dependency</a></li><li style="--depth:0"><a href="#ioc-inversion-of-control-%E1%84%8C%E1%85%A6%E1%84%8B%E1%85%A5%E1%84%8B%E1%85%A7%E1%86%A8%E1%84%8C%E1%85%A5%E1%86%AB">IoC(Inversion of Control, 제어역전)</a></li></ul></nav></aside><button class="sidebar-backdrop" type="button" aria-label="메뉴 닫기" hidden></button><main class="article-layout"><div class="article-content"><article class="prose"><h1 id="객체지향의-기본-이론" tabindex="-1"><a class="header-anchor" href="#객체지향의-기본-이론" aria-hidden="true">#</a> 객체지향의 기본 이론</h1>
+<div class="custom-container tip"><p class="custom-container-title">해당 포스트는 아래의 내용들을 토대로 정리한 것입니다.</p>
+<p><a href="https://www.youtube.com/watch?v=E9NZ0YEZrYU&t=3914s">코드스피츠 86기 1회차 동영상</a></p>
+</div>
+<p>객체지향을 사용하는 목적과 원칙들에 대해 살펴보자.</p>
+<h2 id="value-vs-identifier" tabindex="-1"><a class="header-anchor" href="#value-vs-identifier" aria-hidden="true">#</a> Value vs Identifier</h2>
+<ul>
+<li>Value Context
+<ul>
+<li>함수지향</li>
+<li>메모리와 상관없이 값 자체를 본다.</li>
+</ul>
+</li>
+<li>Identifier Context
+<ul>
+<li>객체지향</li>
+<li>값이 아닌 메모리 주소를 본다.</li>
+</ul>
+</li>
+</ul>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">const</span> a = { <span class="hljs-attr">a</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">b</span>: <span class="hljs-number">5</span> }
+<span class="hljs-keyword">const</span> b = { <span class="hljs-attr">a</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">b</span>: <span class="hljs-number">5</span> }
 
-<span class="token comment">// Identifier Context</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>a <span class="token operator">===</span> b<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// false.</span>
+<span class="hljs-comment">// Identifier Context</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a === b); <span class="hljs-comment">// false.</span>
 
-<span class="token comment">// Value Context</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token constant">JSON</span><span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span> <span class="token operator">===</span> <span class="token constant">JSON</span><span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// true</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>객체지향은 항상 Identifier를 인자로 받아야 한다. 즉, 숫자를 받으면 안 된다.</p><p>객체지향에서 값을 받는 것은 오직 <code>생성자</code> 밖에 없다.</p><h3 id="value의-특징" tabindex="-1"><a class="header-anchor" href="#value의-특징" aria-hidden="true">#</a> Value의 특징</h3><ul><li>끝 없는 복사본</li><li>상태 변화에 안전(강제적으로) <ul><li>상태가 변할 수 없다</li><li><code>3 + 1 = 4</code> : 3과 1은 그대로 있고 4가 만들어진다.</li></ul></li><li>연산을 기반으로 로직을 전개한다. <ul><li>복잡한 도메인을 포현하는 연산은 굉장히 어렵다</li><li>영화표를 계산하는 방법 : 조조 + 할인카드 + 청소년 + 통신사 할인 = ?</li><li>연산을 구현할 수 있다는 자신감이 있어야 한다.</li></ul></li></ul><h3 id="identifier의-특징" tabindex="-1"><a class="header-anchor" href="#identifier의-특징" aria-hidden="true">#</a> Identifier의 특징</h3><ul><li>하나의 원본</li><li>상태 변화를 내부에서 책임짐 <ul><li>평소엔 정상인데 술을 먹더니 꽐라가 된다(?)</li><li>정상이든 꽐라든 해야할 일은 할 수 있도록 만들어야 한다.</li></ul></li><li>메세지를 기반으로 로직을 전개 → 로직을 위임할 수 있다</li></ul><div class="custom-container tip"><p class="custom-container-title">TIP</p><p>객체지향은 값을 사용하면 안 된다.</p></div><h2 id="polymorphism" tabindex="-1"><a class="header-anchor" href="#polymorphism" aria-hidden="true">#</a> Polymorphism</h2><p>Polymorphism(다형성) = 대체가능성 + 내적일관성</p><ul><li>확장된 객체는 원본으로 대체 가능하다</li><li>생성 시점의 타입이 내부에 일관성 있게 참조된다.</li></ul><p>위에 대한 예는 다음과 같다.</p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">const</span> Worker <span class="token operator">=</span> <span class="token keyword">class</span> <span class="token punctuation">{</span>
-  <span class="token function">run</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">&#39;working&#39;</span><span class="token punctuation">)</span> <span class="token punctuation">}</span>
-  <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">run</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
+<span class="hljs-comment">// Value Context</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(a) === <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(b)); <span class="hljs-comment">// true</span>
+</code></pre>
+</div>
+<p>객체지향은 항상 Identifier를 인자로 받아야 한다. 즉, 숫자를 받으면 안 된다.</p>
+<p>객체지향에서 값을 받는 것은 오직 <code>생성자</code> 밖에 없다.</p>
+<h3 id="value의-특징" tabindex="-1"><a class="header-anchor" href="#value의-특징" aria-hidden="true">#</a> Value의 특징</h3>
+<ul>
+<li>끝 없는 복사본</li>
+<li>상태 변화에 안전(강제적으로)
+<ul>
+<li>상태가 변할 수 없다</li>
+<li><code>3 + 1 = 4</code> : 3과 1은 그대로 있고 4가 만들어진다.</li>
+</ul>
+</li>
+<li>연산을 기반으로 로직을 전개한다.
+<ul>
+<li>복잡한 도메인을 포현하는 연산은 굉장히 어렵다</li>
+<li>영화표를 계산하는 방법 : 조조 + 할인카드 + 청소년 + 통신사 할인 = ?</li>
+<li>연산을 구현할 수 있다는 자신감이 있어야 한다.</li>
+</ul>
+</li>
+</ul>
+<h3 id="identifier의-특징" tabindex="-1"><a class="header-anchor" href="#identifier의-특징" aria-hidden="true">#</a> Identifier의 특징</h3>
+<ul>
+<li>하나의 원본</li>
+<li>상태 변화를 내부에서 책임짐
+<ul>
+<li>평소엔 정상인데 술을 먹더니 꽐라가 된다(?)</li>
+<li>정상이든 꽐라든 해야할 일은 할 수 있도록 만들어야 한다.</li>
+</ul>
+</li>
+<li>메세지를 기반으로 로직을 전개 → 로직을 위임할 수 있다</li>
+</ul>
+<div class="custom-container tip"><p class="custom-container-title">TIP</p>
+<p>객체지향은 값을 사용하면 안 된다.</p>
+</div>
+<h2 id="polymorphism" tabindex="-1"><a class="header-anchor" href="#polymorphism" aria-hidden="true">#</a> Polymorphism</h2>
+<p>Polymorphism(다형성) = 대체가능성 + 내적일관성</p>
+<ul>
+<li>확장된 객체는 원본으로 대체 가능하다</li>
+<li>생성 시점의 타입이 내부에 일관성 있게 참조된다.</li>
+</ul>
+<p>위에 대한 예는 다음과 같다.</p>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">const</span> <span class="hljs-title class_">Worker</span> = <span class="hljs-keyword">class</span> {
+  <span class="hljs-title function_">run</span>(<span class="hljs-params"></span>) { <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;working&#x27;</span>) }
+  <span class="hljs-title function_">print</span>(<span class="hljs-params"></span>) { <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">run</span>() }
+}
 
-<span class="token comment">// Overriding</span>
-<span class="token keyword">const</span> HardWorker <span class="token operator">=</span> <span class="token keyword">class</span> <span class="token class-name">extends</span> Worker <span class="token punctuation">{</span>
-  <span class="token function">run</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">&#39;HardWorking&#39;</span><span class="token punctuation">)</span> <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
+<span class="hljs-comment">// Overriding</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">HardWorker</span> = <span class="hljs-keyword">class</span> <span class="hljs-title class_">extends</span> <span class="hljs-title class_">Worker</span> {
+  <span class="hljs-title function_">run</span>(<span class="hljs-params"></span>) { <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;HardWorking&#x27;</span>) }
+}
 
-<span class="token keyword">const</span> worker <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">HardWorker</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>이 코드에 대한 객체지향의 개념은 다음과 같다.</p><div class="custom-container tip"><p class="custom-container-title">대체가능성(substitution)</p><p>확장된 class는 대상 class를 대체할 수 있다(자식은 부모를 대체할 수 있다)</p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code>console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>worker <span class="token keyword">instanceof</span> <span class="token class-name">Worker</span><span class="token punctuation">)</span> <span class="token comment">// true. 대체가능성</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div></div></div></div><div class="custom-container tip"><p class="custom-container-title">내적일관성(internal identity)</p><p>어떠한 경우에도 태어났을 때의 원본 클래스를 유지한다.</p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code>worker<span class="token punctuation">.</span><span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token comment">// HardWorker의 print. 내적일관성</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div></div></div></div><div class="custom-container tip"><p class="custom-container-title">Polymorphism of Prototype</p><p>javascript는 <code>prototype</code>을 이용해서 대체가능성과 내적일관성을 유지한다.</p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code>console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>worker<span class="token punctuation">.</span>__proto__ <span class="token operator">===</span> <span class="token class-name">HardWorker</span><span class="token punctuation">.</span>prototype<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// true</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token class-name">HardWorker</span><span class="token punctuation">.</span>prototype<span class="token punctuation">.</span>__proto__ <span class="token operator">===</span> <span class="token class-name">Worker</span><span class="token punctuation">.</span>prototype<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// true</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token class-name">Worker</span><span class="token punctuation">.</span>prototype<span class="token punctuation">.</span>__proto__ <span class="token operator">===</span> <span class="token class-name">Object</span><span class="token punctuation">.</span>prototype<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// true</span>
+<span class="hljs-keyword">const</span> worker = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HardWorker</span>()
+</code></pre>
+</div>
+<p>이 코드에 대한 객체지향의 개념은 다음과 같다.</p>
+<div class="custom-container tip"><p class="custom-container-title">대체가능성(substitution)</p>
+<p>확장된 class는 대상 class를 대체할 수 있다(자식은 부모를 대체할 수 있다)</p>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span></div><pre><code class="language-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(worker <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">Worker</span>) <span class="hljs-comment">// true. 대체가능성</span>
+</code></pre>
+</div>
+</div>
+<div class="custom-container tip"><p class="custom-container-title">내적일관성(internal identity)</p>
+<p>어떠한 경우에도 태어났을 때의 원본 클래스를 유지한다.</p>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span></div><pre><code class="language-js">worker.<span class="hljs-title function_">print</span>() <span class="hljs-comment">// HardWorker의 print. 내적일관성</span>
+</code></pre>
+</div>
+</div>
+<div class="custom-container tip"><p class="custom-container-title">Polymorphism of Prototype</p>
+<p>javascript는 <code>prototype</code>을 이용해서 대체가능성과 내적일관성을 유지한다.</p>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(worker.<span class="hljs-property">__proto__</span> === <span class="hljs-title class_">HardWorker</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">HardWorker</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">__proto__</span> === <span class="hljs-title class_">Worker</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Worker</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">__proto__</span> === <span class="hljs-title class_">Object</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>); <span class="hljs-comment">// true</span>
 
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>worker<span class="token punctuation">.</span>__proto__ <span class="token operator">===</span> <span class="token class-name">HardWorker</span><span class="token punctuation">.</span>prototype<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// true</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>worker<span class="token punctuation">.</span>__proto__<span class="token punctuation">.</span>__proto__ <span class="token operator">===</span> <span class="token class-name">Worker</span><span class="token punctuation">.</span>prototype<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// true</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>worker<span class="token punctuation">.</span>__proto__<span class="token punctuation">.</span>__proto__<span class="token punctuation">.</span>__proto__ <span class="token operator">===</span> <span class="token class-name">Object</span><span class="token punctuation">.</span>prototype<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// true</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div></div><p>각 언어마다 굉장히 다른 시스템을 사용하지만, 객체지향이라고 불리기 위해선 어떤 형태로든 <strong>대체가능성</strong>과 <strong>내적가능성</strong>을 유지할 수 있어야한다.</p><p><strong>즉, 객체지향언어는 Polymorphism을 언어차원에서 지원한다.</strong></p><h2 id="object-essentials" tabindex="-1"><a class="header-anchor" href="#object-essentials" aria-hidden="true">#</a> Object Essentials</h2><div class="custom-container tip"><p class="custom-container-title">Object Essentials</p><ul><li>객체의 본질</li><li>Java 혹은 Javascript는 객체지향언어의 조건을 만족하고 있다.</li><li>하지만, 객체지향언어를 사용한다고 해서 객체지향 프로그래밍을 하는 것은 아니다.</li><li>객체가 정상작동하고 객체지향답게 움직여야 하는 본질적인 조건이 필요하다.</li></ul></div><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">const</span> EssentialObject <span class="token operator">=</span> <span class="token keyword">class</span> <span class="token punctuation">{</span>
-  <span class="token comment">// hide state: 내부의 상태를 감춘다 = 데이터 은닉</span>
-  #name <span class="token operator">=</span> <span class="token string">&#39;&#39;</span>
-  #screen <span class="token operator">=</span> <span class="token keyword">null</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(worker.<span class="hljs-property">__proto__</span> === <span class="hljs-title class_">HardWorker</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(worker.<span class="hljs-property">__proto__</span>.<span class="hljs-property">__proto__</span> === <span class="hljs-title class_">Worker</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(worker.<span class="hljs-property">__proto__</span>.<span class="hljs-property">__proto__</span>.<span class="hljs-property">__proto__</span> === <span class="hljs-title class_">Object</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>); <span class="hljs-comment">// true</span>
+</code></pre>
+</div>
+</div>
+<p>각 언어마다 굉장히 다른 시스템을 사용하지만, 객체지향이라고 불리기 위해선 어떤 형태로든 <strong>대체가능성</strong>과 <strong>내적가능성</strong>을 유지할 수 있어야한다.</p>
+<p><strong>즉, 객체지향언어는 Polymorphism을 언어차원에서 지원한다.</strong></p>
+<h2 id="object-essentials" tabindex="-1"><a class="header-anchor" href="#object-essentials" aria-hidden="true">#</a> Object Essentials</h2>
+<div class="custom-container tip"><p class="custom-container-title">Object Essentials</p>
+<ul>
+<li>객체의 본질</li>
+<li>Java 혹은 Javascript는 객체지향언어의 조건을 만족하고 있다.</li>
+<li>하지만, 객체지향언어를 사용한다고 해서 객체지향 프로그래밍을 하는 것은 아니다.</li>
+<li>객체가 정상작동하고 객체지향답게 움직여야 하는 본질적인 조건이 필요하다.</li>
+</ul>
+</div>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">const</span> <span class="hljs-title class_">EssentialObject</span> = <span class="hljs-keyword">class</span> {
+  <span class="hljs-comment">// hide state: 내부의 상태를 감춘다 = 데이터 은닉</span>
+  #name = <span class="hljs-string">&#x27;&#x27;</span>
+  #screen = <span class="hljs-literal">null</span>
 
-  <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">this</span><span class="token punctuation">.</span>#name <span class="token operator">=</span> name <span class="token punctuation">}</span>
-  <span class="token function">camouflage</span><span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">this</span><span class="token punctuation">.</span>#screen <span class="token operator">=</span> <span class="token punctuation">(</span>Math<span class="token punctuation">.</span><span class="token function">random</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token number">16</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">replace</span><span class="token punctuation">(</span><span class="token string">&#39;.&#39;</span><span class="token punctuation">,</span> <span class="token string">&#39;&#39;</span><span class="token punctuation">)</span> <span class="token punctuation">}</span>
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) { <span class="hljs-variable language_">this</span>.#name = name }
+  <span class="hljs-title function_">camouflage</span>(<span class="hljs-params">name</span>) { <span class="hljs-variable language_">this</span>.#screen = (<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">random</span>() * <span class="hljs-number">10</span>).<span class="hljs-title function_">toString</span>(<span class="hljs-number">16</span>).<span class="hljs-title function_">replace</span>(<span class="hljs-string">&#x27;.&#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span>) }
 
-  <span class="token comment">// 캡슐화(encapsulation). 안에서 무슨 일이 일어나는지 노출하면 안 된다.</span>
-  <span class="token keyword">get</span> <span class="token function">name</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>#screen <span class="token operator">||</span> <span class="token keyword">this</span><span class="token punctuation">.</span>#name <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3 id="데이터-은닉-hide-state" tabindex="-1"><a class="header-anchor" href="#데이터-은닉-hide-state" aria-hidden="true">#</a> 데이터 은닉(hide state)</h3><p><code>Maintenance of state</code></p><ul><li><strong>내부의 상태를 감춘다</strong>(=identifier context를 사용한다.)</li><li>자신의 상태에 대한 관리의 책임이 있어야 한다(내 지갑은 내가 관리한다)</li><li>객체의 속성을 밖으로 보여주는 것은 value context를 사용하는 것이다. value context은 객체지향에서 버그를 만들고 결국 value context를 사용하는 객체지향은 언젠간 무너지게 된다.</li></ul><h3 id="캡슐화-encapsulation" tabindex="-1"><a class="header-anchor" href="#캡슐화-encapsulation" aria-hidden="true">#</a> 캡슐화(encapsulation)</h3><p><code>Encapsulation of functionality</code></p><ul><li><strong>내부에서 무슨 일이 일어나는지 노출하면 안 된다</strong>(객체의 메소드에서 일어나는 일은 외부에서 알면 안 된다)</li><li>즉, 외부에서 내부의 일을 모르게 한다.</li><li>ATM은 내부적으로 굉장히 복잡하게 작동하지만, 사용자는 그러한 일들에 대해 알 필요도 없고 알아서도 안 된다.</li><li>예를 들어 <code>setAge</code> 라는 method는 캡슐화에 위배될 수 있다. <code>setChild</code> <code>setAdult</code> 같은 method로 캡슐화할 수 있다.</li><li>캡슐화를 하기 위해선 <strong>method의 역할 그리고 책임</strong>에 대해 한 단계 더 생각해야 한다.</li></ul><h3 id="isloation-of-change" tabindex="-1"><a class="header-anchor" href="#isloation-of-change" aria-hidden="true">#</a> Isloation of change</h3><p>소프트웨어는 무조건 변한다. 우리는 프로그램의 변화를 막을 수 없으며 개발도중에 스펙이 바뀌는 것은 PM의 잘못이 아니라 매우 당연한 일이다.</p><div class="custom-container tip"><p class="custom-container-title">객체지향의 목표</p><p>객체지향의 목표는 <code>격리의 벽</code>을 세워 변화의 여파가 다른 코드로 전이되지 않도록 하는 것이다. 그리고 <u>변화의 여파를 막고 격리의 벽을 세울 수 있는 유일한 수단이 바로 앞서 설명한 캡슐화와 데이터 은닉이다.</u></p></div><p>즉, 데이터은닉과 캡슐화가 무너지면 서서히 오염되고 결국 객체지향은 무너지게 된다.</p><h2 id="solid-원칙" tabindex="-1"><a class="header-anchor" href="#solid-원칙" aria-hidden="true">#</a> SOLID 원칙</h2><ul><li>로버트 마틴이 2000년대 초반에 명명한 <strong>객체 지향 프로그래밍 및 설계의 다섯 가지 기본 원칙</strong>이다.</li><li>프로그래머가 시간이 지나도 유지 보수와 확장이 쉬운 시스템을 만들고자 할 때 이 원칙들을 함께 적용할 수 있다.</li><li>SOLID 원칙들은 소프트웨어 작업에서 프로그래머가 소스 코드가 읽기 쉽고 확장하기 쉽게 될 때까지 소프트웨어 소스 코드를 리팩터링하여 코드 냄새를 제거하기 위해 적용할 수 있는 지침이다.</li><li><a href="https://ko.wikipedia.org/wiki/%EC%95%A0%EC%9E%90%EC%9D%BC_%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4_%EA%B0%9C%EB%B0%9C" target="_blank" rel="noopener noreferrer">애자일 소프트웨어 개발<span><svg class="external-link-icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewbox="0 0 100 100" width="15" height="15"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a>과 <a href="https://en.wikipedia.org/wiki/Adaptive_software_development" target="_blank" rel="noopener noreferrer">적응적 소프트웨어 개발<span><svg class="external-link-icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewbox="0 0 100 100" width="15" height="15"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a>의 전반적 전략의 일부다.</li></ul><h3 id="s-rp-single-responsibility-단일책임-원칙" tabindex="-1"><a class="header-anchor" href="#s-rp-single-responsibility-단일책임-원칙" aria-hidden="true">#</a> <u>S</u> RP (Single Responsibility, 단일책임) 원칙</h3><p>수정을 하는 <u>원인은 오직 하나</u> 밖에 없어야 한다. 항상 일관성 있게 작동하며, 코드를 수정해야 이유는 오직 하나의 이유만 있어야 한다(하나의 경우).</p><p>SRP를 지키지 못하면 <strong>산탄총 수술(Shotgun surgery)</strong> 가 일어난다.</p><h3 id="o-cp-open-closed-개방폐쇄-원칙" tabindex="-1"><a class="header-anchor" href="#o-cp-open-closed-개방폐쇄-원칙" aria-hidden="true">#</a> <u>O</u> CP (Open Closed, 개방폐쇄) 원칙</h3><ul><li><strong>Open</strong> : Extends, Implements 할 수 있게 만들어야 한다.</li><li><strong>Close</strong> : 새로운 문제를 만들거나 해결할 때 기존의 class를 건드리는 게 아니라 extends나 implements로 구현해야 한다.</li></ul><p>즉, 문제들에 대한 공통점을 인식해서 추상화에 성공해야 가능하다.</p><h3 id="l-sp-liskov-substitusion-업캐스팅-안전-원칙" tabindex="-1"><a class="header-anchor" href="#l-sp-liskov-substitusion-업캐스팅-안전-원칙" aria-hidden="true">#</a> <u>L</u> SP (Liskov Substitusion, 업캐스팅 안전) 원칙</h3><p>추상층의 정의가 너무 구체적이면 구상승의 구현에서 모순이 발생한다. 다음 예를 통해 이해해보자.</p><ul><li><p>추상층</p><ul><li>숨을 쉰다</li><li><u>다리로 이동한다</u></li></ul></li><li><p>구상층(구현)</p><ul><li>사람 ok</li><li>타조 ok</li><li><strong>아메바 no</strong></li><li><strong>독수리 no</strong></li><li><strong>고래 no</strong></li></ul></li></ul><p>위에서 <code>다리로 이동한다</code> 라는 method 때문에 구현의 문제가 발생한다. 그래서 이것을 다음과 같이 고쳐야 한다.</p><ul><li><strong>[추상층]</strong> 생물 <ul><li><strong>숨을 쉰다</strong></li></ul></li></ul><p>그런데 분명히 다리로 이동하는 생물도 있다. 그래서 다음과 같이 <code>인터페이스</code> 라는 것을 만들어야 한다.</p><ul><li><strong>[인터페이스]</strong> 다리로 이동하는 생물 <strong>extends</strong> <u>생물</u><ul><li>다리로 이동한다.</li></ul></li></ul><p>이렇게 정의된 추상층과 인터페이스를 가지고 다음과 같은 생물은 만들어낼 수 있다.</p><ul><li>사람 <strong>extends</strong> <u>생물</u></li><li>타조 <strong>extends</strong> <u>생물</u></li><li>아메바 <strong>implements</strong> <u>다리로 이동하는 생물</u></li><li>독수리 <strong>implements</strong> <u>다리로 이동하는 생물</u></li><li>고래 <strong>implements</strong> <u>다리로 이동하는 생물</u></li></ul><p>이러한 상태를 <code>업캐스팅이 안전</code>하다고 볼 수 있다.</p><h3 id="i-sp-interface-segregation-인터페이스-분리" tabindex="-1"><a class="header-anchor" href="#i-sp-interface-segregation-인터페이스-분리" aria-hidden="true">#</a> <u>I</u> SP(Interface Segregation, 인터페이스 분리)</h3><p>앞에서 본 것 처럼 LSP를 해결하기 위해 ISP도 같이 사용한다고 볼 수 있다.</p><img src="https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuKhEIImkLdWxS-MR9GrlvkvHgEPIKCZCAr78pSzBhGIoTNLrWUJhoHjVBvpxQaV7c-KDhxTrQ6W2nTxCdlAcPSVhffMljpM01LulN_fwM-EhhMjUBry25AZbAaXCpavCJrLGqjBopKyfpKdLqb9uEtNcc-QvIWg9nL2cWerDK6foIM9UUawgdHtGVkpwW5QzcTVwPju4i5OuZqZThpRCURrX3amtd8T5Do8aT7Nje4v44uHRZYOEDvRB8JKl1HYu0000" alt="uml diagram"><p>위와 같은 상태를 ISP를 반영하면 다음과 같이 바꿀 수 있다.</p><img src="https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuKhEIImkLdWxS-MR9GrlvkvHgEPIKCZCAr78pSzBhGIoTNLrWUJhoHjVBvpxQaV7c-KDhxTrQ6W2nTxCdlAcPSVhffMljpM01LulN_fwM-EhhMjUBry25AZb0fgJMfIMc9ogy7Rgp3VDSy66up8GMJdGt3VpMj_Ccu2a0yqwPEMlDinvlM4Egd8Cnt0L92Pd9wQdAYXfQVdcfvJcf6ffGTsbf91Oh00HCrImiGbAJIv9p4lFIRMp0nfOYrKZt8L8Ues8r0jtBf9UOonwkH2negjh1tKhcY3S7MZYS3kue44F4eHwaGiHl0XH8ov4A294ZRaSKlDIWEa40000" alt="uml diagram"><p>이렇게 역할이 명확하다면 interface를 통해서 구분해야한다.</p><h3 id="d-ip-dependency-inversion-다운캐스팅금지-원칙" tabindex="-1"><a class="header-anchor" href="#d-ip-dependency-inversion-다운캐스팅금지-원칙" aria-hidden="true">#</a> <u>D</u> IP(Dependency Inversion, 다운캐스팅금지) 원칙</h3><p><u>의존성 역전의 법칙</u> 이라고도 한다. 의존성은 언제나 부모쪽으로만 흘러야 한다는 뜻이다. 반대로, 다운캐스팅이 있다면 객체지향은 무너진다. 이것을 지키기 위해선 앞서 설명한 원칙들이 무조건 지켜져야 하낟.</p><div class="custom-container tip"><p class="custom-container-title">TIP</p><ul><li>고차원의 모듈은 저차원의 모듈에 의존하면 안 된다. 두 모듈 모두 추상화된 것에 의존해야 한다.</li><li>추상화 된 것은 구체적인 것에 의존하면 안 된다. 구체적인 것이 추상화된 것에 의존해야 한다.</li></ul></div><h3 id="기타" tabindex="-1"><a class="header-anchor" href="#기타" aria-hidden="true">#</a> 기타</h3><ul><li><strong>DI</strong>(Dependency Injection, 의존성 주입). 다른 말로 <strong>IoC</strong>(Inversion of control, 제어역전)</li><li><strong>DRY</strong>(Don&#39;t Repeat Yourself, 중복방지)</li><li><strong>Hollyworld Principle</strong>(의존성 부패방지) <ul><li>물어보지 말고 요청하거나 기다려라.</li><li>Action을 처리할 대상이 요청하게 해야 한다.</li><li>연락처를 물어보는 것 <strong>(X)</strong><ul><li>상대방이 연락처를 알려준 직후에 전화번호를 바꾼다면?</li></ul></li><li>연락을 달라고 하는 것(연락처를 주는 것) <strong>(O)</strong></li><li>이것이 지켜지지 않는다 = 은닉or캡슐화가 지켜지지 않은 것</li></ul></li><li><strong>Law of demeter</strong> (최소지식) <ul><li>classA.methodA의 최대 지식 한계 <ul><li>classA의 필드 객체</li><li>methodA가 생성한 객체</li><li>methodA의 인자로 넘어온 객체</li></ul></li><li>Law of demeter가 지켜지지 않을 경우 <strong>열차 전복(train wreck)</strong> 상태라고 한다.</li></ul></li></ul><h2 id="message" tabindex="-1"><a class="header-anchor" href="#message" aria-hidden="true">#</a> Message</h2><p>객체지향은 Message를 기반으로 전개한다.</p><h3 id="단일책임원칙-srp-을-준수하는-객체망의-문제를-해결" tabindex="-1"><a class="header-anchor" href="#단일책임원칙-srp-을-준수하는-객체망의-문제를-해결" aria-hidden="true">#</a> 단일책임원칙(SRP)을 준수하는 객체망의 문제를 해결</h3><ul><li><p>책임이 너무 세분화 된다 = 책임이 연결리스트처럼 이어져있다</p><img src="https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuL9Gq7YrOyFRMRrlvatGL4WiLaW42RsUCWN8VpDto-kM3h1e4bZXXZclDyo1AKm62YKgsDZeAYGfM2cycJlZpS8jGA4ai50oGiWXDIy5Q1C0" alt="uml diagram"></li><li><p>언제나 상황/조직을 보고 유연하게 설계해야 한다. 절대적으로 옳은 것은 없다.</p></li></ul><div class="custom-container tip"><p class="custom-container-title">단일책임원칙(SRP)을 준수하는 객체에게 책임 이상의 업무를 부여하면?</p><ul><li>만능 객체가 되려 한다.</li><li>다른 객체에게 의뢰한다.</li></ul></div><p>다른 객체에게 의뢰하는 것 = <u>다른 객체에게 메세지를 보내는 것</u></p><ul><li>메세지 : 의뢰할 내용</li><li>오퍼레이션 : 메세지를 수신할 객체가 제공하는 서비스 <ul><li>오퍼레이션을 내부에 어떤 메소드가 처리할지는 런타임에 따라 달라진다.</li><li>오퍼레이터가 런타임에 어떤 메소드랑 매핑될지 결정하는 것을 <code>동적바인딩</code>이라고 한다.</li><li>동적바인딩을 지원하는 언어에서는 <u>오퍼레이션과 메소드가 틀릴 가능성이 높다.</u></li></ul></li><li>메소드 : 오퍼레이션이 연결될 <u>실제 처리기</u></li></ul><p>추상 클래스를 상속받게 만들거나, 인터페이스를 구현하는 이유는 오퍼레이션과 메소드를 분리해서 런타임에 원하는 것을 가져오기 위해서이다. 이게 결국 OCP를 만들어낸다.</p><p><u>즉, SRP를 통해 문제를 해결하게 되는 과정에 OCP가 만들어진다.</u></p><h2 id="dependency" tabindex="-1"><a class="header-anchor" href="#dependency" aria-hidden="true">#</a> Dependency</h2><ul><li>의존성은 격리(가장 중요함)의 문제이다.</li><li>격리성을 갖는가 = 의존성을 어떻게 관리 했는가</li></ul><div class="custom-container tip"><p class="custom-container-title">의존 객체에 문제가 있으면 자신에게도 문제가 생긴다.</p><p>회사의 업무를 예로 들면 다음과 같다</p><ul><li>의존성이 아예 없다(만능 객체)<br> → 한 객체(사람)이 모든 일을 다 한다<br> → 만능 객체 빼고 다 필요 없다<br> → 나머지 구성원은 퇴사</li><li>의존성이 매우 강하다<br> → 모든 사람이 각자의 일을 딱 맞게 수행한다<br> → 한 명에게 문제가 생기면 나머지에도 문제가 생긴다<br> → 모두 휴가를 갈 수 없다<br> → <s>결국 모두 퇴사(?)</s></li></ul></div><p>그래서 의존성이 아예 없어도 좋지 않고, 너무 강해도 좋지 않다. 적당한게 제일 좋다.</p><h3 id="dependency의-종류" tabindex="-1"><a class="header-anchor" href="#dependency의-종류" aria-hidden="true">#</a> Dependency의 종류</h3><ol><li>객체의 생명주기 전체에 걸친 의존성</li></ol><ul><li>상속(extends) : 상속 받는 모든 객체가 부모 객체를 쓰면 반드시 망가진다 - 위험도가 높다(의존성이 강력하다)</li><li>연관(association) : 다른 객체를 알고 있다(소유하고 있다)</li><li><strong>상속을 연관(소유)로 바꿔라</strong></li></ul><ol start="2"><li>오퍼레이션 실행 시 임시적인 의존성</li></ol><ul><li>메소드 호출이 끝나면 의존성 종료</li></ul><div class="custom-container tip"><p class="custom-container-title">의존성이 높을 경우</p><ul><li>수정 여파 규모 증가</li><li>수정하기 어려운 구조 생성</li><li>순환 의존성: 모두가 다 한 가족이 된다.</li></ul></div><p>객체지향을 배우는 이유는 격리 구간을 세우고 의존성을 관리하기 위해서다. 즉, 변화에 대한 격리를 위해 객체지향을 하는 것이다.</p><h3 id="dependency-inversion-의존성-역전" tabindex="-1"><a class="header-anchor" href="#dependency-inversion-의존성-역전" aria-hidden="true">#</a> Dependency Inversion (의존성 역전)</h3><ul><li><a href="#d-ip-dependency-inversion-%EB%8B%A4%EC%9A%B4%EC%BA%90%EC%8A%A4%ED%8C%85%EA%B8%88%EC%A7%80-%EC%9B%90%EC%B9%99">DIP(다운캐스팅금지)</a></li><li><a href="#polymorphism">Polymorphism(추상인터페이스 사용)</a></li></ul><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">const</span> Worker <span class="token operator">=</span> <span class="token keyword">class</span> <span class="token punctuation">{</span>
-  <span class="token function">run</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">&#39;working&#39;</span><span class="token punctuation">)</span> <span class="token punctuation">}</span>
-  <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">run</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
+  <span class="hljs-comment">// 캡슐화(encapsulation). 안에서 무슨 일이 일어나는지 노출하면 안 된다.</span>
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">name</span>(){ <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#screen || <span class="hljs-variable language_">this</span>.#name }
+}
+</code></pre>
+</div>
+<h3 id="데이터-은닉-hide-state" tabindex="-1"><a class="header-anchor" href="#데이터-은닉-hide-state" aria-hidden="true">#</a> 데이터 은닉(hide state)</h3>
+<p><code>Maintenance of state</code></p>
+<ul>
+<li><strong>내부의 상태를 감춘다</strong>(=identifier context를 사용한다.)</li>
+<li>자신의 상태에 대한 관리의 책임이 있어야 한다(내 지갑은 내가 관리한다)</li>
+<li>객체의 속성을 밖으로 보여주는 것은 value context를 사용하는 것이다. value context은 객체지향에서 버그를 만들고 결국 value context를 사용하는 객체지향은 언젠간 무너지게 된다.</li>
+</ul>
+<h3 id="캡슐화-encapsulation" tabindex="-1"><a class="header-anchor" href="#캡슐화-encapsulation" aria-hidden="true">#</a> 캡슐화(encapsulation)</h3>
+<p><code>Encapsulation of functionality</code></p>
+<ul>
+<li><strong>내부에서 무슨 일이 일어나는지 노출하면 안 된다</strong>(객체의 메소드에서 일어나는 일은 외부에서 알면 안 된다)</li>
+<li>즉, 외부에서 내부의 일을 모르게 한다.</li>
+<li>ATM은 내부적으로 굉장히 복잡하게 작동하지만, 사용자는 그러한 일들에 대해 알 필요도 없고 알아서도 안 된다.</li>
+<li>예를 들어 <code>setAge</code> 라는 method는 캡슐화에 위배될 수 있다. <code>setChild</code> <code>setAdult</code> 같은 method로 캡슐화할 수 있다.</li>
+<li>캡슐화를 하기 위해선 <strong>method의 역할 그리고 책임</strong>에 대해 한 단계 더 생각해야 한다.</li>
+</ul>
+<h3 id="isloation-of-change" tabindex="-1"><a class="header-anchor" href="#isloation-of-change" aria-hidden="true">#</a> Isloation of change</h3>
+<p>소프트웨어는 무조건 변한다. 우리는 프로그램의 변화를 막을 수 없으며 개발도중에 스펙이 바뀌는 것은 PM의 잘못이 아니라 매우 당연한 일이다.</p>
+<div class="custom-container tip"><p class="custom-container-title">객체지향의 목표</p>
+<p>객체지향의 목표는 <code>격리의 벽</code>을 세워 변화의 여파가 다른 코드로 전이되지 않도록 하는 것이다. 그리고 <u>변화의 여파를 막고 격리의 벽을 세울 수 있는 유일한 수단이 바로 앞서 설명한 캡슐화와 데이터 은닉이다.</u></p>
+</div>
+<p>즉, 데이터은닉과 캡슐화가 무너지면 서서히 오염되고 결국 객체지향은 무너지게 된다.</p>
+<h2 id="solid-원칙" tabindex="-1"><a class="header-anchor" href="#solid-원칙" aria-hidden="true">#</a> SOLID 원칙</h2>
+<ul>
+<li>로버트 마틴이 2000년대 초반에 명명한 <strong>객체 지향 프로그래밍 및 설계의 다섯 가지 기본 원칙</strong>이다.</li>
+<li>프로그래머가 시간이 지나도 유지 보수와 확장이 쉬운 시스템을 만들고자 할 때 이 원칙들을 함께 적용할 수 있다.</li>
+<li>SOLID 원칙들은 소프트웨어 작업에서 프로그래머가 소스 코드가 읽기 쉽고 확장하기 쉽게 될 때까지 소프트웨어 소스 코드를 리팩터링하여 코드 냄새를 제거하기 위해 적용할 수 있는 지침이다.</li>
+<li><a href="https://ko.wikipedia.org/wiki/%EC%95%A0%EC%9E%90%EC%9D%BC_%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4_%EA%B0%9C%EB%B0%9C">애자일 소프트웨어 개발</a>과 <a href="https://en.wikipedia.org/wiki/Adaptive_software_development">적응적 소프트웨어 개발</a>의 전반적 전략의 일부다.</li>
+</ul>
+<h3 id="s-rp-single-responsibility-단일책임-원칙" tabindex="-1"><a class="header-anchor" href="#s-rp-single-responsibility-단일책임-원칙" aria-hidden="true">#</a> <u>S</u> RP (Single Responsibility, 단일책임) 원칙</h3>
+<p>수정을 하는 <u>원인은 오직 하나</u> 밖에 없어야 한다. 항상 일관성 있게 작동하며, 코드를 수정해야 이유는 오직 하나의 이유만 있어야 한다(하나의 경우).</p>
+<p>SRP를 지키지 못하면 <strong>산탄총 수술(Shotgun surgery)</strong> 가 일어난다.</p>
+<h3 id="o-cp-open-closed-개방폐쇄-원칙" tabindex="-1"><a class="header-anchor" href="#o-cp-open-closed-개방폐쇄-원칙" aria-hidden="true">#</a> <u>O</u> CP (Open Closed, 개방폐쇄) 원칙</h3>
+<ul>
+<li><strong>Open</strong> : Extends, Implements 할 수 있게 만들어야 한다.</li>
+<li><strong>Close</strong> : 새로운 문제를 만들거나 해결할 때 기존의 class를 건드리는 게 아니라 extends나 implements로 구현해야 한다.</li>
+</ul>
+<p>즉, 문제들에 대한 공통점을 인식해서 추상화에 성공해야 가능하다.</p>
+<h3 id="l-sp-liskov-substitusion-업캐스팅-안전-원칙" tabindex="-1"><a class="header-anchor" href="#l-sp-liskov-substitusion-업캐스팅-안전-원칙" aria-hidden="true">#</a> <u>L</u> SP (Liskov Substitusion, 업캐스팅 안전) 원칙</h3>
+<p>추상층의 정의가 너무 구체적이면 구상승의 구현에서 모순이 발생한다. 다음 예를 통해 이해해보자.</p>
+<ul>
+<li>
+<p>추상층</p>
+<ul>
+<li>숨을 쉰다</li>
+<li><u>다리로 이동한다</u></li>
+</ul>
+</li>
+<li>
+<p>구상층(구현)</p>
+<ul>
+<li>사람 ok</li>
+<li>타조 ok</li>
+<li><strong>아메바 no</strong></li>
+<li><strong>독수리 no</strong></li>
+<li><strong>고래 no</strong></li>
+</ul>
+</li>
+</ul>
+<p>위에서 <code>다리로 이동한다</code> 라는 method 때문에 구현의 문제가 발생한다. 그래서 이것을 다음과 같이 고쳐야 한다.</p>
+<ul>
+<li><strong>[추상층]</strong> 생물
+<ul>
+<li><strong>숨을 쉰다</strong></li>
+</ul>
+</li>
+</ul>
+<p>그런데 분명히 다리로 이동하는 생물도 있다. 그래서 다음과 같이 <code>인터페이스</code> 라는 것을 만들어야 한다.</p>
+<ul>
+<li><strong>[인터페이스]</strong> 다리로 이동하는 생물 <strong>extends</strong> <u>생물</u>
+<ul>
+<li>다리로 이동한다.</li>
+</ul>
+</li>
+</ul>
+<p>이렇게 정의된 추상층과 인터페이스를 가지고 다음과 같은 생물은 만들어낼 수 있다.</p>
+<ul>
+<li>사람 <strong>extends</strong> <u>생물</u></li>
+<li>타조 <strong>extends</strong> <u>생물</u></li>
+<li>아메바 <strong>implements</strong> <u>다리로 이동하는 생물</u></li>
+<li>독수리 <strong>implements</strong> <u>다리로 이동하는 생물</u></li>
+<li>고래 <strong>implements</strong> <u>다리로 이동하는 생물</u></li>
+</ul>
+<p>이러한 상태를 <code>업캐스팅이 안전</code>하다고 볼 수 있다.</p>
+<h3 id="i-sp-interface-segregation-인터페이스-분리" tabindex="-1"><a class="header-anchor" href="#i-sp-interface-segregation-인터페이스-분리" aria-hidden="true">#</a> <u>I</u> SP(Interface Segregation, 인터페이스 분리)</h3>
+<p>앞에서 본 것 처럼 LSP를 해결하기 위해 ISP도 같이 사용한다고 볼 수 있다.</p>
+<img src="https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuKhEIImkLdWxS-MR9GrlvkvHgEPIKCZCAr78pSzBhGIoTNLrWUJhoHjVBvpxQaV7c-KDhxTrQ6W2nTxCdlAcPSVhffMljpM01LulN_fwM-EhhMjUBry25AZbAaXCpavCJrLGqjBopKyfpKdLqb9uEtNcc-QvIWg9nL2cWerDK6foIM9UUawgdHtGVkpwW5QzcTVwPju4i5OuZqZThpRCURrX3amtd8T5Do8aT7Nje4v44uHRZYOEDvRB8JKl1HYu0000" alt="uml diagram">
+<p>위와 같은 상태를 ISP를 반영하면 다음과 같이 바꿀 수 있다.</p>
+<img src="https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuKhEIImkLdWxS-MR9GrlvkvHgEPIKCZCAr78pSzBhGIoTNLrWUJhoHjVBvpxQaV7c-KDhxTrQ6W2nTxCdlAcPSVhffMljpM01LulN_fwM-EhhMjUBry25AZb0fgJMfIMc9ogy7Rgp3VDSy66up8GMJdGt3VpMj_Ccu2a0yqwPEMlDinvlM4Egd8Cnt0L92Pd9wQdAYXfQVdcfvJcf6ffGTsbf91Oh00HCrImiGbAJIv9p4lFIRMp0nfOYrKZt8L8Ues8r0jtBf9UOonwkH2negjh1tKhcY3S7MZYS3kue44F4eHwaGiHl0XH8ov4A294ZRaSKlDIWEa40000" alt="uml diagram">
+<p>이렇게 역할이 명확하다면 interface를 통해서 구분해야한다.</p>
+<h3 id="d-ip-dependency-inversion-다운캐스팅금지-원칙" tabindex="-1"><a class="header-anchor" href="#d-ip-dependency-inversion-다운캐스팅금지-원칙" aria-hidden="true">#</a> <u>D</u> IP(Dependency Inversion, 다운캐스팅금지) 원칙</h3>
+<p><u>의존성 역전의 법칙</u> 이라고도 한다. 의존성은 언제나 부모쪽으로만 흘러야 한다는 뜻이다. 반대로, 다운캐스팅이 있다면 객체지향은 무너진다. 이것을 지키기 위해선 앞서 설명한 원칙들이 무조건 지켜져야 하낟.</p>
+<div class="custom-container tip"><p class="custom-container-title">TIP</p>
+<ul>
+<li>고차원의 모듈은 저차원의 모듈에 의존하면 안 된다. 두 모듈 모두 추상화된 것에 의존해야 한다.</li>
+<li>추상화 된 것은 구체적인 것에 의존하면 안 된다. 구체적인 것이 추상화된 것에 의존해야 한다.</li>
+</ul>
+</div>
+<h3 id="기타" tabindex="-1"><a class="header-anchor" href="#기타" aria-hidden="true">#</a> 기타</h3>
+<ul>
+<li><strong>DI</strong>(Dependency Injection, 의존성 주입). 다른 말로 <strong>IoC</strong>(Inversion of control, 제어역전)</li>
+<li><strong>DRY</strong>(Don't Repeat Yourself, 중복방지)</li>
+<li><strong>Hollyworld Principle</strong>(의존성 부패방지)
+<ul>
+<li>물어보지 말고 요청하거나 기다려라.</li>
+<li>Action을 처리할 대상이 요청하게 해야 한다.</li>
+<li>연락처를 물어보는 것 <strong>(X)</strong>
+<ul>
+<li>상대방이 연락처를 알려준 직후에 전화번호를 바꾼다면?</li>
+</ul>
+</li>
+<li>연락을 달라고 하는 것(연락처를 주는 것) <strong>(O)</strong></li>
+<li>이것이 지켜지지 않는다 = 은닉or캡슐화가 지켜지지 않은 것</li>
+</ul>
+</li>
+<li><strong>Law of demeter</strong> (최소지식)
+<ul>
+<li>classA.methodA의 최대 지식 한계
+<ul>
+<li>classA의 필드 객체</li>
+<li>methodA가 생성한 객체</li>
+<li>methodA의 인자로 넘어온 객체</li>
+</ul>
+</li>
+<li>Law of demeter가 지켜지지 않을 경우 <strong>열차 전복(train wreck)</strong> 상태라고 한다.</li>
+</ul>
+</li>
+</ul>
+<h2 id="message" tabindex="-1"><a class="header-anchor" href="#message" aria-hidden="true">#</a> Message</h2>
+<p>객체지향은 Message를 기반으로 전개한다.</p>
+<h3 id="단일책임원칙-srp-을-준수하는-객체망의-문제를-해결" tabindex="-1"><a class="header-anchor" href="#단일책임원칙-srp-을-준수하는-객체망의-문제를-해결" aria-hidden="true">#</a> 단일책임원칙(SRP)을 준수하는 객체망의 문제를 해결</h3>
+<ul>
+<li>
+<p>책임이 너무 세분화 된다 = 책임이 연결리스트처럼 이어져있다</p>
+<img src="https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuL9Gq7YrOyFRMRrlvatGL4WiLaW42RsUCWN8VpDto-kM3h1e4bZXXZclDyo1AKm62YKgsDZeAYGfM2cycJlZpS8jGA4ai50oGiWXDIy5Q1C0" alt="uml diagram">
+</li>
+<li>
+<p>언제나 상황/조직을 보고 유연하게 설계해야 한다. 절대적으로 옳은 것은 없다.</p>
+</li>
+</ul>
+<div class="custom-container tip"><p class="custom-container-title">단일책임원칙(SRP)을 준수하는 객체에게 책임 이상의 업무를 부여하면?</p>
+<ul>
+<li>만능 객체가 되려 한다.</li>
+<li>다른 객체에게 의뢰한다.</li>
+</ul>
+</div>
+<p>다른 객체에게 의뢰하는 것 = <u>다른 객체에게 메세지를 보내는 것</u></p>
+<ul>
+<li>메세지 : 의뢰할 내용</li>
+<li>오퍼레이션 : 메세지를 수신할 객체가 제공하는 서비스
+<ul>
+<li>오퍼레이션을 내부에 어떤 메소드가 처리할지는 런타임에 따라 달라진다.</li>
+<li>오퍼레이터가 런타임에 어떤 메소드랑 매핑될지 결정하는 것을 <code>동적바인딩</code>이라고 한다.</li>
+<li>동적바인딩을 지원하는 언어에서는 <u>오퍼레이션과 메소드가 틀릴 가능성이 높다.</u></li>
+</ul>
+</li>
+<li>메소드 : 오퍼레이션이 연결될 <u>실제 처리기</u></li>
+</ul>
+<p>추상 클래스를 상속받게 만들거나, 인터페이스를 구현하는 이유는 오퍼레이션과 메소드를 분리해서 런타임에 원하는 것을 가져오기 위해서이다. 이게 결국 OCP를 만들어낸다.</p>
+<p><u>즉, SRP를 통해 문제를 해결하게 되는 과정에 OCP가 만들어진다.</u></p>
+<h2 id="dependency" tabindex="-1"><a class="header-anchor" href="#dependency" aria-hidden="true">#</a> Dependency</h2>
+<ul>
+<li>의존성은 격리(가장 중요함)의 문제이다.</li>
+<li>격리성을 갖는가 = 의존성을 어떻게 관리 했는가</li>
+</ul>
+<div class="custom-container tip"><p class="custom-container-title">의존 객체에 문제가 있으면 자신에게도 문제가 생긴다.</p>
+<p>회사의 업무를 예로 들면 다음과 같다</p>
+<ul>
+<li>의존성이 아예 없다(만능 객체)<br>
+→ 한 객체(사람)이 모든 일을 다 한다<br>
+→ 만능 객체 빼고 다 필요 없다<br>
+→ 나머지 구성원은 퇴사</li>
+<li>의존성이 매우 강하다<br>
+→ 모든 사람이 각자의 일을 딱 맞게 수행한다<br>
+→ 한 명에게 문제가 생기면 나머지에도 문제가 생긴다<br>
+→ 모두 휴가를 갈 수 없다<br>
+→ <s>결국 모두 퇴사(?)</s></li>
+</ul>
+</div>
+<p>그래서 의존성이 아예 없어도 좋지 않고, 너무 강해도 좋지 않다. 적당한게 제일 좋다.</p>
+<h3 id="dependency의-종류" tabindex="-1"><a class="header-anchor" href="#dependency의-종류" aria-hidden="true">#</a> Dependency의 종류</h3>
+<ol>
+<li>객체의 생명주기 전체에 걸친 의존성</li>
+</ol>
+<ul>
+<li>상속(extends) : 상속 받는 모든 객체가 부모 객체를 쓰면 반드시 망가진다 - 위험도가 높다(의존성이 강력하다)</li>
+<li>연관(association) : 다른 객체를 알고 있다(소유하고 있다)</li>
+<li><strong>상속을 연관(소유)로 바꿔라</strong></li>
+</ul>
+<ol start="2">
+<li>오퍼레이션 실행 시 임시적인 의존성</li>
+</ol>
+<ul>
+<li>메소드 호출이 끝나면 의존성 종료</li>
+</ul>
+<div class="custom-container tip"><p class="custom-container-title">의존성이 높을 경우</p>
+<ul>
+<li>수정 여파 규모 증가</li>
+<li>수정하기 어려운 구조 생성</li>
+<li>순환 의존성: 모두가 다 한 가족이 된다.</li>
+</ul>
+</div>
+<p>객체지향을 배우는 이유는 격리 구간을 세우고 의존성을 관리하기 위해서다. 즉, 변화에 대한 격리를 위해 객체지향을 하는 것이다.</p>
+<h3 id="dependency-inversion-의존성-역전" tabindex="-1"><a class="header-anchor" href="#dependency-inversion-의존성-역전" aria-hidden="true">#</a> Dependency Inversion (의존성 역전)</h3>
+<ul>
+<li><a href="#d-ip-dependency-inversion-%EB%8B%A4%EC%9A%B4%EC%BA%90%EC%8A%A4%ED%8C%85%EA%B8%88%EC%A7%80-%EC%9B%90%EC%B9%99">DIP(다운캐스팅금지)</a></li>
+<li><a href="#polymorphism">Polymorphism(추상인터페이스 사용)</a></li>
+</ul>
+<div class="code-block line-numbers-mode"><div class="highlight-lines" aria-hidden="true"><span style="--code-line:15"></span><span style="--code-line:16"></span><span style="--code-line:17"></span></div><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">const</span> <span class="hljs-title class_">Worker</span> = <span class="hljs-keyword">class</span> {
+  <span class="hljs-title function_">run</span>(<span class="hljs-params"></span>) { <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;working&#x27;</span>) }
+  <span class="hljs-title function_">print</span>(<span class="hljs-params"></span>) { <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">run</span>() }
+}
 
-<span class="token comment">// Overriding</span>
-<span class="token keyword">const</span> HardWorker <span class="token operator">=</span> <span class="token keyword">class</span> <span class="token class-name">extends</span> Worker <span class="token punctuation">{</span>
-  <span class="token function">run</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">&#39;HardWorking&#39;</span><span class="token punctuation">)</span> <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
+<span class="hljs-comment">// Overriding</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">HardWorker</span> = <span class="hljs-keyword">class</span> <span class="hljs-title class_">extends</span> <span class="hljs-title class_">Worker</span> {
+  <span class="hljs-title function_">run</span>(<span class="hljs-params"></span>) { <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;HardWorking&#x27;</span>) }
+}
 
-<span class="token keyword">const</span> worker <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">HardWorker</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="hljs-keyword">const</span> worker = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HardWorker</span>()
 
-<span class="token keyword">const</span> Manager <span class="token operator">=</span> <span class="token keyword">class</span> <span class="token punctuation">{</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">Manager</span> = <span class="hljs-keyword">class</span> {
   #workers
-  <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter"><span class="token operator">...</span>workers</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token comment">// 추상화된 것을 의존하고 있다. 즉, HardWorker는 몰라도 된다.</span>
-    <span class="token comment">// 이 구문이 없어도 되지만, 코드의 뉘앙스(의도)를 표현할 수 있다</span>
-    <span class="token comment">// &quot;worker level의 method를 쓸 것이다.&quot;</span>
-    <span class="token keyword">if</span><span class="token punctuation">(</span>workers<span class="token punctuation">.</span><span class="token function">every</span><span class="token punctuation">(</span><span class="token parameter">w</span> <span class="token operator">=&gt;</span> w <span class="token keyword">instanceof</span> <span class="token class-name">Worker</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
-      <span class="token keyword">this</span><span class="token punctuation">.</span>#workers <span class="token operator">=</span> workers<span class="token punctuation">;</span>
-    <span class="token keyword">else</span> <span class="token keyword">throw</span> <span class="token string">&#39;invalid workers&#39;</span>
-  <span class="token punctuation">}</span>
-  <span class="token function">doWork</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">this</span><span class="token punctuation">.</span>#wokers<span class="token punctuation">.</span><span class="token function">forEach</span><span class="token punctuation">(</span><span class="token parameter">w</span> <span class="token operator">=&gt;</span> w<span class="token punctuation">.</span><span class="token function">run</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
-  <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">...workers</span>) {
+    <span class="hljs-comment">// 추상화된 것을 의존하고 있다. 즉, HardWorker는 몰라도 된다.</span>
+    <span class="hljs-comment">// 이 구문이 없어도 되지만, 코드의 뉘앙스(의도)를 표현할 수 있다</span>
+    <span class="hljs-comment">// &quot;worker level의 method를 쓸 것이다.&quot;</span>
+    <span class="hljs-keyword">if</span>(workers.<span class="hljs-title function_">every</span>(<span class="hljs-function"><span class="hljs-params">w</span> =&gt;</span> w <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">Worker</span>))
+      <span class="hljs-variable language_">this</span>.#workers = workers;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">throw</span> <span class="hljs-string">&#x27;invalid workers&#x27;</span>
+  }
+  <span class="hljs-title function_">doWork</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.#wokers.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">w</span> =&gt;</span> w.<span class="hljs-title function_">run</span>())
+  }
+}
 
-<span class="token keyword">const</span> manager <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Manager</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Worker</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token keyword">new</span> <span class="token class-name">HardWorker</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
-manager<span class="token punctuation">.</span><span class="token function">doWork</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token comment">// working</span>
-<span class="token comment">// hardworking</span>
-</code></pre><div class="highlight-lines"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><div class="highlight-line"> </div><div class="highlight-line"> </div><div class="highlight-line"> </div><br><br><br><br><br><br><br><br><br><br><br><br><br></div><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><ul><li>DIP는 <a href="#o-cp-open-closed-%EA%B0%9C%EB%B0%A9%ED%8F%90%EC%87%84-%EC%9B%90%EC%B9%99">OCP(개방폐쇄원칙)</a>와 깊은 관계.</li><li>OCP가 안 되면 DIP도 안 된다.</li></ul><h2 id="ioc-inversion-of-control-제어역전" tabindex="-1"><a class="header-anchor" href="#ioc-inversion-of-control-제어역전" aria-hidden="true">#</a> IoC(Inversion of Control, 제어역전)</h2><p><u>IOC는 객체지향의 궁극적인 목표. 모든 원칙을 달성해야 도달할 수 있다.</u></p><div class="custom-container tip"><p class="custom-container-title">제어역전의 개념과 필요성</p><ol><li>Control = flow control(흐름 제어)</li><li>광의에서 흐름 제어 = 프로그램 실행 통제</li><li>동기 흐름제어, 비동기 흐름제어 등</li></ol></div><div class="custom-container tip"><p class="custom-container-title">Inversion</p><ul><li><s>역전</s></li><li>위임 하겠다</li><li>대체 하겠다</li></ul></div><p><u>제어 흐름이 어려운 이유</u></p><ul><li>흐름 제어는 상태와 결합하여 진행됨 <ul><li>루프가 진행될수록 루프가 다루는 상태를 예측하기가 힘들다.</li></ul></li><li>상태 통제와 흐름 제어 = 알고리즘</li><li>변화에 취약하고 구현하기도 어려움 <ul><li>제어문을 만들기도 힘든데, 제어문을 유지보수 하는 것은 더 어렵다.</li></ul></li></ul><p><u>대안</u></p><ul><li>제어를 추상화하고 한 번만 만들자(한 번의 if, 한 번의 roop) <ul><li>일반화라는 관점이 필요하다.</li><li>&quot;달라보이지만 같다&quot; - 연역적 추리, 귀납적 추리</li><li>하나를 가르쳤더니 열 개를 안다 = 연역적 사고(원리를 안다)</li><li>현상으로 부터 원리를 알고 원리를 적용한다.</li></ul></li><li>개별 제어의 차이점만 외부에서 주입 받는다.</li></ul><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">const</span> renderer <span class="token operator">=</span> <span class="token keyword">class</span> <span class="token punctuation">{</span>
-  #view <span class="token operator">=</span> <span class="token keyword">null</span>
-  #base <span class="token operator">=</span> <span class="token keyword">null</span>
+<span class="hljs-keyword">const</span> manager = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Manager</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Worker</span>(), <span class="hljs-keyword">new</span> <span class="hljs-title class_">HardWorker</span>())
+manager.<span class="hljs-title function_">doWork</span>();
+<span class="hljs-comment">// working</span>
+<span class="hljs-comment">// hardworking</span>
+</code></pre>
+</div>
+<ul>
+<li>DIP는 <a href="#o-cp-open-closed-%EA%B0%9C%EB%B0%A9%ED%8F%90%EC%87%84-%EC%9B%90%EC%B9%99">OCP(개방폐쇄원칙)</a>와 깊은 관계.</li>
+<li>OCP가 안 되면 DIP도 안 된다.</li>
+</ul>
+<h2 id="ioc-inversion-of-control-제어역전" tabindex="-1"><a class="header-anchor" href="#ioc-inversion-of-control-제어역전" aria-hidden="true">#</a> IoC(Inversion of Control, 제어역전)</h2>
+<p><u>IOC는 객체지향의 궁극적인 목표. 모든 원칙을 달성해야 도달할 수 있다.</u></p>
+<div class="custom-container tip"><p class="custom-container-title">제어역전의 개념과 필요성</p>
+<ol>
+<li>Control = flow control(흐름 제어)</li>
+<li>광의에서 흐름 제어 = 프로그램 실행 통제</li>
+<li>동기 흐름제어, 비동기 흐름제어 등</li>
+</ol>
+</div>
+<div class="custom-container tip"><p class="custom-container-title">Inversion</p>
+<ul>
+<li><s>역전</s></li>
+<li>위임 하겠다</li>
+<li>대체 하겠다</li>
+</ul>
+</div>
+<p><u>제어 흐름이 어려운 이유</u></p>
+<ul>
+<li>흐름 제어는 상태와 결합하여 진행됨
+<ul>
+<li>루프가 진행될수록 루프가 다루는 상태를 예측하기가 힘들다.</li>
+</ul>
+</li>
+<li>상태 통제와 흐름 제어 = 알고리즘</li>
+<li>변화에 취약하고 구현하기도 어려움
+<ul>
+<li>제어문을 만들기도 힘든데, 제어문을 유지보수 하는 것은 더 어렵다.</li>
+</ul>
+</li>
+</ul>
+<p><u>대안</u></p>
+<ul>
+<li>제어를 추상화하고 한 번만 만들자(한 번의 if, 한 번의 roop)
+<ul>
+<li>일반화라는 관점이 필요하다.</li>
+<li>&quot;달라보이지만 같다&quot; - 연역적 추리, 귀납적 추리</li>
+<li>하나를 가르쳤더니 열 개를 안다 = 연역적 사고(원리를 안다)</li>
+<li>현상으로 부터 원리를 알고 원리를 적용한다.</li>
+</ul>
+</li>
+<li>개별 제어의 차이점만 외부에서 주입 받는다.</li>
+</ul>
+<div class="code-block line-numbers-mode"><div class="highlight-lines" aria-hidden="true"><span style="--code-line:19"></span><span style="--code-line:20"></span><span style="--code-line:21"></span></div><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">const</span> renderer = <span class="hljs-keyword">class</span> {
+  #view = <span class="hljs-literal">null</span>
+  #base = <span class="hljs-literal">null</span>
 
-  <span class="token function">constructor</span> <span class="token punctuation">(</span><span class="token parameter">baseElement</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">this</span><span class="token punctuation">.</span>#base <span class="token operator">=</span> baseElement
-  <span class="token punctuation">}</span>
+  <span class="hljs-title function_">constructor</span> (<span class="hljs-params">baseElement</span>) {
+    <span class="hljs-variable language_">this</span>.#base = baseElement
+  }
   
-  <span class="token keyword">set</span> <span class="token function">view</span> <span class="token punctuation">(</span><span class="token parameter">v</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">if</span><span class="token punctuation">(</span>v <span class="token keyword">instanceof</span> <span class="token class-name">View</span><span class="token punctuation">)</span> <span class="token keyword">this</span><span class="token punctuation">.</span>#view <span class="token operator">=</span> v
-    <span class="token keyword">else</span> <span class="token keyword">throw</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">invalid view: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>v<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span>
-  <span class="token punctuation">}</span>
+  set <span class="hljs-title function_">view</span> (v) {
+    <span class="hljs-keyword">if</span>(v <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">View</span>) <span class="hljs-variable language_">this</span>.#view = v
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">throw</span> <span class="hljs-string">`invalid view: <span class="hljs-subst">${v}</span>`</span>
+  }
 
-  <span class="token function">renderer</span> <span class="token punctuation">(</span><span class="token parameter">data</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> base <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>#base<span class="token punctuation">,</span> view <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>#view
-    <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token operator">!</span>base <span class="token operator">||</span> <span class="token operator">!</span>view<span class="token punctuation">)</span> <span class="token keyword">throw</span> <span class="token string">&#39;no base or no view&#39;</span>
-    <span class="token keyword">let</span> target <span class="token operator">=</span> base<span class="token punctuation">.</span>firstElementChild
-    <span class="token keyword">do</span> base<span class="token punctuation">.</span><span class="token function">removeChild</span><span class="token punctuation">(</span>target<span class="token punctuation">)</span>
-    <span class="token keyword">while</span> <span class="token punctuation">(</span>target <span class="token operator">=</span> target<span class="token punctuation">.</span>nextElementSibling<span class="token punctuation">)</span>
-    base<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span>view<span class="token punctuation">.</span><span class="token function">getElement</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">)</span>
-    view<span class="token punctuation">.</span><span class="token function">initAni</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-    view<span class="token punctuation">.</span><span class="token function">startAni</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-  <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
+  <span class="hljs-title function_">renderer</span> (data) {
+    <span class="hljs-keyword">const</span> base = <span class="hljs-variable language_">this</span>.#base, view = <span class="hljs-variable language_">this</span>.#view
+    <span class="hljs-keyword">if</span>(!base || !view) <span class="hljs-keyword">throw</span> <span class="hljs-string">&#x27;no base or no view&#x27;</span>
+    <span class="hljs-keyword">let</span> target = base.<span class="hljs-property">firstElementChild</span>
+    <span class="hljs-keyword">do</span> base.<span class="hljs-title function_">removeChild</span>(target)
+    <span class="hljs-keyword">while</span> (target = target.<span class="hljs-property">nextElementSibling</span>)
+    base.<span class="hljs-title function_">appendChild</span>(view.<span class="hljs-title function_">getElement</span>(data))
+    view.<span class="hljs-title function_">initAni</span>()
+    view.<span class="hljs-title function_">startAni</span>()
+  }
+}
 
-<span class="token keyword">const</span> View <span class="token operator">=</span> <span class="token keyword">class</span> <span class="token punctuation">{</span>
-  <span class="token function">getElement</span> <span class="token punctuation">(</span><span class="token parameter">data</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">throw</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">override!</span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">}</span>
-  <span class="token function">initAni</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">throw</span> <span class="token string">&#39;override!&#39;</span> <span class="token punctuation">}</span>
-  <span class="token function">startAni</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">throw</span> <span class="token string">&#39;override!&#39;</span> <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">View</span> = <span class="hljs-keyword">class</span> {
+  <span class="hljs-title function_">getElement</span> (data) { <span class="hljs-keyword">throw</span> <span class="hljs-string">`override!`</span> }
+  <span class="hljs-title function_">initAni</span> () { <span class="hljs-keyword">throw</span> <span class="hljs-string">&#x27;override!&#x27;</span> }
+  <span class="hljs-title function_">startAni</span> () { <span class="hljs-keyword">throw</span> <span class="hljs-string">&#x27;override!&#x27;</span> }
+}
 
-<span class="token keyword">const</span> renderer <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Renderer</span><span class="token punctuation">(</span>document<span class="token punctuation">.</span>body<span class="token punctuation">)</span>
-renderer<span class="token punctuation">.</span>view <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">class</span> <span class="token keyword">extends</span> <span class="token class-name">View</span> <span class="token punctuation">{</span>
+<span class="hljs-keyword">const</span> renderer = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Renderer</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>)
+renderer.<span class="hljs-property">view</span> = <span class="hljs-keyword">new</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">extends</span> <span class="hljs-title class_">View</span> {
   #el
-  <span class="token function">getElement</span> <span class="token punctuation">(</span><span class="token parameter">data</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">this</span><span class="token punctuation">.</span>#el <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">&#39;div&#39;</span><span class="token punctuation">)</span>
-    <span class="token keyword">this</span><span class="token punctuation">.</span>#el<span class="token punctuation">.</span>innerHTML <span class="token operator">=</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">&lt;h2&gt;</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>data<span class="token punctuation">.</span>title<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">&lt;/h2&gt;&lt;p&gt;</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>data<span class="token punctuation">.</span>description<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">&lt;/p&gt;</span><span class="token template-punctuation string">`</span></span>
-    <span class="token keyword">this</span><span class="token punctuation">.</span>#el<span class="token punctuation">.</span>style<span class="token punctuation">.</span>cssText <span class="token operator">=</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">width:100%;background:</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>data<span class="token punctuation">.</span>background<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span>
-    <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>#el
-  <span class="token punctuation">}</span>
-  <span class="token function">initAni</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> style <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>#el<span class="token punctuation">.</span>style
-    style<span class="token punctuation">.</span>marginLeft <span class="token operator">=</span> <span class="token string">&#39;100%&#39;</span>
-    style<span class="token punctuation">.</span>transition <span class="token operator">=</span> <span class="token string">&#39;0.3s&#39;</span>
-  <span class="token punctuation">}</span>
-  <span class="token function">startAni</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token function">requestAnimationFrame</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=&gt;</span> <span class="token keyword">this</span><span class="token punctuation">.</span>#el<span class="token punctuation">.</span>style<span class="token punctuation">.</span>marginLeft <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">)</span>
-  <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
+  <span class="hljs-title function_">getElement</span> (data) {
+    <span class="hljs-variable language_">this</span>.#el = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;div&#x27;</span>)
+    <span class="hljs-variable language_">this</span>.#el.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">`&lt;h2&gt;<span class="hljs-subst">${data.title}</span>&lt;/h2&gt;&lt;p&gt;<span class="hljs-subst">${data.description}</span>&lt;/p&gt;`</span>
+    <span class="hljs-variable language_">this</span>.#el.<span class="hljs-property">style</span>.<span class="hljs-property">cssText</span> = <span class="hljs-string">`width:100%;background:<span class="hljs-subst">${data.background}</span>`</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#el
+  }
+  <span class="hljs-title function_">initAni</span> () {
+    <span class="hljs-keyword">const</span> style = <span class="hljs-variable language_">this</span>.#el.<span class="hljs-property">style</span>
+    style.<span class="hljs-property">marginLeft</span> = <span class="hljs-string">&#x27;100%&#x27;</span>
+    style.<span class="hljs-property">transition</span> = <span class="hljs-string">&#x27;0.3s&#x27;</span>
+  }
+  <span class="hljs-title function_">startAni</span> () {
+    <span class="hljs-title function_">requestAnimationFrame</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.#el.<span class="hljs-property">style</span>.<span class="hljs-property">marginLeft</span> = <span class="hljs-number">0</span>)
+  }
+}
 
-renderer<span class="token punctuation">.</span><span class="token function">render</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
-  <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">&#39;title test&#39;</span><span class="token punctuation">,</span>
-  <span class="token literal-property property">description</span><span class="token operator">:</span> <span class="token string">&#39;contents...&#39;</span><span class="token punctuation">,</span>
-  <span class="token literal-property property">background</span><span class="token operator">:</span> <span class="token string">&#39;#ffa&#39;</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span>
-</code></pre><div class="highlight-lines"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><div class="highlight-line"> </div><div class="highlight-line"> </div><div class="highlight-line"> </div><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p><strong>제어는 renderer에서만 처리한다.</strong></p><p>Framework = 제어 역전을 담당한다. Library = 제어에 대한 책임이 없다.</p><div class="custom-container tip"><p class="custom-container-title">제어역전에 대한 디자인 패턴</p><p>전략 패턴(소유), 템플릿 메소드 패턴(상속) &lt; 컴포지트 패턴 &lt; 비지터 패턴</p></div><p>궁극적으로 보다 넓은 범위의 제어 역전을 실현한다.</p><div class="custom-container tip"><p class="custom-container-title">추상 팩토리 메소드 패턴</p><p>왼쪽 패턴은 이미 만들어진 객체의 행위 제어역전에 참여시킬 수 있지만, 참여할 객체 자체를 생서할 수 없다.</p><p>참여할 객체를 상황에 맞게 생성하고, 행위까지 위임하기 위해 추상 팩토리 메소드를 사용한다.</p></div><p>추상 팩토리 메소드 패턴은 비지터 패턴과 같이 사용될 수 밖에 없다.</p></div><!--[--><!--]--></div><footer class="page-meta"><!----><div class="meta-item last-updated"><span class="meta-item-label">Last Updated: </span><!----></div><!----></footer><!----><!--[--><!--[--><div></div><!----><!--]--><!--]--></main><!--]--></div><footer class="siteFooter"><div class="container"><p class="siteFooterCopyright"> Copyright © 2026 All Right <em>개발자 황준일</em></p><p class="siteFooterContact"> junil.h@kakao.com . +82-10-5764-4483 . <a href="https://github.com/junilhwang" target="_blank">GitHub</a> . <a href="https://github.com/junilhwang/TIL/" target="_blank">Repository</a> . <a href="https://junilhwang.github.io/TIL/rss.xml" target="_blank">RSS</a></p></div></footer><!--]--><!----><!--]--></div>
-    <script type="module" src="/TIL/assets/app.61259c7f.js" defer></script>
-  </body>
-</html>
+renderer.<span class="hljs-title function_">render</span>({
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;title test&#x27;</span>,
+  <span class="hljs-attr">description</span>: <span class="hljs-string">&#x27;contents...&#x27;</span>,
+  <span class="hljs-attr">background</span>: <span class="hljs-string">&#x27;#ffa&#x27;</span>
+})
+</code></pre>
+</div>
+<p><strong>제어는 renderer에서만 처리한다.</strong></p>
+<p>Framework = 제어 역전을 담당한다.
+Library = 제어에 대한 책임이 없다.</p>
+<div class="custom-container tip"><p class="custom-container-title">제어역전에 대한 디자인 패턴</p>
+<p>전략 패턴(소유), 템플릿 메소드 패턴(상속) &lt; 컴포지트 패턴 &lt; 비지터 패턴</p>
+</div>
+<p>궁극적으로 보다 넓은 범위의 제어 역전을 실현한다.</p>
+<div class="custom-container tip"><p class="custom-container-title">추상 팩토리 메소드 패턴</p>
+<p>왼쪽 패턴은 이미 만들어진 객체의 행위 제어역전에 참여시킬 수 있지만, 참여할 객체 자체를 생서할 수 없다.</p>
+<p>참여할 객체를 상황에 맞게 생성하고, 행위까지 위임하기 위해 추상 팩토리 메소드를 사용한다.</p>
+</div>
+<p>추상 팩토리 메소드 패턴은 비지터 패턴과 같이 사용될 수 밖에 없다.</p>
+</article><div class="tags"><a href="/TIL/?tag=%EC%BD%94%EB%93%9C%EC%8A%A4%ED%94%BC%EC%B8%A0">#코드스피츠</a><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=oop">#oop</a></div><p class="last-updated">마지막 업데이트 <time datetime="2022-06-08T11:41:42.000Z">2022. 6. 8.</time></p><nav aria-label="이전 글과 다음 글" class="article-nav"><a href="/TIL/CodeSpitz/Object-Oriented-Javascript/02-MVVM/">MVVM System 만들기 →</a></nav><div class="comments"><script src="https://utteranc.es/client.js" repo="junilhwang/blog-comment" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script></div><section class="related"><h2>관련글</h2><div class="post-grid"><article class="post-card" data-post-tags="[&quot;javascript&quot;,&quot;react&quot;,&quot;클린코드&quot;]"><a class="card-image" href="/TIL/clean-code/as-requirements-change/" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/JunilHwang/TIL/refs/heads/master/clean-code/as-requirements-change/diagram1.png" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=react">#react</a><a href="/TIL/?tag=%ED%81%B4%EB%A6%B0%EC%BD%94%EB%93%9C">#클린코드</a></div><a class="card-info" href="/TIL/clean-code/as-requirements-change/"><h2>요구사항의 변화로 알아가는 프론트엔드 클린코드</h2><p>클린코드를 요구사항을 떼어놓고 이야기할 수 있을까?</p></a><time datetime="2025-06-19T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2025-06-19 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;javascript&quot;,&quot;domain&quot;]"><a class="card-image" href="/TIL/Javascript/Domain/Execution-Context/" tabindex="-1" aria-hidden="true"><img src="/TIL/assets/no-image-2.jpg" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=domain">#domain</a></div><a class="card-info" href="/TIL/Javascript/Domain/Execution-Context/"><h2>자바스크립트 실행 컨텍스트</h2><p>자바스크립트 실행 컨텍스트에 대해 다룹니다.</p></a><time datetime="2020-08-01T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-08-01 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;코드스피츠&quot;,&quot;javascript&quot;,&quot;oop&quot;]"><a class="card-image" href="/TIL/CodeSpitz/Object-Oriented-Javascript/05-Extension/" tabindex="-1" aria-hidden="true"><img src="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=%EC%BD%94%EB%93%9C%EC%8A%A4%ED%94%BC%EC%B8%A0">#코드스피츠</a><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=oop">#oop</a></div><a class="card-info" href="/TIL/CodeSpitz/Object-Oriented-Javascript/05-Extension/"><h2>MVVM System 개선하기 (3)</h2><p>MVVM System을 최종적으로 어떻게 개선하였는지 설명합니다.</p></a><time datetime="2020-02-28T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-02-28 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;코드스피츠&quot;,&quot;javascript&quot;,&quot;oop&quot;]"><a class="card-image" href="/TIL/CodeSpitz/Object-Oriented-Javascript/04-ISP-Visitor/" tabindex="-1" aria-hidden="true"><img src="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=%EC%BD%94%EB%93%9C%EC%8A%A4%ED%94%BC%EC%B8%A0">#코드스피츠</a><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=oop">#oop</a></div><a class="card-info" href="/TIL/CodeSpitz/Object-Oriented-Javascript/04-ISP-Visitor/"><h2>MVVM System 개선하기 (2)</h2><p>ISP 원칙, Visitor Pattern 등을 적용하여 MVVM System을 더욱 개선합니다.</p></a><time datetime="2020-02-22T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-02-22 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;코드스피츠&quot;,&quot;javascript&quot;,&quot;oop&quot;]"><a class="card-image" href="/TIL/CodeSpitz/Object-Oriented-Javascript/03-Strategy-Observer/" tabindex="-1" aria-hidden="true"><img src="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=%EC%BD%94%EB%93%9C%EC%8A%A4%ED%94%BC%EC%B8%A0">#코드스피츠</a><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=oop">#oop</a></div><a class="card-info" href="/TIL/CodeSpitz/Object-Oriented-Javascript/03-Strategy-Observer/"><h2>MVVM System 개선하기 (1)</h2><p>다양한 Design Pattern을 이용하여 MVVM System을 개선하는 방법에 대해 소개합니다.</p></a><time datetime="2020-02-15T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-02-15 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;코드스피츠&quot;,&quot;javascript&quot;,&quot;oop&quot;]"><a class="card-image" href="/TIL/CodeSpitz/Object-Oriented-Javascript/02-MVVM/" tabindex="-1" aria-hidden="true"><img src="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=%EC%BD%94%EB%93%9C%EC%8A%A4%ED%94%BC%EC%B8%A0">#코드스피츠</a><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=oop">#oop</a></div><a class="card-info" href="/TIL/CodeSpitz/Object-Oriented-Javascript/02-MVVM/"><h2>MVVM System 만들기</h2><p>객체지향을 통해서 MVVM System을 만드는 과정입니다.</p></a><time datetime="2020-02-08T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-02-08 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;코드스피츠&quot;,&quot;javascript&quot;,&quot;domain&quot;]"><a class="card-image" href="/TIL/CodeSpitz/None-Blocking-Javascript/Intro/" tabindex="-1" aria-hidden="true"><img src="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=%EC%BD%94%EB%93%9C%EC%8A%A4%ED%94%BC%EC%B8%A0">#코드스피츠</a><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=domain">#domain</a></div><a class="card-info" href="/TIL/CodeSpitz/None-Blocking-Javascript/Intro/"><h2>None Blocking Javascript 소개</h2><p>거침없는(None Blocking) 자바스크립트의 특징들에 대해 소개합니다.</p></a><time datetime="2020-01-31T13:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-01-31 22:00</time></div></article></div></section></div></main><footer class="site-footer"><div class="footer-inner"><p class="footer-copyright">Copyright © 2026 All Right <em>개발자 황준일</em></p><p class="footer-contact"><a href="mailto:junil.h@kakao.com">junil.h@kakao.com</a> .<a href="tel:+821057644483">+82-10-5764-4483</a> .<a href="https://github.com/junilhwang">GitHub</a> .<a href="https://github.com/junilhwang/TIL/">Repository</a> .<a href="/TIL/rss.xml">RSS</a></p></div></footer><script type="module">var e=document.querySelector(`.menu-toggle`),t=document.querySelector(`.site-sidebar`),n=document.querySelector(`.sidebar-backdrop`),r=document.querySelector(`.theme-toggle`),i=matchMedia(`(min-width: 1200px)`),a=matchMedia(`(prefers-color-scheme: dark)`);function o(r){t.classList.toggle(`is-open`,r),e.setAttribute(`aria-expanded`,String(r)),n.hidden=!r}function s(e){document.documentElement.classList.toggle(`dark`,e),r.setAttribute(`aria-pressed`,String(e))}e.addEventListener(`click`,()=>o(e.getAttribute(`aria-expanded`)!==`true`)),n.addEventListener(`click`,()=>o(!1)),t.addEventListener(`click`,e=>{e.target.closest(`a`)&&o(!1)}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.getAttribute(`aria-expanded`)===`true`&&(o(!1),e.focus())}),i.addEventListener(`change`,()=>o(!1)),s(document.documentElement.classList.contains(`dark`)),r.addEventListener(`click`,()=>{let e=!document.documentElement.classList.contains(`dark`);s(e);try{localStorage.setItem(`vuepress-color-scheme`,e?`dark`:`light`)}catch{}}),a.addEventListener(`change`,e=>{try{if(localStorage.getItem(`vuepress-color-scheme`))return}catch{}s(e.matches)});</script></body></html><script type="module">var e=[...document.querySelectorAll(`.toc a`)].flatMap(e=>{let t=document.getElementById(decodeURIComponent(e.hash.slice(1)));return t?[{heading:t,link:e}]:[]});if(e.length){let t=!1,n;function r(){let r=document.querySelector(`.site-header`).getBoundingClientRect().bottom+20,i;for(let{heading:t,link:n}of e){if(t.getBoundingClientRect().top>r)break;i=n}i!==n&&(n?.removeAttribute(`aria-current`),i?.setAttribute(`aria-current`,`location`),n=i),t=!1}window.addEventListener(`scroll`,()=>{t||(t=!0,requestAnimationFrame(r))},{passive:!0}),window.addEventListener(`resize`,r),window.addEventListener(`pageshow`,r),r()}</script>

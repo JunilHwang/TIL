@@ -1,143 +1,260 @@
-<!DOCTYPE html>
-<html lang="en-US">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="generator" content="VuePress 2.0.0-beta.46">
-    <style>
-      :root {
-        --c-bg: #fff;
-      }
-      html.dark {
-        --c-bg: #22272e;
-      }
-      html, body {
-        background-color: var(--c-bg);
-      }
-    </style>
-    <script>
-      const userMode = localStorage.getItem('vuepress-color-scheme');
-			const systemDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-			if (userMode === 'dark' || (userMode !== 'light' && systemDarkMode)) {
-				document.documentElement.classList.toggle('dark', true);
-			}
-    </script>
-    <meta property="og:title" content="자바스크립트 실행 컨텍스트"><meta property="og:description" content="자바스크립트 실행 컨텍스트에 대해 다룹니다."><meta property="og:url" content="https://junilhwang.github.io/TIL/Javascript/Domain/Execution-Context/"><meta property="og:type" content="article"><meta property="og:site_name" content="개발자 황준일"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="자바스크립트 실행 컨텍스트"><meta name="twitter:description" content="자바스크립트 실행 컨텍스트에 대해 다룹니다."><script async src="https://www.googletagmanager.com/gtag/js?id=G-CJPZ4K06KP"></script><script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-CJPZ4K06KP');
-
-// 링크 클릭 이벤트 추적
-document.addEventListener('DOMContentLoaded', function() {
-  document.addEventListener('click', function(e) {
-    const link = e.target.closest('a');
-    if (link && link.href) {
-      const isExternal = link.hostname !== window.location.hostname;
-      gtag('event', 'click', {
-        event_category: 'link',
-        event_label: link.href,
-        value: isExternal ? 'external' : 'internal'
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      let savedTheme;
+      try { savedTheme = localStorage.getItem('vuepress-color-scheme'); } catch {}
+      document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : systemTheme.matches);
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><title>자바스크립트 실행 컨텍스트 | 개발자 황준일</title><meta name="description" content="자바스크립트 실행 컨텍스트에 대해 다룹니다."><link rel="canonical" href="https://junilhwang.github.io/TIL/Javascript/Domain/Execution-Context/"><meta property="og:title" content="자바스크립트 실행 컨텍스트"><meta property="og:description" content="자바스크립트 실행 컨텍스트에 대해 다룹니다."><meta property="og:url" content="https://junilhwang.github.io/TIL/Javascript/Domain/Execution-Context/"><meta property="og:site_name" content="개발자 황준일"><meta property="og:type" content="article"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="자바스크립트 실행 컨텍스트"><meta name="twitter:description" content="자바스크립트 실행 컨텍스트에 대해 다룹니다."><meta name="google-site-verification" content="sHfBWIoCUOYFXJ3b0ulN8jp9jpD8SEW5Wpxvlk-UABA"><link rel="icon" href="/TIL/assets/favicons/favicon.ico"><link rel="apple-touch-icon" href="/TIL/assets/favicons/apple-icon-180x180.png"><link rel="manifest" href="/TIL/manifest.webmanifest"><link rel="alternate" type="application/rss+xml" href="/TIL/rss.xml" title="개발자 황준일"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Serif+KR&display=swap"><script async src="https://www.googletagmanager.com/gtag/js?id=G-CJPZ4K06KP"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-CJPZ4K06KP');
+      document.addEventListener('click', event => {
+        const link = event.target.closest?.('a[href]');
+        if (link) gtag('event', 'click', {
+          event_category: 'link',
+          event_label: link.href,
+          value: link.hostname === location.hostname ? 'internal' : 'external',
+        });
       });
-    }
-  });
-});
-</script><meta name="google-site-verification" content="sHfBWIoCUOYFXJ3b0ulN8jp9jpD8SEW5Wpxvlk-UABA"><link rel="apple-touch-icon" sizes="180x180" href="/TIL/assets/favicons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/TIL/assets/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/TIL/assets/favicons/favicon-16x16.png"><link rel="manifest" href="/TIL/manifest.webmanifest"><link rel="mask-icon" href="/TIL/assets/favicons/safari-pinned-tab.svg" color="#3a0839"><link rel="shortcut icon" href="/TIL/assets/favicons/favicon.ico"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Serif+KR&display=swap"><meta name="msapplication-TileColor" content="#3a0839"><meta name="msapplication-config" content="/TIL/browserconfig.xml"><meta name="theme-color" content="#ffffff"><title>자바스크립트 실행 컨텍스트 | 개발자 황준일</title><meta name="description" content="자바스크립트 실행 컨텍스트에 대해 다룹니다.">
-    <link rel="modulepreload" href="/TIL/assets/app.61259c7f.js"><link rel="modulepreload" href="/TIL/assets/index.html.dfe7513e.js"><link rel="modulepreload" href="/TIL/assets/index.html.4bd266b1.js"><link rel="prefetch" href="/TIL/assets/index.html.f54c783a.js"><link rel="prefetch" href="/TIL/assets/index.html.642a95d8.js"><link rel="prefetch" href="/TIL/assets/index.html.23bed00b.js"><link rel="prefetch" href="/TIL/assets/index.html.d8378804.js"><link rel="prefetch" href="/TIL/assets/index.html.b274924f.js"><link rel="prefetch" href="/TIL/assets/index.html.57a356e9.js"><link rel="prefetch" href="/TIL/assets/index.html.efe84ab1.js"><link rel="prefetch" href="/TIL/assets/index.html.e8990923.js"><link rel="prefetch" href="/TIL/assets/index.html.27be0049.js"><link rel="prefetch" href="/TIL/assets/index.html.299144ec.js"><link rel="prefetch" href="/TIL/assets/index.html.bd508240.js"><link rel="prefetch" href="/TIL/assets/index.html.47b6ae5d.js"><link rel="prefetch" href="/TIL/assets/index.html.6f6b9ea2.js"><link rel="prefetch" href="/TIL/assets/index.html.29de42bd.js"><link rel="prefetch" href="/TIL/assets/index.html.78289c34.js"><link rel="prefetch" href="/TIL/assets/index.html.552fd116.js"><link rel="prefetch" href="/TIL/assets/index.html.8308e3d7.js"><link rel="prefetch" href="/TIL/assets/index.html.fce94005.js"><link rel="prefetch" href="/TIL/assets/index.html.5c621c2d.js"><link rel="prefetch" href="/TIL/assets/index.html.8be01c21.js"><link rel="prefetch" href="/TIL/assets/index.html.85982285.js"><link rel="prefetch" href="/TIL/assets/index.html.9d8b3eef.js"><link rel="prefetch" href="/TIL/assets/index.html.63b5ffab.js"><link rel="prefetch" href="/TIL/assets/index.html.ceedf73d.js"><link rel="prefetch" href="/TIL/assets/index.html.08a9c21e.js"><link rel="prefetch" href="/TIL/assets/index.html.f009ad07.js"><link rel="prefetch" href="/TIL/assets/index.html.95a739e0.js"><link rel="prefetch" href="/TIL/assets/index.html.961f4c87.js"><link rel="prefetch" href="/TIL/assets/index.html.ca582387.js"><link rel="prefetch" href="/TIL/assets/index.html.ece677a8.js"><link rel="prefetch" href="/TIL/assets/index.html.dfab7ec1.js"><link rel="prefetch" href="/TIL/assets/index.html.1fda3ae7.js"><link rel="prefetch" href="/TIL/assets/index.html.6d0c768a.js"><link rel="prefetch" href="/TIL/assets/index.html.85344eff.js"><link rel="prefetch" href="/TIL/assets/index.html.bd6d6287.js"><link rel="prefetch" href="/TIL/assets/index.html.8ac74a0d.js"><link rel="prefetch" href="/TIL/assets/index.html.2f632445.js"><link rel="prefetch" href="/TIL/assets/index.html.1b3bfd3a.js"><link rel="prefetch" href="/TIL/assets/index.html.79e39b17.js"><link rel="prefetch" href="/TIL/assets/index.html.555a3d3a.js"><link rel="prefetch" href="/TIL/assets/index.html.659376e1.js"><link rel="prefetch" href="/TIL/assets/index.html.06747bb4.js"><link rel="prefetch" href="/TIL/assets/index.html.40f1f9a5.js"><link rel="prefetch" href="/TIL/assets/index.html.ab500ddf.js"><link rel="prefetch" href="/TIL/assets/index.html.c431b4d0.js"><link rel="prefetch" href="/TIL/assets/index.html.de4ed3c5.js"><link rel="prefetch" href="/TIL/assets/index.html.c137856d.js"><link rel="prefetch" href="/TIL/assets/index.html.9f0f616b.js"><link rel="prefetch" href="/TIL/assets/index.html.4f746602.js"><link rel="prefetch" href="/TIL/assets/index.html.99105ac0.js"><link rel="prefetch" href="/TIL/assets/index.html.2016dd4f.js"><link rel="prefetch" href="/TIL/assets/index.html.62180d38.js"><link rel="prefetch" href="/TIL/assets/index.html.169549c0.js"><link rel="prefetch" href="/TIL/assets/index.html.3027229f.js"><link rel="prefetch" href="/TIL/assets/index.html.51840a06.js"><link rel="prefetch" href="/TIL/assets/index.html.d11a88e5.js"><link rel="prefetch" href="/TIL/assets/index.html.31559dbd.js"><link rel="prefetch" href="/TIL/assets/index.html.a4dd0e2f.js"><link rel="prefetch" href="/TIL/assets/index.html.f643598b.js"><link rel="prefetch" href="/TIL/assets/index.html.8070e1a7.js"><link rel="prefetch" href="/TIL/assets/index.html.7dab7566.js"><link rel="prefetch" href="/TIL/assets/index.html.23bbeb1e.js"><link rel="prefetch" href="/TIL/assets/index.html.d7a4cd0b.js"><link rel="prefetch" href="/TIL/assets/index.html.f000f7ec.js"><link rel="prefetch" href="/TIL/assets/index.html.8bebd73f.js"><link rel="prefetch" href="/TIL/assets/index.html.26da8084.js"><link rel="prefetch" href="/TIL/assets/index.html.3bfa0576.js"><link rel="prefetch" href="/TIL/assets/index.html.aabc9cc3.js"><link rel="prefetch" href="/TIL/assets/index.html.3e2689ea.js"><link rel="prefetch" href="/TIL/assets/index.html.4fa4aaeb.js"><link rel="prefetch" href="/TIL/assets/index.html.bdaf3d78.js"><link rel="prefetch" href="/TIL/assets/index.html.0f337dbc.js"><link rel="prefetch" href="/TIL/assets/index.html.1bf3033b.js"><link rel="prefetch" href="/TIL/assets/index.html.07c99a3f.js"><link rel="prefetch" href="/TIL/assets/index.html.72c8616e.js"><link rel="prefetch" href="/TIL/assets/404.html.0f07aaf0.js"><link rel="prefetch" href="/TIL/assets/index.html.1367bb86.js"><link rel="prefetch" href="/TIL/assets/index.html.3b6a5b97.js"><link rel="prefetch" href="/TIL/assets/index.html.d9ac265f.js"><link rel="prefetch" href="/TIL/assets/index.html.b1bb5996.js"><link rel="prefetch" href="/TIL/assets/index.html.f11f897f.js"><link rel="prefetch" href="/TIL/assets/index.html.ad42a6c1.js"><link rel="prefetch" href="/TIL/assets/index.html.42a908ae.js"><link rel="prefetch" href="/TIL/assets/index.html.b7e4dd2e.js"><link rel="prefetch" href="/TIL/assets/index.html.1f43d6d3.js"><link rel="prefetch" href="/TIL/assets/index.html.d388d396.js"><link rel="prefetch" href="/TIL/assets/index.html.ddcaac77.js"><link rel="prefetch" href="/TIL/assets/index.html.984c837b.js"><link rel="prefetch" href="/TIL/assets/index.html.69c72a34.js"><link rel="prefetch" href="/TIL/assets/index.html.54a9f37d.js"><link rel="prefetch" href="/TIL/assets/index.html.70dda497.js"><link rel="prefetch" href="/TIL/assets/index.html.3bc70797.js"><link rel="prefetch" href="/TIL/assets/index.html.007c4375.js"><link rel="prefetch" href="/TIL/assets/index.html.5ebfd13d.js"><link rel="prefetch" href="/TIL/assets/index.html.ec6287e0.js"><link rel="prefetch" href="/TIL/assets/index.html.449e01ba.js"><link rel="prefetch" href="/TIL/assets/index.html.e7b44a0f.js"><link rel="prefetch" href="/TIL/assets/index.html.5b4e15c6.js"><link rel="prefetch" href="/TIL/assets/index.html.2f3802c7.js"><link rel="prefetch" href="/TIL/assets/index.html.59ee2c65.js"><link rel="prefetch" href="/TIL/assets/index.html.3f57e6df.js"><link rel="prefetch" href="/TIL/assets/index.html.eef64d56.js"><link rel="prefetch" href="/TIL/assets/index.html.f22c6062.js"><link rel="prefetch" href="/TIL/assets/index.html.a0aae340.js"><link rel="prefetch" href="/TIL/assets/index.html.9938ba7e.js"><link rel="prefetch" href="/TIL/assets/index.html.da8a3d47.js"><link rel="prefetch" href="/TIL/assets/index.html.b7758811.js"><link rel="prefetch" href="/TIL/assets/index.html.03a6a6a9.js"><link rel="prefetch" href="/TIL/assets/index.html.1b77b8d8.js"><link rel="prefetch" href="/TIL/assets/index.html.b46148fd.js"><link rel="prefetch" href="/TIL/assets/index.html.2c07607b.js"><link rel="prefetch" href="/TIL/assets/index.html.794b0b06.js"><link rel="prefetch" href="/TIL/assets/index.html.5131c73d.js"><link rel="prefetch" href="/TIL/assets/index.html.062f73f2.js"><link rel="prefetch" href="/TIL/assets/index.html.41e7d9da.js"><link rel="prefetch" href="/TIL/assets/index.html.0225b4af.js"><link rel="prefetch" href="/TIL/assets/index.html.f1de4959.js"><link rel="prefetch" href="/TIL/assets/index.html.d76a4c6f.js"><link rel="prefetch" href="/TIL/assets/index.html.fb513578.js"><link rel="prefetch" href="/TIL/assets/index.html.e6a295d2.js"><link rel="prefetch" href="/TIL/assets/index.html.d38a8208.js"><link rel="prefetch" href="/TIL/assets/index.html.a3876e79.js"><link rel="prefetch" href="/TIL/assets/index.html.409232e6.js"><link rel="prefetch" href="/TIL/assets/index.html.8df1116b.js"><link rel="prefetch" href="/TIL/assets/index.html.5eb010ed.js"><link rel="prefetch" href="/TIL/assets/index.html.9d9f8fef.js"><link rel="prefetch" href="/TIL/assets/index.html.76150350.js"><link rel="prefetch" href="/TIL/assets/index.html.8bea17ee.js"><link rel="prefetch" href="/TIL/assets/index.html.7755d173.js"><link rel="prefetch" href="/TIL/assets/index.html.c7ff1602.js"><link rel="prefetch" href="/TIL/assets/index.html.fd90361e.js"><link rel="prefetch" href="/TIL/assets/index.html.6854644a.js"><link rel="prefetch" href="/TIL/assets/index.html.8b1fb887.js"><link rel="prefetch" href="/TIL/assets/index.html.50de2d13.js"><link rel="prefetch" href="/TIL/assets/index.html.f79f50b3.js"><link rel="prefetch" href="/TIL/assets/index.html.b2c2b960.js"><link rel="prefetch" href="/TIL/assets/index.html.38d38e04.js"><link rel="prefetch" href="/TIL/assets/index.html.85c3b7f1.js"><link rel="prefetch" href="/TIL/assets/index.html.0bf992cb.js"><link rel="prefetch" href="/TIL/assets/index.html.c7702e1f.js"><link rel="prefetch" href="/TIL/assets/index.html.62de644e.js"><link rel="prefetch" href="/TIL/assets/index.html.64a62d6d.js"><link rel="prefetch" href="/TIL/assets/index.html.0f948ccb.js"><link rel="prefetch" href="/TIL/assets/index.html.597de6a1.js"><link rel="prefetch" href="/TIL/assets/index.html.f24ead3d.js"><link rel="prefetch" href="/TIL/assets/index.html.73671e0c.js"><link rel="prefetch" href="/TIL/assets/index.html.533f03e3.js"><link rel="prefetch" href="/TIL/assets/index.html.6deea2d6.js"><link rel="prefetch" href="/TIL/assets/index.html.da92019d.js"><link rel="prefetch" href="/TIL/assets/index.html.8a644a67.js"><link rel="prefetch" href="/TIL/assets/index.html.dd37c1cf.js"><link rel="prefetch" href="/TIL/assets/404.html.963d30d9.js"><link rel="prefetch" href="/TIL/assets/404.c60a6936.js"><link rel="prefetch" href="/TIL/assets/Layout.2f26a875.js">
-    <link rel="stylesheet" href="/TIL/assets/style.e3ca8ef7.css">
-  </head>
-  <body>
-    <div id="app"><!--[--><!--[--><div class="theme-container"><!--[--><header class="navbar"><div class="toggle-sidebar-button" title="toggle sidebar" aria-expanded="false" role="button" tabindex="0"><div class="icon" aria-hidden="true"><span></span><span></span><span></span></div></div><span><a href="/TIL/" class=""><img class="logo" src="https://avatars1.githubusercontent.com/u/18749057?s=460&amp;v=4" alt="개발자 황준일"><span class="site-name can-hide">개발자 황준일</span></a></span><div class="navbar-items-wrapper" style=""><!--[--><!--]--><nav class="navbar-items can-hide"><!--[--><div class="navbar-item"><a href="/TIL/" class="" aria-label="Home"><!--[--><!--]--> Home <!--[--><!--]--></a></div><div class="navbar-item"><a href="/TIL/About/" class="" aria-label="About"><!--[--><!--]--> About <!--[--><!--]--></a></div><!--]--></nav><!--[--><!--]--><button class="toggle-dark-button" title="toggle dark mode"><svg style="" class="icon" focusable="false" viewBox="0 0 32 32"><path d="M16 12.005a4 4 0 1 1-4 4a4.005 4.005 0 0 1 4-4m0-2a6 6 0 1 0 6 6a6 6 0 0 0-6-6z" fill="currentColor"></path><path d="M5.394 6.813l1.414-1.415l3.506 3.506L8.9 10.318z" fill="currentColor"></path><path d="M2 15.005h5v2H2z" fill="currentColor"></path><path d="M5.394 25.197L8.9 21.691l1.414 1.415l-3.506 3.505z" fill="currentColor"></path><path d="M15 25.005h2v5h-2z" fill="currentColor"></path><path d="M21.687 23.106l1.414-1.415l3.506 3.506l-1.414 1.414z" fill="currentColor"></path><path d="M25 15.005h5v2h-5z" fill="currentColor"></path><path d="M21.687 8.904l3.506-3.506l1.414 1.415l-3.506 3.505z" fill="currentColor"></path><path d="M15 2.005h2v5h-2z" fill="currentColor"></path></svg><svg style="display:none;" class="icon" focusable="false" viewBox="0 0 32 32"><path d="M13.502 5.414a15.075 15.075 0 0 0 11.594 18.194a11.113 11.113 0 0 1-7.975 3.39c-.138 0-.278.005-.418 0a11.094 11.094 0 0 1-3.2-21.584M14.98 3a1.002 1.002 0 0 0-.175.016a13.096 13.096 0 0 0 1.825 25.981c.164.006.328 0 .49 0a13.072 13.072 0 0 0 10.703-5.555a1.01 1.01 0 0 0-.783-1.565A13.08 13.08 0 0 1 15.89 4.38A1.015 1.015 0 0 0 14.98 3z" fill="currentColor"></path></svg></button><form class="search-box" role="search"><input type="search" autocomplete="off" spellcheck="false" value><!----></form></div></header><!--]--><div class="sidebar-mask"></div><!--[--><aside class="sidebar"><nav class="navbar-items"><!--[--><div class="navbar-item"><a href="/TIL/" class="" aria-label="Home"><!--[--><!--]--> Home <!--[--><!--]--></a></div><div class="navbar-item"><a href="/TIL/About/" class="" aria-label="About"><!--[--><!--]--> About <!--[--><!--]--></a></div><!--]--></nav><!--[--><!--]--><ul class="sidebar-items"><!--[--><li><p tabindex="0" class="sidebar-item sidebar-heading">자바스크립트 실행 컨텍스트 <!----></p><ul style="" class="sidebar-item-children"><!--[--><li><a aria-current="page" href="/TIL/Javascript/Domain/Execution-Context/#_1-개념" class="router-link-active router-link-exact-active sidebar-item" aria-label="1. 개념"><!--[--><!--]--> 1. 개념 <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/Javascript/Domain/Execution-Context/#_2-실행-컨텍스트-구성" class="router-link-active router-link-exact-active sidebar-item" aria-label="2. 실행 컨텍스트 구성"><!--[--><!--]--> 2. 실행 컨텍스트 구성 <!--[--><!--]--></a><ul style="" class="sidebar-item-children"><!--[--><li><a aria-current="page" href="/TIL/Javascript/Domain/Execution-Context/#variable-environment" class="router-link-active router-link-exact-active sidebar-item" aria-label="Variable Environment"><!--[--><!--]--> Variable Environment <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/Javascript/Domain/Execution-Context/#lexcial-environment" class="router-link-active router-link-exact-active sidebar-item" aria-label="Lexcial Environment"><!--[--><!--]--> Lexcial Environment <!--[--><!--]--></a><!----></li><!--]--></ul></li><li><a aria-current="page" href="/TIL/Javascript/Domain/Execution-Context/#_3-environmentrecord와-hoisting-호이스팅" class="router-link-active router-link-exact-active sidebar-item" aria-label="3. environmentRecord와 Hoisting(호이스팅)"><!--[--><!--]--> 3. environmentRecord와 Hoisting(호이스팅) <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/Javascript/Domain/Execution-Context/#_4-outerenvironmentreference와-scope" class="router-link-active router-link-exact-active sidebar-item" aria-label="4. outerEnvironmentReference와 Scope"><!--[--><!--]--> 4. outerEnvironmentReference와 Scope <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/Javascript/Domain/Execution-Context/#_5-this" class="router-link-active router-link-exact-active sidebar-item" aria-label="5. this"><!--[--><!--]--> 5. this <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/Javascript/Domain/Execution-Context/#summary" class="router-link-active router-link-exact-active sidebar-item" aria-label="Summary"><!--[--><!--]--> Summary <!--[--><!--]--></a><!----></li><li><a aria-current="page" href="/TIL/Javascript/Domain/Execution-Context/#reference" class="router-link-active router-link-exact-active sidebar-item" aria-label="Reference"><!--[--><!--]--> Reference <!--[--><!--]--></a><!----></li><!--]--></ul></li><!--]--></ul><!--[--><!--]--></aside><!--]--><!--[--><main class="page"><!--[--><!--]--><div class="theme-default-content"><!--[--><!--]--><div><h1 id="자바스크립트-실행-컨텍스트" tabindex="-1"><a class="header-anchor" href="#자바스크립트-실행-컨텍스트" aria-hidden="true">#</a> 자바스크립트 실행 컨텍스트</h1><p>실행 컨텍스트는 자바스크립트에서 가장 중요한 핵심 개념 중에 하나다. 이를 정확히 이해하는 것은 자바스크립트 개발자에게 매우 중요하다.</p><h2 id="_1-개념" tabindex="-1"><a class="header-anchor" href="#_1-개념" aria-hidden="true">#</a> 1. 개념</h2><div class="custom-container tip"><p class="custom-container-title">실행 컨텍스트</p><ul><li><strong>실행할 코드에 제공할 환경 정보들을 모아놓은 객체</strong></li><li>자바스크립트의 동적 언어로서의 성격을 가장 잘 파악할 수 있는 개념</li></ul></div><p>자바스크립트는 실행 컨텍스트가 활성화되는 시점에 다음과 같은 현상이 발생한다.</p><ul><li>호이스팅이 발생한다(선언된 변수를 위로 끌어올린다)</li><li>외부 환경 정보를 구성한다</li><li>this 값을 설정한다.</li></ul><p>이로 인해 다른 언어에서 발견할 수 없는 특이한 현상들이 발생한다.</p><h2 id="_2-실행-컨텍스트-구성" tabindex="-1"><a class="header-anchor" href="#_2-실행-컨텍스트-구성" aria-hidden="true">#</a> 2. 실행 컨텍스트 구성</h2><p>실행 컨텍스트는 다음과 같은 것들을 이용하면 <code>call stack</code>에 쌓이게 된다.</p><ul><li><code>전역공간</code>은 자동으로 컨텍스트로 구성된다.</li><li><code>함수</code>를 실행한다.</li><li><code>eval()</code>함수를 실행한다.</li><li><code>block</code>을 만든다 <strong>(ES6+)</strong></li></ul><p>일반적으로 <strong>함수를 이용한 실행 컨텍스트</strong>를 사용한다.</p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">var</span> a <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> <span class="token comment">// 전역 컨텍스트</span>
-<span class="token keyword">function</span> <span class="token function">outer</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">// outer 컨텍스트</span>
-  <span class="token keyword">function</span> <span class="token function">inner</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">// inner 컨텍스트</span>
-    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// undefined</span>
-    <span class="token keyword">var</span> a <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">;</span>
-    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// 3</span>
-  <span class="token punctuation">}</span>
-  <span class="token function">inner</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// 1</span>
-<span class="token punctuation">}</span>
-<span class="token function">outer</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// 1</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>위와 같이 코드를 구성했을 때 실행 컨텍스트의 스택은 다음과 같은 순서로 실행된다.</p><ul><li>프로그램 실행: <code>[전역컨텍스트]</code></li><li>outer 실행: <code>[전역컨텍스트, outer]</code></li><li>inner 실행: <code>[전역컨텍스트, outer, inner]</code></li><li>inner 종료: <code>[전역컨텍스트, outer]</code></li><li>outer 종료: <code>[전역컨텍스트]</code></li></ul><p>그리고 이러한 실행컨텍스트를 구성할 때 생기는 것들이 있다.</p><ul><li><code>VariableEnvironment</code><ul><li>현재 컨텍스트 내의 식별자(변수)들에 대한 정보</li><li>외부 환경 정보</li><li>선언 시점의 LexicalEnvironment의 스냅샷(변경사항 반영 X)</li></ul></li><li><code>LexicalEnvironment</code><ul><li>처음에는 VariableEnvironment와 같음</li><li>변경 사항이 실시간으로 반영됨</li></ul></li><li><code>ThisBinding</code><ul><li>식별자가 바라봐야 할 대상 객체</li></ul></li></ul><h3 id="variable-environment" tabindex="-1"><a class="header-anchor" href="#variable-environment" aria-hidden="true">#</a> Variable Environment</h3><p>VariableEnvironment에 담기는 내용은 LexicalEnvironment와 같지만, <strong>최초 실행 시의 스냅샷을 유지</strong>한다. 실행 컨텍스트를 생서할 때 VariableEnvironment에 정보를 먼저 담은 다음, 이를 복사해서 LexicalEnvironment를 만든다.</p><p>주로 활용하는 것은 LexicalEnvironment이다. 즉, VariableEnviroment는 스냅샷 유지를 목적으로 사용한다.</p><h3 id="lexcial-environment" tabindex="-1"><a class="header-anchor" href="#lexcial-environment" aria-hidden="true">#</a> Lexcial Environment</h3><p>LexicalEnvironment의 내부에는 <strong>environmentRecord</strong>와 <strong>outerEnvironmentReference</strong>로 구성돼 있다.</p><ul><li>environmentRecord로 인하여 호이스팅이 발생한다.</li><li>outerEnvironmentReference로 인하여 스코프와 스코프체인이 형성된다.</li></ul><h2 id="_3-environmentrecord와-hoisting-호이스팅" tabindex="-1"><a class="header-anchor" href="#_3-environmentrecord와-hoisting-호이스팅" aria-hidden="true">#</a> 3. environmentRecord와 Hoisting(호이스팅)</h2><p>자바스크립트는 코드를 실행하기전에 식별자를 수집한다.</p><div class="custom-container tip"><p class="custom-container-title">environmentRecord</p><p>현재 컨텍스트와 관련된 코드의 식별자 정보들이 저장된다.</p><ul><li>매개변수 식별자</li><li>함수 자체</li><li>함수 내부의 식별자</li></ul></div><div class="custom-container tip"><p class="custom-container-title">Host Object(호스트 객체)</p><ul><li>전역 실행 컨텍스트는 변수 객체를 생성하는 대신 전역 객체를 활용한다.</li><li>브라우저의 Window 객체, Node의 Global 객체 등이 이에 해당한다.</li><li>이들은 Host Object로 분류된다.</li></ul></div><p>즉, 코드가 실행 되기 전에 자바스크립트의 엔진은 이미 실행 컨텍스트에 속한 변수명들을 모두 알고 있게 되는 셈이다.</p><p><u>이 때 호이스팅이란 개념이 이용된다.</u></p><p>엔진의 실제 동작 방식 대신에 <code>자바스크립트 엔진은 식별자들을 최상단으로 끌어올려놓은 다음, 실제 코드를 실행한다</code> 라고 생각해도 코드 해석에 문제되는 것이 없기 때문이다.</p><p>중요한 점은, 자바스크립트 엔진이 실제로 변수를 끌어올리지는 않지만, <u>편의상 끌어올리는 것으로 간주하자는 것이다.</u></p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">function</span> <span class="token function">a</span> <span class="token punctuation">(</span><span class="token parameter">x</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword">var</span> x <span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword">var</span> x <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token function">a</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>위의 코드는 다음과 같이 해석될 수 있다.</p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">function</span> <span class="token function">a</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-  <span class="token keyword">var</span> x <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> <span class="token comment">// 매개변수 할당</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword">var</span> x <span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword">var</span> x <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token function">a</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre><div class="highlight-lines"><br><div class="highlight-line"> </div><br><br><br><br><br><br><br></div><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>다시 위의 코드에서 호이스팅이 발생한다고 가정하면, 다음과 같이 해석될 수 있다.</p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">function</span> <span class="token function">a</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-  <span class="token keyword">var</span> x<span class="token punctuation">;</span>
-  <span class="token keyword">var</span> x<span class="token punctuation">;</span>
-  <span class="token keyword">var</span> x<span class="token punctuation">;</span>
+    </script><link rel="stylesheet" href="/TIL/_astro/Base.C4264gd5.css"></head><body><header class="site-header"><button class="menu-toggle" type="button" aria-label="메뉴" aria-controls="site-sidebar" aria-expanded="false"><span></span><span></span><span></span></button><a class="brand" href="/TIL/" aria-label="개발자 황준일"><img src="https://avatars1.githubusercontent.com/u/18749057?s=460&amp;v=4" alt="" width="35" height="35"><span class="site-name">개발자 황준일</span></a><div class="header-controls"><nav class="desktop-nav" aria-label="주 메뉴"><a href="/TIL/">Home</a><a href="/TIL/About/">About</a></nav><button class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false"><svg class="light-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="5"></circle><path d="M16 2v5m0 18v5M2 16h5m18 0h5M6 6l4 4m12 12 4 4m0-20-4 4M10 22l-4 4"></path></svg><svg class="dark-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4a12 12 0 1 0 13 16A14 14 0 0 1 15 4Z"></path></svg></button><til-search data-index="/TIL/search.json"><button type="button" class="search-open" aria-label="검색"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 5 5"></path></svg></button><dialog aria-labelledby="search-label"><form method="dialog"><button class="search-close" aria-label="검색 닫기">×</button></form><label id="search-label" for="search-query">문서 검색</label><input id="search-query" type="search" autocomplete="off" placeholder="제목, 태그, 목차 검색"><p role="status" aria-live="polite"></p><ul></ul></dialog></til-search><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`dialog`),t=this.querySelector(`input`),n=this.querySelector(`p`),r=this.querySelector(`ul`),i,a=()=>i??=fetch(this.dataset.index).then(e=>{if(!e.ok)throw Error(String(e.status));return e.json()}).catch(e=>{throw i=void 0,e});this.querySelector(`button`).addEventListener(`click`,()=>{e.showModal(),t.focus()}),t.addEventListener(`input`,async()=>{let e=t.value.toLowerCase().normalize(`NFC`).trim();if(r.replaceChildren(),n.textContent=``,e)try{let i=await a();if(e!==t.value.toLowerCase().normalize(`NFC`).trim())return;let o=e.split(/\s+/),s=i.filter(e=>o.every(t=>e.text.includes(t))).slice(0,15);n.textContent=s.length?``:`검색 결과가 없습니다.`;for(let e of s){let t=document.createElement(`li`),n=document.createElement(`a`);n.href=e.url,n.textContent=e.title,t.append(n),r.append(t)}}catch{n.textContent=`검색 목록을 불러오지 못했습니다. 다시 입력해 주세요.`}})}};customElements.define(`til-search`,e);</script></div></header><aside id="site-sidebar" class="site-sidebar has-toc"><nav class="mobile-nav" aria-label="주 메뉴"><a href="/TIL/">Home</a><a href="/TIL/About/">About</a></nav><nav class="toc" aria-label="목차"><strong>자바스크립트 실행 컨텍스트</strong><ul><li style="--depth:0"><a href="#_1-%E1%84%80%E1%85%A2%E1%84%82%E1%85%A7%E1%86%B7">1. 개념</a></li><li style="--depth:0"><a href="#_2-%E1%84%89%E1%85%B5%E1%86%AF%E1%84%92%E1%85%A2%E1%86%BC-%E1%84%8F%E1%85%A5%E1%86%AB%E1%84%90%E1%85%A6%E1%86%A8%E1%84%89%E1%85%B3%E1%84%90%E1%85%B3-%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%BC">2. 실행 컨텍스트 구성</a></li><li style="--depth:1"><a href="#variable-environment">Variable Environment</a></li><li style="--depth:1"><a href="#lexcial-environment">Lexcial Environment</a></li><li style="--depth:0"><a href="#_3-environmentrecord%E1%84%8B%E1%85%AA-hoisting-%E1%84%92%E1%85%A9%E1%84%8B%E1%85%B5%E1%84%89%E1%85%B3%E1%84%90%E1%85%B5%E1%86%BC">3. environmentRecord와 Hoisting(호이스팅)</a></li><li style="--depth:0"><a href="#_4-outerenvironmentreference%E1%84%8B%E1%85%AA-scope">4. outerEnvironmentReference와 Scope</a></li><li style="--depth:0"><a href="#_5-this">5. this</a></li><li style="--depth:0"><a href="#summary">Summary</a></li><li style="--depth:0"><a href="#reference">Reference</a></li></ul></nav></aside><button class="sidebar-backdrop" type="button" aria-label="메뉴 닫기" hidden></button><main class="article-layout"><div class="article-content"><article class="prose"><h1 id="자바스크립트-실행-컨텍스트" tabindex="-1"><a class="header-anchor" href="#자바스크립트-실행-컨텍스트" aria-hidden="true">#</a> 자바스크립트 실행 컨텍스트</h1>
+<p>실행 컨텍스트는 자바스크립트에서 가장 중요한 핵심 개념 중에 하나다.
+이를 정확히 이해하는 것은 자바스크립트 개발자에게 매우 중요하다.</p>
+<h2 id="_1-개념" tabindex="-1"><a class="header-anchor" href="#_1-개념" aria-hidden="true">#</a> 1. 개념</h2>
+<div class="custom-container tip"><p class="custom-container-title">실행 컨텍스트</p>
+<ul>
+<li><strong>실행할 코드에 제공할 환경 정보들을 모아놓은 객체</strong></li>
+<li>자바스크립트의 동적 언어로서의 성격을 가장 잘 파악할 수 있는 개념</li>
+</ul>
+</div>
+<p>자바스크립트는 실행 컨텍스트가 활성화되는 시점에 다음과 같은 현상이 발생한다.</p>
+<ul>
+<li>호이스팅이 발생한다(선언된 변수를  위로 끌어올린다)</li>
+<li>외부 환경 정보를 구성한다</li>
+<li>this 값을 설정한다.</li>
+</ul>
+<p>이로 인해 다른 언어에서 발견할 수 없는 특이한 현상들이 발생한다.</p>
+<h2 id="_2-실행-컨텍스트-구성" tabindex="-1"><a class="header-anchor" href="#_2-실행-컨텍스트-구성" aria-hidden="true">#</a> 2. 실행 컨텍스트 구성</h2>
+<p>실행 컨텍스트는 다음과 같은 것들을 이용하면 <code>call stack</code>에 쌓이게 된다.</p>
+<ul>
+<li><code>전역공간</code>은 자동으로 컨텍스트로 구성된다.</li>
+<li><code>함수</code>를 실행한다.</li>
+<li><code>eval()</code>함수를 실행한다.</li>
+<li><code>block</code>을 만든다 <strong>(ES6+)</strong></li>
+</ul>
+<p>일반적으로 <strong>함수를 이용한 실행 컨텍스트</strong>를 사용한다.</p>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">var</span> a = <span class="hljs-number">1</span>; <span class="hljs-comment">// 전역 컨텍스트</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">outer</span> (<span class="hljs-params"></span>) { <span class="hljs-comment">// outer 컨텍스트</span>
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">inner</span> (<span class="hljs-params"></span>) { <span class="hljs-comment">// inner 컨텍스트</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a); <span class="hljs-comment">// undefined</span>
+    <span class="hljs-keyword">var</span> a = <span class="hljs-number">3</span>;
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a); <span class="hljs-comment">// 3</span>
+  }
+  <span class="hljs-title function_">inner</span>();
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a); <span class="hljs-comment">// 1</span>
+}
+<span class="hljs-title function_">outer</span>();
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a); <span class="hljs-comment">// 1</span>
+</code></pre>
+</div>
+<p>위와 같이 코드를 구성했을 때 실행 컨텍스트의 스택은 다음과 같은 순서로 실행된다.</p>
+<ul>
+<li>프로그램 실행: <code>[전역컨텍스트]</code></li>
+<li>outer 실행: <code>[전역컨텍스트, outer]</code></li>
+<li>inner 실행: <code>[전역컨텍스트, outer, inner]</code></li>
+<li>inner 종료: <code>[전역컨텍스트, outer]</code></li>
+<li>outer 종료: <code>[전역컨텍스트]</code></li>
+</ul>
+<p>그리고 이러한 실행컨텍스트를 구성할 때 생기는 것들이 있다.</p>
+<ul>
+<li><code>VariableEnvironment</code>
+<ul>
+<li>현재 컨텍스트 내의 식별자(변수)들에 대한 정보</li>
+<li>외부 환경 정보</li>
+<li>선언 시점의 LexicalEnvironment의 스냅샷(변경사항 반영 X)</li>
+</ul>
+</li>
+<li><code>LexicalEnvironment</code>
+<ul>
+<li>처음에는 VariableEnvironment와 같음</li>
+<li>변경 사항이 실시간으로 반영됨</li>
+</ul>
+</li>
+<li><code>ThisBinding</code>
+<ul>
+<li>식별자가 바라봐야 할 대상 객체</li>
+</ul>
+</li>
+</ul>
+<h3 id="variable-environment" tabindex="-1"><a class="header-anchor" href="#variable-environment" aria-hidden="true">#</a> Variable Environment</h3>
+<p>VariableEnvironment에 담기는 내용은 LexicalEnvironment와 같지만, <strong>최초 실행 시의 스냅샷을 유지</strong>한다.
+실행 컨텍스트를 생서할 때 VariableEnvironment에 정보를 먼저 담은 다음, 이를 복사해서 LexicalEnvironment를 만든다.</p>
+<p>주로 활용하는 것은 LexicalEnvironment이다. 즉, VariableEnviroment는 스냅샷 유지를 목적으로 사용한다.</p>
+<h3 id="lexcial-environment" tabindex="-1"><a class="header-anchor" href="#lexcial-environment" aria-hidden="true">#</a> Lexcial Environment</h3>
+<p>LexicalEnvironment의 내부에는 <strong>environmentRecord</strong>와 <strong>outerEnvironmentReference</strong>로 구성돼 있다.</p>
+<ul>
+<li>environmentRecord로 인하여 호이스팅이 발생한다.</li>
+<li>outerEnvironmentReference로 인하여 스코프와 스코프체인이 형성된다.</li>
+</ul>
+<h2 id="_3-environmentrecord와-hoisting-호이스팅" tabindex="-1"><a class="header-anchor" href="#_3-environmentrecord와-hoisting-호이스팅" aria-hidden="true">#</a> 3. environmentRecord와 Hoisting(호이스팅)</h2>
+<p>자바스크립트는 코드를 실행하기전에 식별자를 수집한다.</p>
+<div class="custom-container tip"><p class="custom-container-title">environmentRecord</p>
+<p>현재 컨텍스트와 관련된 코드의 식별자 정보들이 저장된다.</p>
+<ul>
+<li>매개변수 식별자</li>
+<li>함수 자체</li>
+<li>함수 내부의 식별자</li>
+</ul>
+</div>
+<div class="custom-container tip"><p class="custom-container-title">Host Object(호스트 객체)</p>
+<ul>
+<li>전역 실행 컨텍스트는 변수 객체를 생성하는 대신 전역 객체를 활용한다.</li>
+<li>브라우저의 Window 객체, Node의 Global 객체 등이 이에 해당한다.</li>
+<li>이들은 Host Object로 분류된다.</li>
+</ul>
+</div>
+<p>즉, 코드가 실행 되기 전에 자바스크립트의 엔진은 이미 실행 컨텍스트에 속한 변수명들을 모두 알고 있게 되는 셈이다.</p>
+<p><u>이 때 호이스팅이란 개념이 이용된다.</u></p>
+<p>엔진의 실제 동작 방식 대신에 <code>자바스크립트 엔진은 식별자들을 최상단으로 끌어올려놓은 다음, 실제 코드를 실행한다</code> 라고 생각해도 코드 해석에 문제되는 것이 없기 때문이다.</p>
+<p>중요한 점은, 자바스크립트 엔진이 실제로 변수를 끌어올리지는 않지만, <u>편의상 끌어올리는 것으로 간주하자는 것이다.</u></p>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">a</span> (<span class="hljs-params">x</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x);
+  <span class="hljs-keyword">var</span> x ;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x);
+  <span class="hljs-keyword">var</span> x = <span class="hljs-number">2</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x);
+}
+<span class="hljs-title function_">a</span>(<span class="hljs-number">1</span>);
+</code></pre>
+</div>
+<p>위의 코드는 다음과 같이 해석될 수 있다.</p>
+<div class="code-block line-numbers-mode"><div class="highlight-lines" aria-hidden="true"><span style="--code-line:1"></span></div><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">a</span> (<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">var</span> x = <span class="hljs-number">1</span>; <span class="hljs-comment">// 매개변수 할당</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x);
+  <span class="hljs-keyword">var</span> x ;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x);
+  <span class="hljs-keyword">var</span> x = <span class="hljs-number">2</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x);
+}
+<span class="hljs-title function_">a</span>();
+</code></pre>
+</div>
+<p>다시 위의 코드에서 호이스팅이 발생한다고 가정하면, 다음과 같이 해석될 수 있다.</p>
+<div class="code-block line-numbers-mode"><div class="highlight-lines" aria-hidden="true"><span style="--code-line:1"></span><span style="--code-line:2"></span><span style="--code-line:3"></span></div><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">a</span> (<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">var</span> x;
+  <span class="hljs-keyword">var</span> x;
+  <span class="hljs-keyword">var</span> x;
 
-  x <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// 1</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// 1</span>
-  x <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// 2</span>
-<span class="token punctuation">}</span>
-<span class="token function">a</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre><div class="highlight-lines"><br><div class="highlight-line"> </div><div class="highlight-line"> </div><div class="highlight-line"> </div><br><br><br><br><br><br><br><br></div><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>변수의 호이스팅은 이처럼 해석될 수 있다. 함수의 호이스팅은 조금 다르다.</p><p>다음 예를 통해 살펴보자.</p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">function</span> <span class="token function">a</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword">var</span> b <span class="token operator">=</span> <span class="token string">&#39;bbb&#39;</span><span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword">function</span> <span class="token function">b</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token function">a</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>변수의 경우 정의부만 호이스팅 되지만, 함수는 <strong>함수 전체가 호이스팅 된다.</strong></p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">function</span> <span class="token function">a</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-  <span class="token keyword">var</span> b<span class="token punctuation">;</span>
-  <span class="token keyword">function</span> <span class="token function">b</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+  x = <span class="hljs-number">1</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x); <span class="hljs-comment">// 1</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x); <span class="hljs-comment">// 1</span>
+  x = <span class="hljs-number">2</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x); <span class="hljs-comment">// 2</span>
+}
+<span class="hljs-title function_">a</span>();
+</code></pre>
+</div>
+<p>변수의 호이스팅은 이처럼 해석될 수 있다. 함수의 호이스팅은 조금 다르다.</p>
+<p>다음 예를 통해 살펴보자.</p>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">a</span> (<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b);
+  <span class="hljs-keyword">var</span> b = <span class="hljs-string">&#x27;bbb&#x27;</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b);
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">b</span> (<span class="hljs-params"></span>) {};
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b);
+}
+<span class="hljs-title function_">a</span>();
+</code></pre>
+</div>
+<p>변수의 경우 정의부만 호이스팅 되지만, 함수는 <strong>함수 전체가 호이스팅 된다.</strong></p>
+<div class="code-block line-numbers-mode"><div class="highlight-lines" aria-hidden="true"><span style="--code-line:2"></span></div><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">a</span> (<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">var</span> b;
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">b</span> (<span class="hljs-params"></span>) {};
 
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// f b () {}</span>
-  b <span class="token operator">=</span> <span class="token string">&#39;bbb&#39;</span><span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// bbb</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// bbb</span>
-<span class="token punctuation">}</span>
-<span class="token function">a</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre><div class="highlight-lines"><br><br><div class="highlight-line"> </div><br><br><br><br><br><br><br></div><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>그리고 자바스크립트의 함수는 일급객체(혹은 일급시민)이기 때문에 함수 표현식이 가능하다.</p><div class="custom-container tip"><p class="custom-container-title">일급객체(일급시민)</p><p>여기 x라는 것이 있다.</p><ul><li>x를 변수에 담을 수 있다.</li><li>x를 매개변수에 넘길 수 있다.</li><li>x를 함수에서 반환할 수 있다.</li></ul><p>x를 만족할 때, 이를 일급객체라고 한다.</p><p>즉, 자바스크립트의 함수는 일급객체이므로</p><ul><li>함수를 변수에 담을 수 있다.</li><li>함수를 매개변수로 넘길 수 있다.</li><li>함수를 함수에서 반환할 수 있다.</li></ul><p>위의 같은 조건을 만족한다.</p></div><p>앞의 예제의 함수를 표현식으로 변경해보자.</p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">function</span> <span class="token function">a</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword">var</span> b <span class="token operator">=</span> <span class="token string">&#39;bbb&#39;</span><span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword">var</span> <span class="token function-variable function">b</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span> <span class="token comment">// b에 익명함수를 할당했다.</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token function">a</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>그리고 이 코드는 다음과 같이 해석될 수 있다.</p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">function</span> <span class="token function">a</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-  <span class="token keyword">var</span> b<span class="token punctuation">;</span>
-  <span class="token keyword">var</span> b<span class="token punctuation">;</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b); <span class="hljs-comment">// f b () {}</span>
+  b = <span class="hljs-string">&#x27;bbb&#x27;</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b); <span class="hljs-comment">// bbb</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b); <span class="hljs-comment">// bbb</span>
+}
+<span class="hljs-title function_">a</span>();
+</code></pre>
+</div>
+<p>그리고 자바스크립트의 함수는 일급객체(혹은 일급시민)이기 때문에 함수 표현식이 가능하다.</p>
+<div class="custom-container tip"><p class="custom-container-title">일급객체(일급시민)</p>
+<p>여기 x라는 것이 있다.</p>
+<ul>
+<li>x를 변수에 담을 수 있다.</li>
+<li>x를 매개변수에 넘길 수 있다.</li>
+<li>x를 함수에서 반환할 수 있다.</li>
+</ul>
+<p>x를 만족할 때, 이를 일급객체라고 한다.</p>
+<p>즉, 자바스크립트의 함수는 일급객체이므로</p>
+<ul>
+<li>함수를 변수에 담을 수 있다.</li>
+<li>함수를 매개변수로 넘길 수 있다.</li>
+<li>함수를 함수에서 반환할 수 있다.</li>
+</ul>
+<p>위의 같은 조건을 만족한다.</p>
+</div>
+<p>앞의 예제의 함수를 표현식으로 변경해보자.</p>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">a</span> (<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b);
+  <span class="hljs-keyword">var</span> b = <span class="hljs-string">&#x27;bbb&#x27;</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b);
+  <span class="hljs-keyword">var</span> b = <span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {}; <span class="hljs-comment">// b에 익명함수를 할당했다.</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b);
+}
+<span class="hljs-title function_">a</span>();
+</code></pre>
+</div>
+<p>그리고 이 코드는 다음과 같이 해석될 수 있다.</p>
+<div class="code-block line-numbers-mode"><div class="highlight-lines" aria-hidden="true"><span style="--code-line:7"></span></div><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">a</span> (<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">var</span> b;
+  <span class="hljs-keyword">var</span> b;
 
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// undefined</span>
-  b <span class="token operator">=</span> <span class="token string">&#39;bbb&#39;</span><span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// bbb</span>
-  <span class="token function-variable function">b</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span> <span class="token comment">// b에 익명함수를 할당했다.</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// f () {}</span>
-<span class="token punctuation">}</span>
-<span class="token function">a</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre><div class="highlight-lines"><br><br><br><br><br><br><br><div class="highlight-line"> </div><br><br><br></div><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h2 id="_4-outerenvironmentreference와-scope" tabindex="-1"><a class="header-anchor" href="#_4-outerenvironmentreference와-scope" aria-hidden="true">#</a> 4. outerEnvironmentReference와 Scope</h2><div class="custom-container tip"><p class="custom-container-title">scope</p><p>스코프란 식별자에 대한 유효범위이다.</p><ul><li>Scope A의 외부에서 선언한 변수는, A의 외부/내부 모두 접근 가능하다.</li><li>A의 내부에서 선언한 변수는 오직 A의 내부에서만 접근할 수 있다.</li></ul></div><p>스코프의 개념은 대부분의 언어에 존재하지만, ES5까지의 Javascript는 특이하게도 <strong>오직 함수에 의해서</strong>만 스코프가 생성된다.</p><div class="custom-container tip"><p class="custom-container-title">scope chain</p><ul><li><strong>식별자의 유효범위</strong>를 안에서 바깥으로 차례로 검색해나는 것</li><li>이를 가능하게 하는 것이 <strong>outerEnvironmentReference</strong>이다.</li></ul></div><p>outerEnvironmentReference는 <u>현재 호출된 함수가 선언될 당시의 LexicalEnvironment를 참조한다.</u><br><code>선언하다</code>라는 행위가 실제로 일어날 수 있는 시점은 <u>콜 스택 상에서 어떤 실행 컨텍스트가 활성화된 상태일 때뿐이다.</u><strong>모든 코드는 실행 컨텍스트가 활서화 상태일 때 실행되기 때문이다.</strong></p><div class="language-javascript ext-js line-numbers-mode"><pre class="language-javascript"><code><span class="token keyword">var</span> a <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> <span class="token comment">// 전역 컨텍스트</span>
-<span class="token keyword">function</span> <span class="token function">outer</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">// outer 컨텍스트</span>
-  <span class="token keyword">function</span> <span class="token function">inner</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">// inner 컨텍스트</span>
-    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword">var</span> a <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">;</span>
-    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token punctuation">}</span>
-  <span class="token function">inner</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// inner가 실행될 때 outer의 LexcicalEnvironemnt를 outerEnvironmentReference로 참조한다.</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-<span class="token function">outer</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// outer가 실행될 때 전역 컨텍스트의 LexcicalEnvironemnt를 outerEnvironmentReference로 참조한다.</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>위의 코드는 다음과 같은 scope chain을 형성한다.</p><div class="language-text ext-text line-numbers-mode"><pre class="language-text"><code>inner LexicalEnvironment {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b); <span class="hljs-comment">// undefined</span>
+  b = <span class="hljs-string">&#x27;bbb&#x27;</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b); <span class="hljs-comment">// bbb</span>
+  b = <span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {}; <span class="hljs-comment">// b에 익명함수를 할당했다.</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(b); <span class="hljs-comment">// f () {}</span>
+}
+<span class="hljs-title function_">a</span>();
+</code></pre>
+</div>
+<h2 id="_4-outerenvironmentreference와-scope" tabindex="-1"><a class="header-anchor" href="#_4-outerenvironmentreference와-scope" aria-hidden="true">#</a> 4. outerEnvironmentReference와 Scope</h2>
+<div class="custom-container tip"><p class="custom-container-title">scope</p>
+<p>스코프란 식별자에 대한 유효범위이다.</p>
+<ul>
+<li>Scope A의 외부에서 선언한 변수는, A의 외부/내부 모두 접근 가능하다.</li>
+<li>A의 내부에서 선언한 변수는 오직 A의 내부에서만 접근할 수 있다.</li>
+</ul>
+</div>
+<p>스코프의 개념은 대부분의 언어에 존재하지만,
+ES5까지의 Javascript는 특이하게도 <strong>오직 함수에 의해서</strong>만 스코프가 생성된다.</p>
+<div class="custom-container tip"><p class="custom-container-title">scope chain</p>
+<ul>
+<li><strong>식별자의 유효범위</strong>를 안에서 바깥으로 차례로 검색해나는 것</li>
+<li>이를 가능하게 하는 것이 <strong>outerEnvironmentReference</strong>이다.</li>
+</ul>
+</div>
+<p>outerEnvironmentReference는 <u>현재 호출된 함수가 선언될 당시의 LexicalEnvironment를 참조한다.</u><br>
+<code>선언하다</code>라는 행위가 실제로 일어날 수 있는 시점은 <u>콜 스택 상에서 어떤 실행 컨텍스트가 활성화된 상태일 때뿐이다.</u>
+<strong>모든 코드는 실행 컨텍스트가 활서화 상태일 때 실행되기 때문이다.</strong></p>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code class="language-js"><span class="hljs-keyword">var</span> a = <span class="hljs-number">1</span>; <span class="hljs-comment">// 전역 컨텍스트</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">outer</span> (<span class="hljs-params"></span>) { <span class="hljs-comment">// outer 컨텍스트</span>
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">inner</span> (<span class="hljs-params"></span>) { <span class="hljs-comment">// inner 컨텍스트</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a);
+    <span class="hljs-keyword">var</span> a = <span class="hljs-number">3</span>;
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a);
+  }
+  <span class="hljs-title function_">inner</span>(); <span class="hljs-comment">// inner가 실행될 때 outer의 LexcicalEnvironemnt를 outerEnvironmentReference로 참조한다.</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a);
+}
+<span class="hljs-title function_">outer</span>(); <span class="hljs-comment">// outer가 실행될 때 전역 컨텍스트의 LexcicalEnvironemnt를 outerEnvironmentReference로 참조한다.</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a);
+</code></pre>
+</div>
+<p>위의 코드는 다음과 같은 scope chain을 형성한다.</p>
+<div class="code-block line-numbers-mode"><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code>inner LexicalEnvironment {
     식별자 a
     outerEnvironmentReference = outer LexicalEnvironment {
             식별자 a
@@ -147,7 +264,11 @@ console<span class="token punctuation">.</span><span class="token function">log<
         }
     }
 }
-</code></pre><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>이러한 구조적 특성 덕분에 여러 스코프에 동일한 식별자를 선언할 경우, <u>무조건 scope chain 상에서 가장 먼저 발견된 식별자에만 접근 가능하게 된다.</u></p><div class="language-text ext-text line-numbers-mode"><pre class="language-text"><code>inner LexicalEnvironment {
+</code></pre>
+</div>
+<p>이러한 구조적 특성 덕분에 여러 스코프에 동일한 식별자를 선언할 경우,
+<u>무조건 scope chain 상에서 가장 먼저 발견된 식별자에만 접근 가능하게 된다.</u></p>
+<div class="code-block line-numbers-mode"><div class="highlight-lines" aria-hidden="true"><span style="--code-line:2"></span><span style="--code-line:7"></span><span style="--code-line:13"></span></div><div class="line-numbers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><pre><code>inner LexicalEnvironment {
 
     식별자 a        # inner function에서 a에 접근할 때 여기에 가장 먼저 접근
 
@@ -169,7 +290,45 @@ console<span class="token punctuation">.</span><span class="token function">log<
     }
 
 }
-</code></pre><div class="highlight-lines"><br><br><div class="highlight-line"> </div><br><br><br><br><div class="highlight-line"> </div><br><br><br><br><br><div class="highlight-line"> </div><br><br><br><br><br><br><br><br></div><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h2 id="_5-this" tabindex="-1"><a class="header-anchor" href="#_5-this" aria-hidden="true">#</a> 5. this</h2><p>실행 컨텍스트의 thisBinding에는 this로 지정된 객체가 저장된다. this는 여기에 다루기에 복잡한 내용이 많기 때문에 따로 작성할 예정이다.</p><h2 id="summary" tabindex="-1"><a class="header-anchor" href="#summary" aria-hidden="true">#</a> Summary</h2><ul><li>실행 컨텍스트는 실행할 코드에 제공할 환경 정보들을 모아놓은 객체이다. <ul><li>전역 공간에서 자동으로 생성되는 전연 컨텍스트</li><li>eval함수</li><li>함수 실행에 의한 컨텍스트</li></ul></li><li>실행 컨텍스트 객체는 활성화 되는 시점에 VariableEnviroment, LexcialEnvrionment, ThisBinding의 세 가지 정보를 수집한다.</li><li>실행 컨텍스트를 생서할 때 VariableEnvironment와 LexicalEnvironment가 동일한 내용으로 구성된다.</li><li>LexicalEnvironment는 함수 실행 도중에 변경되는 사항이 즉시 반영된다.</li><li>LexicalEnvironment와 VariableEnvironment는 다음과 environmentRecord와 outerEnvironmentReference로 구성돼 있다. <ul><li>environmentRecord는 매개변수 식별자, 변수 식별자, 선언한 함수의 식별자 등을 수집한다. <ul><li>이것 때문에 호이스팅이라는 개념이 사용된다.</li><li>호이스팅은 코드 해석을 좀 더 수월하게 하기 위해 environmentRecord의 수집 과정을 추상화한 개념이다.</li><li>변수 선언부와 함수 선언문에 호이스팅이 발생한다.</li><li>함수 표현식을 사용할 경우 함수의 선언부만 호이스팅이 발생한다.</li></ul></li><li>outerEnvironmentReference는 상위(직전) 컨텍스트의 LexcicalEnviroment 정보를 참조한다. <ul><li>이것 때문에 스코프가 형성되고, 스코프 체인을 통해 상위 컨텍스트에 접근할 수 있다.</li><li>스코프는 변수의 유효범위를 말한다.</li></ul></li></ul></li></ul><h2 id="reference" tabindex="-1"><a class="header-anchor" href="#reference" aria-hidden="true">#</a> Reference</h2><p><a href="http://www.yes24.com/Product/Goods/78586788" target="_blank" rel="noopener noreferrer">코어 자바스크립트<span><svg class="external-link-icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewbox="0 0 100 100" width="15" height="15"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path><polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg><span class="external-link-icon-sr-only">open in new window</span></span></a></p><ul><li>2장. 실행 컨텍스트</li></ul></div><!--[--><!--]--></div><footer class="page-meta"><!----><div class="meta-item last-updated"><span class="meta-item-label">Last Updated: </span><!----></div><!----></footer><!----><!--[--><!--[--><div></div><!----><!--]--><!--]--></main><!--]--></div><footer class="siteFooter"><div class="container"><p class="siteFooterCopyright"> Copyright © 2026 All Right <em>개발자 황준일</em></p><p class="siteFooterContact"> junil.h@kakao.com . +82-10-5764-4483 . <a href="https://github.com/junilhwang" target="_blank">GitHub</a> . <a href="https://github.com/junilhwang/TIL/" target="_blank">Repository</a> . <a href="https://junilhwang.github.io/TIL/rss.xml" target="_blank">RSS</a></p></div></footer><!--]--><!----><!--]--></div>
-    <script type="module" src="/TIL/assets/app.61259c7f.js" defer></script>
-  </body>
-</html>
+</code></pre>
+</div>
+<h2 id="_5-this" tabindex="-1"><a class="header-anchor" href="#_5-this" aria-hidden="true">#</a> 5. this</h2>
+<p>실행 컨텍스트의 thisBinding에는 this로 지정된 객체가 저장된다.
+this는 여기에 다루기에 복잡한 내용이 많기 때문에 따로 작성할 예정이다.</p>
+<h2 id="summary" tabindex="-1"><a class="header-anchor" href="#summary" aria-hidden="true">#</a> Summary</h2>
+<ul>
+<li>실행 컨텍스트는 실행할 코드에 제공할 환경 정보들을 모아놓은 객체이다.
+<ul>
+<li>전역 공간에서 자동으로 생성되는 전연 컨텍스트</li>
+<li>eval함수</li>
+<li>함수 실행에 의한 컨텍스트</li>
+</ul>
+</li>
+<li>실행 컨텍스트 객체는 활성화 되는 시점에 VariableEnviroment, LexcialEnvrionment, ThisBinding의 세 가지 정보를 수집한다.</li>
+<li>실행 컨텍스트를 생서할 때 VariableEnvironment와 LexicalEnvironment가 동일한 내용으로 구성된다.</li>
+<li>LexicalEnvironment는 함수 실행 도중에 변경되는 사항이 즉시 반영된다.</li>
+<li>LexicalEnvironment와 VariableEnvironment는 다음과 environmentRecord와 outerEnvironmentReference로 구성돼 있다.
+<ul>
+<li>environmentRecord는 매개변수 식별자, 변수 식별자, 선언한 함수의 식별자 등을 수집한다.
+<ul>
+<li>이것 때문에 호이스팅이라는 개념이 사용된다.</li>
+<li>호이스팅은 코드 해석을 좀 더 수월하게 하기 위해 environmentRecord의 수집 과정을 추상화한 개념이다.</li>
+<li>변수 선언부와 함수 선언문에 호이스팅이 발생한다.</li>
+<li>함수 표현식을 사용할 경우 함수의 선언부만 호이스팅이 발생한다.</li>
+</ul>
+</li>
+<li>outerEnvironmentReference는 상위(직전) 컨텍스트의 LexcicalEnviroment 정보를 참조한다.
+<ul>
+<li>이것 때문에 스코프가 형성되고, 스코프 체인을 통해 상위 컨텍스트에 접근할 수 있다.</li>
+<li>스코프는 변수의 유효범위를 말한다.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="reference" tabindex="-1"><a class="header-anchor" href="#reference" aria-hidden="true">#</a> Reference</h2>
+<p><a href="http://www.yes24.com/Product/Goods/78586788">코어 자바스크립트</a></p>
+<ul>
+<li>2장. 실행 컨텍스트</li>
+</ul>
+</article><div class="tags"><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=domain">#domain</a></div><p class="last-updated">마지막 업데이트 <time datetime="2022-06-06T14:43:32.000Z">2022. 6. 6.</time></p><nav aria-label="이전 글과 다음 글" class="article-nav"><a href="/TIL/Javascript/Domain/Event-Loop/">← 자바스크립트 이벤트 루프</a><a href="/TIL/Javascript/Domain/Non-Blocking-Loop/">Non-Blocking Loop 만들기 →</a></nav><div class="comments"><script src="https://utteranc.es/client.js" repo="junilhwang/blog-comment" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script></div><section class="related"><h2>관련글</h2><div class="post-grid"><article class="post-card" data-post-tags="[&quot;javascript&quot;,&quot;react&quot;,&quot;클린코드&quot;]"><a class="card-image" href="/TIL/clean-code/as-requirements-change/" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/JunilHwang/TIL/refs/heads/master/clean-code/as-requirements-change/diagram1.png" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=react">#react</a><a href="/TIL/?tag=%ED%81%B4%EB%A6%B0%EC%BD%94%EB%93%9C">#클린코드</a></div><a class="card-info" href="/TIL/clean-code/as-requirements-change/"><h2>요구사항의 변화로 알아가는 프론트엔드 클린코드</h2><p>클린코드를 요구사항을 떼어놓고 이야기할 수 있을까?</p></a><time datetime="2025-06-19T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2025-06-19 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;javascript&quot;,&quot;vanilla&quot;]"><a class="card-image" href="/TIL/Javascript/Design/Vanilla-JS-Make-useSate-hook/" tabindex="-1" aria-hidden="true"><img src="/TIL/assets/no-image-2.jpg" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=vanilla">#vanilla</a></div><a class="card-info" href="/TIL/Javascript/Design/Vanilla-JS-Make-useSate-hook/"><h2>Vanilla Javascript로 React UseState Hook 만들기</h2><p>React의 UseState Hook의 작동방식에 대해 고민해보고, 구현해보고, 최적화하는 내용을 다룹니다.</p></a><time datetime="2021-08-25T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2021-08-25 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;javascript&quot;,&quot;vanilla&quot;]"><a class="card-image" href="/TIL/Javascript/Design/Vanilla-JS-Virtual-DOM/" tabindex="-1" aria-hidden="true"><img src="https://user-images.githubusercontent.com/18749057/172793454-927322f5-e7e7-48f4-8aa6-a79350b219e3.png" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=vanilla">#vanilla</a></div><a class="card-info" href="/TIL/Javascript/Design/Vanilla-JS-Virtual-DOM/"><h2>Vanilla Javascript로 가상돔(VirtualDOM) 만들기</h2><p>React와 Vue에서 사용되고 있는 가상돔(VirtualDOM)을 Vanilla JS로 직접 만드는 과정에 대해 소개합니다.</p></a><time datetime="2021-08-18T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2021-08-18 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;javascript&quot;,&quot;vanilla&quot;]"><a class="card-image" href="/TIL/Javascript/Design/Vanilla-JS-Store/" tabindex="-1" aria-hidden="true"><img src="https://user-images.githubusercontent.com/18749057/172793385-33a57d25-a9e7-4225-9b4e-0b1e70133633.png" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=vanilla">#vanilla</a></div><a class="card-info" href="/TIL/Javascript/Design/Vanilla-JS-Store/"><h2>Vanilla Javascript로 상태관리 시스템 만들기</h2><p>Vanilla Javascript로 Vuex와 Redux 같은 상태관리 시스템을 만드는 방법에 대해 소개합니다.</p></a><time datetime="2021-07-26T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2021-07-26 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;javascript&quot;,&quot;vanilla&quot;]"><a class="card-image" href="/TIL/Javascript/Design/Vanilla-JS-Component/" tabindex="-1" aria-hidden="true"><img src="/TIL/assets/no-image-2.jpg" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=vanilla">#vanilla</a></div><a class="card-info" href="/TIL/Javascript/Design/Vanilla-JS-Component/"><h2>Vanilla Javascript로 웹 컴포넌트 만들기</h2><p>Vanilla Javascript로 간단한 웹 컴포넌트를 만드는 과정에 대해 소개합니다.</p></a><time datetime="2021-07-25T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2021-07-25 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;javascript&quot;]"><a class="card-image" href="/TIL/Javascript/Hangul-Consonants-Search/" tabindex="-1" aria-hidden="true"><img src="/TIL/assets/no-image-3.jpg" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=javascript">#javascript</a></div><a class="card-info" href="/TIL/Javascript/Hangul-Consonants-Search/"><h2>Javascript 한글 초성검색</h2><p>복잡한 계산식 없이, 간단하게 초성 검색을 구현할 수 있다.</p></a><time datetime="2020-08-30T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-08-30 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;코드스피츠&quot;,&quot;javascript&quot;,&quot;oop&quot;]"><a class="card-image" href="/TIL/CodeSpitz/Object-Oriented-Javascript/05-Extension/" tabindex="-1" aria-hidden="true"><img src="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=%EC%BD%94%EB%93%9C%EC%8A%A4%ED%94%BC%EC%B8%A0">#코드스피츠</a><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=oop">#oop</a></div><a class="card-info" href="/TIL/CodeSpitz/Object-Oriented-Javascript/05-Extension/"><h2>MVVM System 개선하기 (3)</h2><p>MVVM System을 최종적으로 어떻게 개선하였는지 설명합니다.</p></a><time datetime="2020-02-28T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-02-28 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;코드스피츠&quot;,&quot;javascript&quot;,&quot;oop&quot;]"><a class="card-image" href="/TIL/CodeSpitz/Object-Oriented-Javascript/04-ISP-Visitor/" tabindex="-1" aria-hidden="true"><img src="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=%EC%BD%94%EB%93%9C%EC%8A%A4%ED%94%BC%EC%B8%A0">#코드스피츠</a><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=oop">#oop</a></div><a class="card-info" href="/TIL/CodeSpitz/Object-Oriented-Javascript/04-ISP-Visitor/"><h2>MVVM System 개선하기 (2)</h2><p>ISP 원칙, Visitor Pattern 등을 적용하여 MVVM System을 더욱 개선합니다.</p></a><time datetime="2020-02-22T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-02-22 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;코드스피츠&quot;,&quot;javascript&quot;,&quot;oop&quot;]"><a class="card-image" href="/TIL/CodeSpitz/Object-Oriented-Javascript/03-Strategy-Observer/" tabindex="-1" aria-hidden="true"><img src="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=%EC%BD%94%EB%93%9C%EC%8A%A4%ED%94%BC%EC%B8%A0">#코드스피츠</a><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=oop">#oop</a></div><a class="card-info" href="/TIL/CodeSpitz/Object-Oriented-Javascript/03-Strategy-Observer/"><h2>MVVM System 개선하기 (1)</h2><p>다양한 Design Pattern을 이용하여 MVVM System을 개선하는 방법에 대해 소개합니다.</p></a><time datetime="2020-02-15T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-02-15 09:00</time></div></article><article class="post-card" data-post-tags="[&quot;코드스피츠&quot;,&quot;javascript&quot;,&quot;oop&quot;]"><a class="card-image" href="/TIL/CodeSpitz/Object-Oriented-Javascript/02-MVVM/" tabindex="-1" aria-hidden="true"><img src="https://cphinf.pstatic.net/mooc/20171016_5/15081473670537g5Dm_PNG/title.png?type=w760" alt="" loading="lazy" decoding="async"></a><div class="card-content"><div class="tags"><a href="/TIL/?tag=%EC%BD%94%EB%93%9C%EC%8A%A4%ED%94%BC%EC%B8%A0">#코드스피츠</a><a href="/TIL/?tag=javascript">#javascript</a><a href="/TIL/?tag=oop">#oop</a></div><a class="card-info" href="/TIL/CodeSpitz/Object-Oriented-Javascript/02-MVVM/"><h2>MVVM System 만들기</h2><p>객체지향을 통해서 MVVM System을 만드는 과정입니다.</p></a><time datetime="2020-02-08T00:00:00.000Z"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6h6"></path></svg>2020-02-08 09:00</time></div></article></div></section></div></main><footer class="site-footer"><div class="footer-inner"><p class="footer-copyright">Copyright © 2026 All Right <em>개발자 황준일</em></p><p class="footer-contact"><a href="mailto:junil.h@kakao.com">junil.h@kakao.com</a> .<a href="tel:+821057644483">+82-10-5764-4483</a> .<a href="https://github.com/junilhwang">GitHub</a> .<a href="https://github.com/junilhwang/TIL/">Repository</a> .<a href="/TIL/rss.xml">RSS</a></p></div></footer><script type="module">var e=document.querySelector(`.menu-toggle`),t=document.querySelector(`.site-sidebar`),n=document.querySelector(`.sidebar-backdrop`),r=document.querySelector(`.theme-toggle`),i=matchMedia(`(min-width: 1200px)`),a=matchMedia(`(prefers-color-scheme: dark)`);function o(r){t.classList.toggle(`is-open`,r),e.setAttribute(`aria-expanded`,String(r)),n.hidden=!r}function s(e){document.documentElement.classList.toggle(`dark`,e),r.setAttribute(`aria-pressed`,String(e))}e.addEventListener(`click`,()=>o(e.getAttribute(`aria-expanded`)!==`true`)),n.addEventListener(`click`,()=>o(!1)),t.addEventListener(`click`,e=>{e.target.closest(`a`)&&o(!1)}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.getAttribute(`aria-expanded`)===`true`&&(o(!1),e.focus())}),i.addEventListener(`change`,()=>o(!1)),s(document.documentElement.classList.contains(`dark`)),r.addEventListener(`click`,()=>{let e=!document.documentElement.classList.contains(`dark`);s(e);try{localStorage.setItem(`vuepress-color-scheme`,e?`dark`:`light`)}catch{}}),a.addEventListener(`change`,e=>{try{if(localStorage.getItem(`vuepress-color-scheme`))return}catch{}s(e.matches)});</script></body></html><script type="module">var e=[...document.querySelectorAll(`.toc a`)].flatMap(e=>{let t=document.getElementById(decodeURIComponent(e.hash.slice(1)));return t?[{heading:t,link:e}]:[]});if(e.length){let t=!1,n;function r(){let r=document.querySelector(`.site-header`).getBoundingClientRect().bottom+20,i;for(let{heading:t,link:n}of e){if(t.getBoundingClientRect().top>r)break;i=n}i!==n&&(n?.removeAttribute(`aria-current`),i?.setAttribute(`aria-current`,`location`),n=i),t=!1}window.addEventListener(`scroll`,()=>{t||(t=!0,requestAnimationFrame(r))},{passive:!0}),window.addEventListener(`resize`,r),window.addEventListener(`pageshow`,r),r()}</script>

@@ -2,7 +2,7 @@
   "name": "개발자 황준일",
   "short_name": "개발자 황준일",
   "description": "Today I leanred",
-  "start_url": "/index.html",
+  "start_url": "/TIL/",
   "display": "standalone",
   "background_color": "#fff",
   "theme_color": "#09F",
@@ -14,7 +14,7 @@
     },
     {
       "src": "/TIL/assets/favicons/android-icon-48x48.png",
-      "sizes": "48x192",
+      "sizes": "48x48",
       "type": "image/png"
     },
     {
