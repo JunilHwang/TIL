@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import { sitePath, siteName, siteDescription } from '../lib/content.js';
 import Search from '../components/Search.astro';
 import '../styles/site.css';
@@ -27,6 +28,7 @@ const avatar = 'https://avatars1.githubusercontent.com/u/18749057?s=460&v=4';
       document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : systemTheme.matches);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ClientRouter />
     <title>{title === siteName ? title : `${title} | ${siteName}`}</title>
     <meta name="description" content={description} />
     {page?.data.keywords && <meta name="keywords" content={String(page.data.keywords)} />}
@@ -106,52 +108,61 @@ const avatar = 'https://avatars1.githubusercontent.com/u/18749057?s=460&v=4';
           <a href="tel:+821057644483">+82-10-5764-4483</a> .
           <a href="https://github.com/junilhwang">GitHub</a> .
           <a href="https://github.com/junilhwang/TIL/">Repository</a> .
-          <a href={sitePath('/rss.xml')}>RSS</a></p>
+          <a data-astro-reload href={sitePath('/rss.xml')}>RSS</a></p>
       </div>
     </footer>
     <script>
-      const menu = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
-      const sidebar = document.querySelector<HTMLElement>('.site-sidebar')!;
-      const backdrop = document.querySelector<HTMLButtonElement>('.sidebar-backdrop')!;
-      const theme = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
-      const desktop = matchMedia('(min-width: 1200px)');
-      const system = matchMedia('(prefers-color-scheme: dark)');
+      import { onPage } from '../lib/on-page';
 
-      function toggleMenu(open: boolean) {
-        sidebar.classList.toggle('is-open', open);
-        menu.setAttribute('aria-expanded', String(open));
-        backdrop.hidden = !open;
-      }
-
-      menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
-      backdrop.addEventListener('click', () => toggleMenu(false));
-      sidebar.addEventListener('click', event => {
-        if ((event.target as Element).closest('a')) toggleMenu(false);
+      document.addEventListener('astro:before-swap', event => {
+        const dark = document.documentElement.classList.contains('dark');
+        event.newDocument.documentElement.classList.toggle('dark', dark);
       });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-          toggleMenu(false);
-          menu.focus();
+
+      onPage('.site-header', (header, signal) => {
+        const menu = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+        const sidebar = document.querySelector<HTMLElement>('.site-sidebar')!;
+        const backdrop = document.querySelector<HTMLButtonElement>('.sidebar-backdrop')!;
+        const theme = header.querySelector<HTMLButtonElement>('.theme-toggle')!;
+        const desktop = matchMedia('(min-width: 1200px)');
+        const system = matchMedia('(prefers-color-scheme: dark)');
+
+        function toggleMenu(open: boolean) {
+          sidebar.classList.toggle('is-open', open);
+          menu.setAttribute('aria-expanded', String(open));
+          backdrop.hidden = !open;
         }
-      });
-      desktop.addEventListener('change', () => toggleMenu(false));
 
-      function applyTheme(dark: boolean) {
-        document.documentElement.classList.toggle('dark', dark);
-        theme.setAttribute('aria-pressed', String(dark));
-      }
+        menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+        backdrop.addEventListener('click', () => toggleMenu(false));
+        sidebar.addEventListener('click', event => {
+          if ((event.target as Element).closest('a')) toggleMenu(false);
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+            toggleMenu(false);
+            menu.focus();
+          }
+        }, { signal });
+        desktop.addEventListener('change', () => toggleMenu(false), { signal });
 
-      applyTheme(document.documentElement.classList.contains('dark'));
-      theme.addEventListener('click', () => {
-        const dark = !document.documentElement.classList.contains('dark');
-        applyTheme(dark);
-        try { localStorage.setItem('vuepress-color-scheme', dark ? 'dark' : 'light'); } catch {}
-      });
-      system.addEventListener('change', event => {
-        try {
-          if (localStorage.getItem('vuepress-color-scheme')) return;
-        } catch {}
-        applyTheme(event.matches);
+        function applyTheme(dark: boolean) {
+          document.documentElement.classList.toggle('dark', dark);
+          theme.setAttribute('aria-pressed', String(dark));
+        }
+
+        applyTheme(document.documentElement.classList.contains('dark'));
+        theme.addEventListener('click', () => {
+          const dark = !document.documentElement.classList.contains('dark');
+          applyTheme(dark);
+          try { localStorage.setItem('vuepress-color-scheme', dark ? 'dark' : 'light'); } catch {}
+        });
+        system.addEventListener('change', event => {
+          try {
+            if (localStorage.getItem('vuepress-color-scheme')) return;
+          } catch {}
+          applyTheme(event.matches);
+        }, { signal });
       });
     </script>
   </body>

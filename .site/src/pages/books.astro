@@ -54,58 +54,62 @@ const single = books.length === 1;
 </Base>
 
 <script>
-  const shelf = document.querySelector<HTMLElement>('.shelf')!;
-  const books = [...shelf.querySelectorAll<HTMLButtonElement>('.book')];
-  const hint = document.querySelector<HTMLElement>('.hint')!;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const controls = document.querySelector<HTMLElement>('.controls')!;
-  const [left, right] = controls.querySelectorAll('button');
+  import { onPage } from '../lib/on-page';
 
-  function updateControls() {
-    const limit = shelf.scrollWidth - shelf.clientWidth;
-    controls.hidden = limit < 1;
-    left.disabled = shelf.scrollLeft <= 1;
-    right.disabled = shelf.scrollLeft >= limit - 1;
-  }
+  onPage('.shelf', (shelf, signal) => {
+    const books = [...shelf.querySelectorAll<HTMLButtonElement>('.book')];
+    const hint = document.querySelector<HTMLElement>('.hint')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const controls = document.querySelector<HTMLElement>('.controls')!;
+    const [left, right] = controls.querySelectorAll('button');
 
-  const resize = new ResizeObserver(updateControls);
-  resize.observe(shelf);
-  resize.observe(shelf.querySelector('.row')!);
-  shelf.addEventListener('scroll', updateControls);
-  [left, right].forEach((button, index) => {
-    button.addEventListener('click', () => {
-      shelf.scrollBy({
-        left: (index ? 1 : -1) * shelf.clientWidth * .8,
-        behavior: reduced.matches ? 'instant' : 'smooth',
+    function updateControls() {
+      const limit = shelf.scrollWidth - shelf.clientWidth;
+      controls.hidden = limit < 1;
+      left.disabled = shelf.scrollLeft <= 1;
+      right.disabled = shelf.scrollLeft >= limit - 1;
+    }
+
+    const resize = new ResizeObserver(updateControls);
+    signal.addEventListener('abort', () => resize.disconnect());
+    resize.observe(shelf);
+    resize.observe(shelf.querySelector('.row')!);
+    shelf.addEventListener('scroll', updateControls);
+    [left, right].forEach((button, index) => {
+      button.addEventListener('click', () => {
+        shelf.scrollBy({
+          left: (index ? 1 : -1) * shelf.clientWidth * .8,
+          behavior: reduced.matches ? 'instant' : 'smooth',
+        });
       });
     });
-  });
 
-  function show(selected?: HTMLButtonElement) {
-    for (const book of books) {
-      const open = book === selected;
-      book.setAttribute('aria-expanded', String(open));
-      document.getElementById(book.getAttribute('aria-controls')!)!.hidden = !open;
-    }
-    hint.hidden = !!selected;
-  }
-
-  books.forEach((book, index) => {
-    book.addEventListener('click', () => {
-      const open = book.getAttribute('aria-expanded') !== 'true';
-      show(open ? book : undefined);
-      if (open && reduced.matches) book.scrollIntoView({ block: 'nearest', inline: 'center' });
-    });
-    book.addEventListener('transitionend', event => {
-      if (event.propertyName === 'width' && book.getAttribute('aria-expanded') === 'true') {
-        book.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    function show(selected?: HTMLButtonElement) {
+      for (const book of books) {
+        const open = book === selected;
+        book.setAttribute('aria-expanded', String(open));
+        document.getElementById(book.getAttribute('aria-controls')!)!.hidden = !open;
       }
-    });
-    book.addEventListener('keydown', event => {
-      if (event.key === 'Escape') show();
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      books[index + (event.key === 'ArrowLeft' ? -1 : 1)]?.focus();
+      hint.hidden = !!selected;
+    }
+
+    books.forEach((book, index) => {
+      book.addEventListener('click', () => {
+        const open = book.getAttribute('aria-expanded') !== 'true';
+        show(open ? book : undefined);
+        if (open && reduced.matches) book.scrollIntoView({ block: 'nearest', inline: 'center' });
+      });
+      book.addEventListener('transitionend', event => {
+        if (event.propertyName === 'width' && book.getAttribute('aria-expanded') === 'true') {
+          book.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        }
+      });
+      book.addEventListener('keydown', event => {
+        if (event.key === 'Escape') show();
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        books[index + (event.key === 'ArrowLeft' ? -1 : 1)]?.focus();
+      });
     });
   });
 </script>

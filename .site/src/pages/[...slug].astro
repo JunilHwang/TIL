@@ -53,7 +53,7 @@ const updatedLabel = lastUpdated && new Intl.DateTimeFormat('ko-KR', { dateStyle
         {next && <a href={next.url}>{next.title} →</a>}
       </nav>}
       <div class="comments">
-        <script is:inline src="https://utteranc.es/client.js" repo="junilhwang/blog-comment"
+        <script is:inline data-astro-rerun src="https://utteranc.es/client.js" repo="junilhwang/blog-comment"
           issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
       </div>
       {related.length > 0 && <section class="related">
@@ -65,14 +65,18 @@ const updatedLabel = lastUpdated && new Intl.DateTimeFormat('ko-KR', { dateStyle
 </Base>
 
 <script>
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
-  const items = links.flatMap(link => {
-    const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-    return heading ? [{ heading, link }] : [];
-  });
+  import { onPage } from '../lib/on-page';
 
-  if (items.length) {
-    let pending = false;
+  onPage('.toc', (toc, signal) => {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
+    const items = links.flatMap(link => {
+      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      return heading ? [{ heading, link }] : [];
+    });
+
+    if (!items.length) return;
+
+    let pending = 0;
     let active: HTMLAnchorElement | undefined;
     function updateActiveHeading() {
       const offset = document.querySelector('.site-header')!.getBoundingClientRect().bottom + 20;
@@ -86,16 +90,16 @@ const updatedLabel = lastUpdated && new Intl.DateTimeFormat('ko-KR', { dateStyle
         next?.setAttribute('aria-current', 'location');
         active = next;
       }
-      pending = false;
+      pending = 0;
     }
 
+    signal.addEventListener('abort', () => cancelAnimationFrame(pending));
     window.addEventListener('scroll', () => {
       if (pending) return;
-      pending = true;
-      requestAnimationFrame(updateActiveHeading);
-    }, { passive: true });
-    window.addEventListener('resize', updateActiveHeading);
-    window.addEventListener('pageshow', updateActiveHeading);
+      pending = requestAnimationFrame(updateActiveHeading);
+    }, { passive: true, signal });
+    window.addEventListener('resize', updateActiveHeading, { signal });
+    window.addEventListener('pageshow', updateActiveHeading, { signal });
     updateActiveHeading();
-  }
+  });
 </script>
