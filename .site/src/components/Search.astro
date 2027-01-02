@@ -1,5 +1,5 @@
 ---
-import { sitePath } from '../lib/content.js';
+import { sitePath } from '../lib/content.ts';
 ---
 <til-search data-index={sitePath('/search.json')}>
   <button type="button" class="search-open" aria-label="검색">
@@ -25,7 +25,7 @@ import { sitePath } from '../lib/content.js';
       const status = this.querySelector('p')!;
       const results = this.querySelector('ul')!;
       let index: Promise<Entry[]> | undefined;
-      const load = () => index ??= fetch(this.dataset.index!).then(response => {
+      const load = () => index ??= fetch(this.dataset.index!).then<Entry[]>(response => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json();
       }).catch(error => {

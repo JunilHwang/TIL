@@ -4,7 +4,7 @@
   "repository": "https://github.com/JunilHwang/TIL",
   "author": "junil-hwang <junil.h@kakao.com>",
   "scripts": {
-    "docs:dev": "astro dev --config .site/astro.config.mjs",
+    "docs:dev": "astro dev --config .site/astro.config.mjs --force",
     "docs:build": "astro build --config .site/astro.config.mjs",
     "build:metadata": "node .site/scripts/build-link-metadata.cjs",
     "preview": "astro preview --config .site/astro.config.mjs"
@@ -29,5 +29,11 @@
   "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": "^26.0.0"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/markdown-it": "^14.2.0",
+    "@types/markdown-it-emoji": "^3.0.1",
+    "@types/node": "^26.6.12"
   }
 }

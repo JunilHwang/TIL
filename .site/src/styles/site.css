@@ -196,6 +196,9 @@ dialog ul { margin-bottom: 0; padding-left: 1.3rem; }
 .pagination button { padding: .25rem .65rem; border: 0; border-radius: 3px; background: var(--c-bg); color: var(--c-text-quote); }
 
 .prose { overflow-wrap: anywhere; }
+/* Long posts: skip layout and paint of off-screen blocks so the first screen (and its view transition) renders fast.
+   Headings stay out so the TOC and #anchors land on real positions. */
+.prose > :not(h1, h2, h3, h4, h5, h6) { content-visibility: auto; contain-intrinsic-size: auto 120px; }
 .prose h1, .prose h2, .prose h3, .prose h4 { position: relative; font-weight: 600; line-height: 1.25; }
 .prose h1 { font-size: 2.2rem; }
 .prose h2 { margin-top: 60px; padding-bottom: .3rem; border-bottom: 1px solid var(--c-border); font-size: 1.65rem; }
@@ -343,4 +346,16 @@ dialog ul { margin-bottom: 0; padding-left: 1.3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .post-card, .post-card::before, .site-sidebar { transition: none; }
+}
+
+/* Cross-document view transition: only a post card's title moves into the article title.
+   The script in Base.astro names the two titles and skips every other navigation,
+   and the page itself swaps without the default crossfade. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; }
+::view-transition-group(post-title) { animation-duration: .25s; animation-timing-function: ease; }
+::view-transition-old(post-title), ::view-transition-new(post-title) { animation-duration: .25s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
 }

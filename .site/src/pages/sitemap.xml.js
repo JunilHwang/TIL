@@ -1,4 +1,4 @@
-import { getPosts, sitePath } from '../lib/content.js';
+import { getPosts, sitePath } from '../lib/content.ts';
 
 export function GET({ site }) {
   const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');

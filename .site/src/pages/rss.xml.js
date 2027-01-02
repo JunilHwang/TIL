@@ -1,5 +1,5 @@
 import rss from '@astrojs/rss';
-import { getPosts, siteName, siteDescription, sitePath } from '../lib/content.js';
+import { getPosts, siteName, siteDescription, sitePath } from '../lib/content.ts';
 
 export function GET({ site }) {
   return rss({

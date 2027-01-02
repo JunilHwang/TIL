@@ -1,5 +1,5 @@
-import { getDocuments } from '../lib/content.js';
-import { renderDocument } from '../lib/markdown.js';
+import { getDocuments } from '../lib/content.ts';
+import { renderDocument } from '../lib/markdown.ts';
 
 export function GET() {
   return Response.json(getDocuments().filter(page => page.path !== '/').map(page => {

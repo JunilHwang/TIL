@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
-import { getDocuments, getPosts, gitDate, sitePath } from '../lib/content.js';
-import { renderDocument } from '../lib/markdown.js';
+import { getDocuments, getPosts, gitDate, sitePath } from '../lib/content.ts';
+import { renderDocument } from '../lib/markdown.ts';
 
 export function getStaticPaths() {
   const documents = getDocuments();
@@ -12,6 +12,8 @@ export function getStaticPaths() {
     props: { page, posts, documents },
   }));
 }
+
+type Props = ReturnType<typeof getStaticPaths>[number]['props'];
 
 const { page, posts, documents } = Astro.props;
 const { html, headings, hasTitle } = renderDocument(page);
@@ -53,8 +55,9 @@ const updatedLabel = lastUpdated && new Intl.DateTimeFormat('ko-KR', { dateStyle
         {next && <a href={next.url}>{next.title} →</a>}
       </nav>}
       <div class="comments">
-        <script is:inline data-astro-rerun src="https://utteranc.es/client.js" repo="junilhwang/blog-comment"
-          issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
+        <script is:inline src="https://utteranc.es/client.js"
+          {...{ repo: 'junilhwang/blog-comment', 'issue-term': 'pathname', theme: 'github-light' }}
+          crossorigin="anonymous" async></script>
       </div>
       {related.length > 0 && <section class="related">
         <h2>관련글</h2>
@@ -65,18 +68,14 @@ const updatedLabel = lastUpdated && new Intl.DateTimeFormat('ko-KR', { dateStyle
 </Base>
 
 <script>
-  import { onPage } from '../lib/on-page';
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const items = links.flatMap(link => {
+    const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    return heading ? [{ heading, link }] : [];
+  });
 
-  onPage('.toc', (toc, signal) => {
-    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
-    const items = links.flatMap(link => {
-      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-      return heading ? [{ heading, link }] : [];
-    });
-
-    if (!items.length) return;
-
-    let pending = 0;
+  if (items.length) {
+    let pending = false;
     let active: HTMLAnchorElement | undefined;
     function updateActiveHeading() {
       const offset = document.querySelector('.site-header')!.getBoundingClientRect().bottom + 20;
@@ -90,16 +89,16 @@ const updatedLabel = lastUpdated && new Intl.DateTimeFormat('ko-KR', { dateStyle
         next?.setAttribute('aria-current', 'location');
         active = next;
       }
-      pending = 0;
+      pending = false;
     }
 
-    signal.addEventListener('abort', () => cancelAnimationFrame(pending));
     window.addEventListener('scroll', () => {
       if (pending) return;
-      pending = requestAnimationFrame(updateActiveHeading);
-    }, { passive: true, signal });
-    window.addEventListener('resize', updateActiveHeading, { signal });
-    window.addEventListener('pageshow', updateActiveHeading, { signal });
+      pending = true;
+      requestAnimationFrame(updateActiveHeading);
+    }, { passive: true });
+    window.addEventListener('resize', updateActiveHeading);
+    window.addEventListener('pageshow', updateActiveHeading);
     updateActiveHeading();
-  });
+  }
 </script>

@@ -10,10 +10,10 @@ import taskLists from 'markdown-it-task-lists';
 import hljs from 'highlight.js';
 import { parse } from 'node-html-parser';
 import linkPreview from '../../scripts/markdown-it-link-preview.mjs';
-import { root, resolveLink } from './content.js';
+import { root, resolveLink } from './content.ts';
 
 // Match the heading IDs of the VuePress site so existing fragment links still work.
-const slugify = value => value.normalize('NFKD')
+const slugify = (value: string) => value.normalize('NFKD')
   .replace(/[\u0300-\u036f\u0000-\u001f]/g, '')
   .replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-')
   .replace(/^-+|-+$/g, '')
@@ -36,7 +36,7 @@ const markdown = new MarkdownIt({
   .use(linkPreview)
   .use(anchor, { slugify, permalink: anchor.permalink.linkInsideHeader({ symbol: '#', placement: 'before', ariaHidden: true }) });
 
-const renderFence = markdown.renderer.rules.fence;
+const renderFence = markdown.renderer.rules.fence!;
 markdown.renderer.rules.fence = (tokens, index, options, env, renderer) => {
   const token = tokens[index];
   const { info } = token;
@@ -68,7 +68,7 @@ markdown.renderer.rules.fence = (tokens, index, options, env, renderer) => {
 };
 
 for (const [type, title] of Object.entries({ tip: 'TIP', warning: 'WARNING', danger: 'DANGER', details: 'Details', demo: '예제' })) {
-  markdown.use(container, type, {
+  container(markdown, type, {
     render(tokens, index) {
       const token = tokens[index];
       const label = markdown.utils.escapeHtml(token.info.trim().slice(type.length).trim() || title);
@@ -93,7 +93,7 @@ markdown.block.ruler.before('paragraph', 'import_code', (state, start, _end, sil
   return true;
 });
 
-export function renderDocument(document) {
+export function renderDocument(document: { content: string; file: string }) {
   const content = parse(markdown.render(document.content));
   for (const node of content.querySelectorAll('[href], [src], [poster]')) {
     for (const attribute of ['href', 'src', 'poster']) {

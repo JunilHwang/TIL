@@ -1,4 +1,4 @@
-import { getPosts } from '../lib/content.js';
+import { getPosts } from '../lib/content.ts';
 
 export function GET() {
   return Response.json(getPosts().map(post => ({

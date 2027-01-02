@@ -1,6 +1,5 @@
 ---
-import { ClientRouter } from 'astro:transitions';
-import { sitePath, siteName, siteDescription } from '../lib/content.js';
+import { sitePath, siteName, siteDescription } from '../lib/content.ts';
 import Search from '../components/Search.astro';
 import '../styles/site.css';
 import '../styles/link-preview.scss';
@@ -27,8 +26,40 @@ const avatar = 'https://avatars1.githubusercontent.com/u/18749057?s=460&v=4';
       try { savedTheme = localStorage.getItem('vuepress-color-scheme'); } catch {}
       document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : systemTheme.matches);
     </script>
+    <script is:inline>
+      // Animate only a post card's title into the article title; every other navigation swaps instantly.
+      // Inline in <head> because pagereveal fires before the first render of the new page.
+      let cardTitle;
+      let cardHref;
+      const clearCard = () => {
+        if (cardTitle) cardTitle.style.viewTransitionName = '';
+        cardTitle = cardHref = undefined;
+      };
+      document.addEventListener('click', event => {
+        const link = event.target.closest?.('.post-card :is(.card-image, .card-info)');
+        clearCard();
+        if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        cardTitle = link.closest('.post-card').querySelector('h2');
+        cardHref = link.href;
+        cardTitle.style.viewTransitionName = 'post-title';
+      });
+      addEventListener('pageswap', event => {
+        if (!event.viewTransition) return;
+        // Keep the card's name: the old page is captured after this event. pageshow clears it on return.
+        if (!cardTitle || event.activation?.navigationType === 'traverse' || event.activation?.entry?.url !== cardHref) {
+          event.viewTransition.skipTransition();
+        }
+      });
+      addEventListener('pageshow', clearCard);
+      addEventListener('pagereveal', event => {
+        if (!event.viewTransition) return;
+        const title = document.querySelector('.prose h1');
+        if (!title) return event.viewTransition.skipTransition();
+        title.style.viewTransitionName = 'post-title';
+        event.viewTransition.finished.finally(() => { title.style.viewTransitionName = ''; });
+      });
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <ClientRouter />
     <title>{title === siteName ? title : `${title} | ${siteName}`}</title>
     <meta name="description" content={description} />
     {page?.data.keywords && <meta name="keywords" content={String(page.data.keywords)} />}
@@ -108,61 +139,52 @@ const avatar = 'https://avatars1.githubusercontent.com/u/18749057?s=460&v=4';
           <a href="tel:+821057644483">+82-10-5764-4483</a> .
           <a href="https://github.com/junilhwang">GitHub</a> .
           <a href="https://github.com/junilhwang/TIL/">Repository</a> .
-          <a data-astro-reload href={sitePath('/rss.xml')}>RSS</a></p>
+          <a href={sitePath('/rss.xml')}>RSS</a></p>
       </div>
     </footer>
     <script>
-      import { onPage } from '../lib/on-page';
+      const menu = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      const sidebar = document.querySelector<HTMLElement>('.site-sidebar')!;
+      const backdrop = document.querySelector<HTMLButtonElement>('.sidebar-backdrop')!;
+      const theme = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+      const desktop = matchMedia('(min-width: 1200px)');
+      const system = matchMedia('(prefers-color-scheme: dark)');
 
-      document.addEventListener('astro:before-swap', event => {
-        const dark = document.documentElement.classList.contains('dark');
-        event.newDocument.documentElement.classList.toggle('dark', dark);
+      function toggleMenu(open: boolean) {
+        sidebar.classList.toggle('is-open', open);
+        menu.setAttribute('aria-expanded', String(open));
+        backdrop.hidden = !open;
+      }
+
+      menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      backdrop.addEventListener('click', () => toggleMenu(false));
+      sidebar.addEventListener('click', event => {
+        if ((event.target as Element).closest('a')) toggleMenu(false);
       });
-
-      onPage('.site-header', (header, signal) => {
-        const menu = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
-        const sidebar = document.querySelector<HTMLElement>('.site-sidebar')!;
-        const backdrop = document.querySelector<HTMLButtonElement>('.sidebar-backdrop')!;
-        const theme = header.querySelector<HTMLButtonElement>('.theme-toggle')!;
-        const desktop = matchMedia('(min-width: 1200px)');
-        const system = matchMedia('(prefers-color-scheme: dark)');
-
-        function toggleMenu(open: boolean) {
-          sidebar.classList.toggle('is-open', open);
-          menu.setAttribute('aria-expanded', String(open));
-          backdrop.hidden = !open;
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          toggleMenu(false);
+          menu.focus();
         }
+      });
+      desktop.addEventListener('change', () => toggleMenu(false));
 
-        menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
-        backdrop.addEventListener('click', () => toggleMenu(false));
-        sidebar.addEventListener('click', event => {
-          if ((event.target as Element).closest('a')) toggleMenu(false);
-        });
-        document.addEventListener('keydown', event => {
-          if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-            toggleMenu(false);
-            menu.focus();
-          }
-        }, { signal });
-        desktop.addEventListener('change', () => toggleMenu(false), { signal });
+      function applyTheme(dark: boolean) {
+        document.documentElement.classList.toggle('dark', dark);
+        theme.setAttribute('aria-pressed', String(dark));
+      }
 
-        function applyTheme(dark: boolean) {
-          document.documentElement.classList.toggle('dark', dark);
-          theme.setAttribute('aria-pressed', String(dark));
-        }
-
-        applyTheme(document.documentElement.classList.contains('dark'));
-        theme.addEventListener('click', () => {
-          const dark = !document.documentElement.classList.contains('dark');
-          applyTheme(dark);
-          try { localStorage.setItem('vuepress-color-scheme', dark ? 'dark' : 'light'); } catch {}
-        });
-        system.addEventListener('change', event => {
-          try {
-            if (localStorage.getItem('vuepress-color-scheme')) return;
-          } catch {}
-          applyTheme(event.matches);
-        }, { signal });
+      applyTheme(document.documentElement.classList.contains('dark'));
+      theme.addEventListener('click', () => {
+        const dark = !document.documentElement.classList.contains('dark');
+        applyTheme(dark);
+        try { localStorage.setItem('vuepress-color-scheme', dark ? 'dark' : 'light'); } catch {}
+      });
+      system.addEventListener('change', event => {
+        try {
+          if (localStorage.getItem('vuepress-color-scheme')) return;
+        } catch {}
+        applyTheme(event.matches);
       });
     </script>
   </body>

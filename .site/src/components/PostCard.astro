@@ -1,5 +1,8 @@
 ---
-import { sitePath } from '../lib/content.js';
+import { sitePath, type getPosts } from '../lib/content.ts';
+
+type Props = { post: ReturnType<typeof getPosts>[number]; index?: number };
+
 const { post, index = 0 } = Astro.props;
 const thumbnail = post.thumbnail ?? sitePath(`/assets/no-image-${index % 3 + 1}.jpg`);
 const date = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Seoul' }).formatToParts(post.date);
